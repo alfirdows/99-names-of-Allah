@@ -1054,7 +1054,6 @@ const TX={
  resetP:["Reset progress","مسح التقدّم"],resetQ:["Erase all progress for this learner? This cannot be undone.","هل تريد مسح كل تقدّم هذا المتعلّم؟ لا يمكن التراجع."],yes:["Yes, erase","نعم، امسح"],cancel:["Cancel","إلغاء"],
  erased:["Progress erased","تم مسح التقدّم"],learner:["Learner","متعلّم"],
  footNote:["The Arabic text follows the book متن الأسماء, with evidence from the Qur’an and Sunnah and meanings drawn from the works of al-Saʿdī, al-Badr, Ibn ʿUthaymīn and al-Jalīl. Please review them with your teacher. Progress is saved on this device only.","النص العربي من كتاب «متن الأسماء»، والأدلة من القرآن والسنة، والمعاني من كتب السعدي والبدر وابن عثيمين والجليل. راجعها مع معلّمك. يُحفظ التقدّم على هذا الجهاز فقط."],
- sibling:["Also memorize: Matn Tuḥfat al-Aṭfāl","احفظ أيضًا: متن تحفة الأطفال"],
  xpGain:["+{n} points","+{n} نقطة"],
  rec:["Record","سجّل"],recStop:["Stop and save","أوقف واحفظ"],myRec:["My recitation","تسميعي"],myRecs:["My recordings","تسجيلاتي"],
  recHint:["Record yourself reciting, then listen back. Recordings stay on this device until you delete them.","سجّل تسميعك ثم استمع إليه. تبقى التسجيلات على هذا الجهاز حتى تحذفها."],
@@ -1203,7 +1202,7 @@ function renderTop(){
   const pf=PROFILES.find(p=>p.id===PID);
   $("#pfBtn").innerHTML=`${avatar(pf)}<span class="lbl">${esc(pf.name||t("learner"))}</span>`;
   $$("#langSw button").forEach(b=>{const on=b.dataset.lg===LANG;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});$("#setBtn").setAttribute("aria-label",t("settings"));
-  $("#foot").innerHTML=`<div class="row note" style="justify-content:center"><span>${t("since")}</span><a href="matn-al-asma.pdf" download="متن-الأسماء.pdf" data-pdfask>${t("pdfB")}</a></div><p class="note" style="max-width:640px">${esc(t("footNote"))}</p><a href="https://alfirdows.github.io/tuhfa-/">${esc(t("sibling"))}</a>`;
+  $("#foot").innerHTML=`<div class="row note" style="justify-content:center"><span>${t("since")}</span><a href="matn-al-asma.pdf" download="متن-الأسماء.pdf" data-pdfask>${t("pdfB")}</a></div><p class="note" style="max-width:640px">${esc(t("footNote"))}</p>`;
 }
 $$("#langSw button").forEach(b=>b.onclick=()=>{if(LANG===b.dataset.lg)return;LANG=b.dataset.lg;LS.set("lang",LANG);applySettings();render();toast(LANG==="ar"?"تم التبديل إلى العربية":"Switched to English")});
 $("#xpChip").onclick=()=>location.hash="#progress";
