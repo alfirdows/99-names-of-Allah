@@ -820,6 +820,44 @@ html[dir="rtl"] .hdov .hdpanel{transform:translateX(104%)}
 html[dir="rtl"] .hdov .hdsw::after{left:auto;right:3px}html[dir="rtl"] .hdov .hdsw.on::after{transform:translateX(-16px)}
 @media (prefers-reduced-motion:reduce){.hdov .hdpanel,.hdov .hdscrim{transition:none}}
 .portals{display:grid;grid-template-columns:1fr 1fr;gap:10px}.portal{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--surface);color:inherit;text-decoration:none}.portal b{font-size:1.02rem}.portal .note{margin:0 0 6px;font-size:.82rem;flex:1}.portal .btn{align-self:stretch;justify-content:center;pointer-events:none}.clsi{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 12%,transparent);color:var(--acc)}.clsi svg{width:21px;height:21px}@media(max-width:380px){.portals{grid-template-columns:1fr}}
+/* Calm spacing (2026-12-02): one shared block for every site. More breathing room, same buttons. */
+.kicker{display:block;max-width:100%;margin:0 auto 4px;overflow-wrap:anywhere;text-wrap:balance}
+html[lang="ar"] .kicker,.kicker[lang="ar"]{letter-spacing:0!important;text-transform:none!important;font-size:clamp(.86rem,3.6vw,1rem)!important;line-height:1.7}
+.hero h1{max-width:100%;overflow-wrap:anywhere;text-wrap:balance}
+.hero .en1,.hero .lead{line-height:1.8!important;text-wrap:pretty}
+.hero .lead{margin-top:22px!important}
+.hero .cta{margin-top:30px!important;gap:12px!important}
+.hero .facts{margin-top:32px!important;row-gap:12px!important}
+.hero .facts li{padding:0 14px!important}
+.stack{gap:28px!important}
+.panel{gap:18px!important}
+.tiles{gap:16px!important}
+.stats{gap:12px!important}
+.head{margin-bottom:24px!important}
+.note{line-height:1.75}
+.portals{gap:16px!important}
+.portal{gap:10px!important;padding:22px!important;border-radius:var(--radius,16px)!important}
+.plan{gap:14px!important}
+@media (max-width:700px){
+ .wrap{padding-left:max(22px,env(safe-area-inset-left,0px))!important;padding-right:max(22px,env(safe-area-inset-right,0px))!important}
+ .sec{padding-block:40px!important}
+ .hero{padding-block:28px!important}
+ .hero .frame{padding:56px 22px 46px!important}
+ .panel{padding:22px!important}
+ .tile{padding:18px 20px!important}
+ .hero .facts{display:grid!important;grid-template-columns:repeat(2,auto);justify-content:center;column-gap:28px!important;row-gap:10px!important}
+ .hero .facts li{border:0!important;padding:0!important}
+ .portals{grid-template-columns:1fr!important}
+ .portal{display:grid!important;grid-template-columns:auto 1fr;column-gap:14px;row-gap:6px!important;align-items:center}
+ .portal>.clsi{grid-row:1/3;align-self:start}
+ .portal>.note{grid-column:2}
+ .portal>.btn{grid-column:1/-1;justify-self:stretch;margin-top:8px}
+}
+html[lang="ar"] .hero .kicker,.hero .kicker[lang="ar"]{font-family:"Name","Amiri","Traditional Arabic",serif!important;font-weight:700!important;font-size:clamp(1.05rem,4.6vw,1.3rem)!important;line-height:1.6!important;color:var(--gold,var(--acc2))}
+#main .sec:has(#anyv){padding-top:26px!important}#main .sec:has(#anyv) .head{margin-bottom:16px!important}
+/* Arabic letters always join: no letter spacing on Arabic text anywhere (Safari pulls joined letters apart). */
+html[lang="ar"] body,html[lang="ar"] body *,[lang="ar"],[lang="ar"] *{letter-spacing:0!important}
+@media (max-width:360px){.wrap{padding-left:max(18px,env(safe-area-inset-left,0px))!important;padding-right:max(18px,env(safe-area-inset-right,0px))!important}.hero .frame{padding:46px 18px 38px!important}}
 </style>
 </head>
 <body>
@@ -2381,5 +2419,7 @@ addEventListener("keydown",e=>{if(e.key==="Escape")close()});addEventListener("h
 const lab=()=>btn.setAttribute("aria-label",TX[L()].menu);lab();try{new MutationObserver(lab).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]})}catch(_){}
 })();
 </script>
+<link rel="stylesheet" href="extra.css?v=3">
+<script src="extra.js?v=2" data-mode="site" defer></script>
 </body>
 </html>
