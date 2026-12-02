@@ -36,6 +36,7 @@ function escK(e){if(e.key==='Escape')close()}
 function close(now){const ov=open;if(!ov)return;open=null;document.removeEventListener('keydown',escK);if(now){ov.remove();return}ov.classList.remove('on');setTimeout(()=>ov.remove(),260)}
 function toast(m){let t=document.querySelector('.ax-toast');if(!t){t=document.createElement('div');t.className='ax-toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),3200)}
 
+window.ASMAX_UI={sheet,close,toast};
 /* ---------- account doors ---------- */
 const PORTAL=BASE+'teacher/';
 function doors(){
@@ -45,7 +46,9 @@ function doors(){
  <a class="ax-door" href="${PORTAL}#teacher"><span class="ax-di">${IC.board}</span><span class="ax-dt"><b>${X('Teacher','معلّم')}</b><small>${X('Attendance, Hifz and Review for your classes. Sign in, or create a teacher account with your invite code.','الحضور والحفظ والمراجعة لحلقاتك. ادخل، أو أنشئ حساب معلّم برمز الدعوة.')}</small><em>${X('Teacher portal','بوابة المعلّم')}</em></span><i class="ax-go">${IC.go}</i></a>
  <div class="ax-door ax-solo"><span class="ax-di">${IC.book}</span><span class="ax-dt"><b>${X('Learning on your own?','تتعلّم وحدك؟')}</b><small>${X('No account needed. Your progress is saved on this phone, free and private. Save a backup file to keep it safe or move it to a new phone.','لا تحتاج إلى حساب. يُحفظ تقدّمك على هذا الجهاز مجانًا وبخصوصية. احفظ نسخة احتياطية لتحفظه أو تنقله إلى جهاز جديد.')}</small>
   <span class="ax-row"><button type="button" class="ax-btn" id="axSave">${IC.down}${X('Save backup','حفظ نسخة')}</button><label class="ax-btn">${IC.up}${X('Restore','استرجاع')}<input type="file" id="axLoad" accept="application/json,.json" hidden></label></span>
+  <button type="button" class="ax-btn ax-acct" id="axAcct">${IC.user}${(window.ASMA_ACCT&&ASMA_ACCT.signedIn())?esc(ASMA_ACCT.email())+' ✓':X('Save progress to an account (optional)','حفظ التقدّم في حساب (اختياري)')}</button>
   <small class="ax-warn">${X('Clearing Safari\'s website data erases progress kept on the phone. A backup file brings it back.','مسح بيانات المواقع في Safari يحذف التقدّم المحفوظ على الجهاز، والنسخة الاحتياطية تعيده.')}</small></span></div>`,sh=>{
+  const ac=sh.querySelector('#axAcct');if(ac)ac.onclick=()=>{if(window.ASMA_ACCT)ASMA_ACCT.open()};
   sh.querySelector('#axSave').onclick=()=>{const o={site:'asma1',at:new Date().toISOString(),data:{}};Object.keys(localStorage).filter(k=>k.startsWith('asma1.')).forEach(k=>o.data[k]=localStorage.getItem(k));
    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));a.download='names-of-allah-progress-'+o.at.slice(0,10)+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast(X('Backup saved to your Files.','حُفظت النسخة في الملفات.'))};
   sh.querySelector('#axLoad').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o||o.site!=='asma1'||typeof o.data!=='object')throw 0;
@@ -53,7 +56,7 @@ function doors(){
 function mountDoor(){if(MODE!=='site')return;const ctl=document.querySelector('.top .hctl');if(!ctl||document.getElementById('axAcc'))return;
  const b=document.createElement('button');b.type='button';b.className='hbtn ax-acc';b.id='axAcc';b.innerHTML=IC.user+'<span></span>';b.onclick=doors;
  const lg=document.getElementById('langSw');ctl.insertBefore(b,lg||ctl.firstChild);label()}
-function label(){const b=document.getElementById('axAcc');if(b)b.querySelector('span').textContent=X('Sign in','الدخول')}
+function label(){const b=document.getElementById('axAcc');if(b)b.querySelector('span').textContent=(window.ASMA_ACCT&&ASMA_ACCT.signedIn())?X('Account','حسابي'):X('Sign in','الدخول')}
 new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 
 /* ---------- report a problem ---------- */
