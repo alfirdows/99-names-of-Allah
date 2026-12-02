@@ -817,6 +817,7 @@ html[dir="rtl"] .hdov .hdpanel{transform:translateX(104%)}
 .hdov .hdsw.on::after{transform:translateX(16px)}
 html[dir="rtl"] .hdov .hdsw::after{left:auto;right:3px}html[dir="rtl"] .hdov .hdsw.on::after{transform:translateX(-16px)}
 @media (prefers-reduced-motion:reduce){.hdov .hdpanel,.hdov .hdscrim{transition:none}}
+.portals{display:grid;grid-template-columns:1fr 1fr;gap:10px}.portal{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--surface);color:inherit;text-decoration:none}.portal b{font-size:1.02rem}.portal .note{margin:0 0 6px;font-size:.82rem;flex:1}.portal .btn{align-self:stretch;justify-content:center;pointer-events:none}.clsi{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 12%,transparent);color:var(--acc)}.clsi svg{width:21px;height:21px}@media(max-width:380px){.portals{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -992,7 +993,7 @@ const TX={
  hsub:["Al-Asmāʾ al-Ḥusnā, with evidence from the Qur’an and Sunnah and the meaning of each name","مع الدليل من القرآن والسنة ومعنى كل اسم"],
  hadithSrc:["The Prophet ﷺ said: “Allah has ninety-nine names, one hundred less one. Whoever learns them by heart and lives by them enters Paradise.” (al-Bukhārī)","صحيح البخاري"],
  lead:["Read each name with its meaning, memorize it, practise and test yourself. Free for everyone.","اقرأ كل اسم بمعناه، واحفظه، وتدرّب عليه، واختبر نفسك. مجاني للجميع."],
- startMem:["Memorize","ابدأ الحفظ"],read:["Read","اقرأ الأسماء"],
+ pStu:["Student portal","بوابة الطالب"],pStuD:["Your teacher gives you a 4-digit class number. Join to see your plan, attendance and review.","يعطيك معلّمك رقم الحلقة (٤ أرقام). انضم لترى خطتك وحضورك ومراجعتك."],pTea:["Teacher portal","بوابة المعلّم"],pTeaD:["Attendance, Hifz and Review for your classes.","الحضور والحفظ والمراجعة لحلقاتك."],clsJoin:["Join a class","الانضمام إلى حلقة"],clsIn:["Teacher sign in","دخول المعلّم"],startMem:["Memorize","ابدأ الحفظ"],read:["Read","اقرأ الأسماء"],
  fLessons:["lessons","درسًا"],fNames:["names","اسمًا"],fSets:["sets","مجموعات"],fEv:["evidence + meaning","الدليل والمعنى"],
  who:["Who is learning?","من يتعلّم؟"],
  whoD:["Type your name so the site knows whose progress this is. Each learner on this device keeps their own progress. No sign-up, and nothing leaves this device.","اكتب اسمك ليعرف الموقع لمن هذا التقدّم. لكل متعلّم على هذا الجهاز تقدّمه الخاص. بلا تسجيل، ولا يخرج شيء من هذا الجهاز."],
@@ -1238,7 +1239,7 @@ V.home=el=>{
     <div class="cta"><a class="btn pri" href="#memorize">${ic("memorize")}${t("startMem")}</a><a class="btn out" href="#names">${ic("names")}${t("read")}</a></div>
     <ul class="facts"><li><b>${N(DATA.length)}</b> ${t("fLessons")}</li><li><b>${N(TOTAL)}</b> ${t("fNames")}</li><li><b>${N(SETS)}</b> ${t("fSets")}</li><li><b>${t("fEv")}</b></li></ul>
   </div></div></section>
-  <section class="sec"><div class="wrap narrow stack">${whoHTML()}${lastWeekHTML()}${planHTML()}<div class="panel">
+  <section class="sec"><div class="wrap narrow stack"><div class="portals"><a class="portal" href="teacher/#join"><span class="clsi">${ic("users")}</span><b>${t("pStu")}</b><span class="note">${esc(t("pStuD"))}</span><span class="btn pri sm">${t("clsJoin")}</span></a><a class="portal" href="teacher/#teacher"><span class="clsi">${ic("names")}</span><b>${t("pTea")}</b><span class="note">${esc(t("pTeaD"))}</span><span class="btn out sm">${t("clsIn")}</span></a></div>${whoHTML()}${lastWeekHTML()}${planHTML()}<div class="panel">
     <div class="row" style="justify-content:space-between"><h3>${t("yourProg")}</h3><a class="btn out sm" href="#progress">${t("progress")}</a></div>
     <div class="stats">
       <a class="stat hue3" href="#progress">${ic("goal")}<b>${N(Math.min(WK.sum(0).u,goalN()))} / ${N(goalN())}</b><span>${t("wkGoal")}</span></a>
@@ -2342,11 +2343,12 @@ addEventListener("scroll",tuckFab,{passive:true});addEventListener("hashchange",
 <script>window.HDR={title:l=>l==="en"?"The Most Beautiful Names of Allah":"أسماء الله الحسنى",dark:v=>{LS.set("theme",v?"dark":"light");applySettings();render()}};
 /* Header option 2: the menu (language, Settings, Progress, dark mode). Same on every site; each site sets window.HDR first. */
 (()=>{const btn=document.getElementById("hMenu");if(!btn)return;const S=window.HDR||{};let ov=null,last=null;
-const TX={ar:{menu:"القائمة",lang:"اللغة",more:"المزيد",set:"الإعدادات",prog:"تقدّمي",dark:"الوضع الليلي",close:"إغلاق"},
- en:{menu:"Menu",lang:"Language",more:"More",set:"Settings",prog:"Progress",dark:"Dark mode",close:"Close"}};
+const TX={ar:{cls:"بوابة الطالب · المعلّم",menu:"القائمة",lang:"اللغة",more:"المزيد",set:"الإعدادات",prog:"تقدّمي",dark:"الوضع الليلي",close:"إغلاق"},
+ en:{cls:"Student · Teacher portal",menu:"Menu",lang:"Language",more:"More",set:"Settings",prog:"Progress",dark:"Dark mode",close:"Close"}};
 const IC={set:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>',
  prog:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
  moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>',
+ cls:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.8-3 3-4.6 5.5-4.6s4.7 1.6 5.5 4.6"/><path d="M16 5.2a3 3 0 0 1 0 5.6M17.6 14.6c1.6.6 2.6 2 3 4.4"/></svg>',
  x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>'};
 const L=()=>document.documentElement.lang==="en"?"en":"ar";
 const dark=()=>{const d=document.documentElement.dataset.theme;return d?d==="dark":!!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)};
@@ -2358,6 +2360,7 @@ function draw(){const t=TX[L()];
  <div class="hdsec">${t.more}</div>
  <a class="hdi" href="#settings" data-x>${IC.set}<span>${t.set}</span></a>
  <a class="hdi" href="#progress" data-x>${IC.prog}<span>${t.prog}</span></a>
+ <a class="hdi" href="teacher/#join">${IC.cls}<span>${t.cls}</span></a>
  ${S.dark?`<button type="button" class="hdi" data-dark role="switch" aria-checked="${dark()}">${IC.moon}<span>${t.dark}</span><i class="hdsw ${dark()?"on":""}"></i></button>`:""}
  </div>`}
 function open(){if(!ov){ov=document.createElement("div");ov.className="hdov";ov.hidden=true;document.body.appendChild(ov);
