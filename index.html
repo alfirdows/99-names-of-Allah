@@ -853,6 +853,8 @@ html[lang="ar"] .kicker,.kicker[lang="ar"]{letter-spacing:0!important;text-trans
  .portal>.note{grid-column:2}
  .portal>.btn{grid-column:1/-1;justify-self:stretch;margin-top:8px}
 }
+/* Arabic letters always join: no letter spacing on Arabic text anywhere (Safari pulls joined letters apart). */
+html[lang="ar"] body,html[lang="ar"] body *,[lang="ar"],[lang="ar"] *{letter-spacing:0!important}
 @media (max-width:360px){.wrap{padding-left:max(18px,env(safe-area-inset-left,0px))!important;padding-right:max(18px,env(safe-area-inset-right,0px))!important}.hero .frame{padding:46px 18px 38px!important}}
 </style>
 </head>
