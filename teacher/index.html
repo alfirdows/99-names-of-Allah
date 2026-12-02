@@ -42,7 +42,7 @@ svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .tn button svg{width:18px;height:18px}
 .tn button:hover{color:var(--ink)}
 .tn button[aria-current="page"]{color:var(--acc);border-bottom-color:var(--acc)}
-@media (max-width:520px){.tn .in{display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:0 6px}.tn button{justify-content:center;padding:11px 2px 10px;font-size:.8rem}.tn button svg{display:none}}
+@media (max-width:520px){.tn .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:0;padding:0 4px}.tn button{justify-content:center;padding:11px 1px 10px;font-size:.78rem;white-space:nowrap}.tn button svg{display:none}}
 .ph .in{max-width:880px;margin:auto;display:flex;align-items:center;gap:12px;padding:22px 20px 2px}
 .pt{flex:1;min-width:0}.pt h1{margin:0;font-size:1.4rem;font-weight:700;line-height:1.3;letter-spacing:-.01em}
 .lsw{display:inline-flex;padding:3px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2)}
@@ -111,6 +111,15 @@ main{max-width:880px;margin:auto;padding:16px 20px calc(48px + env(safe-area-ins
 .li .tx{flex:1;min-width:0}
 .log{padding:10px 0;border-bottom:1px solid var(--line);font-size:.88rem}.log:last-child{border-bottom:0}
 .log .w{color:var(--muted);font-size:.78rem}
+.card.plan{border-color:color-mix(in srgb,var(--acc) 35%,var(--line))}.pl-h{font-weight:700;color:var(--acc);margin-bottom:8px}
+.pl-r{display:flex;gap:12px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line)}.pl-k{flex:none;width:70px;font-size:.8rem;font-weight:700;color:var(--muted);padding-top:4px}
+.nmz{display:flex;flex-wrap:wrap;gap:6px}.nmz b{font-family:var(--name,inherit);font-weight:700;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:.95rem}
+.nmz.hz b{background:var(--acc-soft);border-color:transparent;color:var(--acc)}.nmz.big b{font-size:1.15rem;padding:6px 14px}.nmz.weak b{background:var(--warn-soft);border-color:transparent;color:var(--warn)}
+.pst{padding:12px 0;border-bottom:1px solid var(--line)}.pst:last-child{border-bottom:0}.pst-h{display:flex;align-items:center;gap:10px;margin-bottom:8px}.pst-h .nm{flex:1;text-align:start;background:none;border:0;font:inherit;font-weight:700;padding:0}.pst-h .nm small{display:block;font-weight:500;font-size:.74rem}
+.pr{display:flex;align-items:center;gap:10px;margin-top:6px}.pr-l{flex:1;font-size:.82rem;font-weight:600;color:var(--muted);min-width:0}.pr-l small{display:block;font-weight:500;color:var(--ink,inherit);opacity:.85;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:600px){.pr{flex-wrap:wrap}.pr .seg{width:100%}}
+.pill.owe{background:var(--warn-soft);color:var(--warn)}
+.les{padding:12px 0;border-bottom:1px solid var(--line)}.les:last-child{border-bottom:0}.les-h{display:flex;gap:10px;align-items:flex-start;margin-bottom:8px}.les-n{flex:none;width:28px;height:28px;border-radius:9px;background:var(--surface-2);display:grid;place-items:center;font-size:.8rem;font-weight:700;color:var(--muted)}.les.late .les-n{background:var(--warn-soft);color:var(--warn)}.les .seg{width:100%}.les .tx{flex:1}.les .tx .mut{margin-top:4px}
 .clsbar{display:flex;gap:8px;align-items:center;margin-bottom:12px}.clsbar select{flex:1;min-height:42px;padding:6px 10px}
 .tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);margin:0 -16px 14px;padding:0 16px}
 .tabs button{border:0;background:none;padding:10px 9px;font-weight:600;font-size:.88rem;color:var(--muted);border-bottom:2px solid transparent;white-space:nowrap}
@@ -206,7 +215,7 @@ ar:{portal:"بوابة المعلّم",site:"أسماء الله الحسنى",t
  wk:["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],wks:["أحد","إثن","ثلا","أرب","خمي","جمع","سبت"],
  attSummary:"ملخص الحضور",streak:"غياب متتالٍ الآن",backToSite:"العودة إلى الموقع",stage:"المرحلة الأولى",
  count:n=>`عدد الأسماء: ${n}`,
- inRow:n=>`${n} غياب متتالٍ بلا عذر`,newClass:"حلقة جديدة",newClassD:"لكل دفعة حلقة مستقلة برقمها الخاص، ولا تختلط الدفعات.",classNamePh:"مثال: الدفعة ٧ · الحصة ٣",create:"إنشاء",archive:"أرشفة هذه الحلقة",archiveQ:n=>`أرشفة «${n}»؟`,archiveD:"تختفي من القائمة وتبقى كل سجلّاتها محفوظة، ويمكنك إعادتها في أي وقت.",archivedT:"حلقات مؤرشفة",unarchive:"إعادة",switchClass:"الحلقة",classCreated:n=>`أُنشئت «${n}»`,fuT:n=>`${n}: غياب بلا عذر منذ أكثر من أسبوع. هل نتابع؟`,dismiss:"إخفاء التنبيه",actArchive:n=>`أُرشفت الحلقة «${n}»`,actUnarchive:n=>`أُعيدت الحلقة «${n}»`,actJoin:n=>`انضمام «${n}» عبر رقم الحلقة`,joinAnother:"الانضمام إلى حلقة أخرى",joinAnotherD:"اكتب رقم الحلقة الجديدة (٤ أرقام). يبقى سجلّك في الحلقات السابقة محفوظًا.",send:"إرسال",joinedWait:"أُرسل الطلب. انتظر موافقة المعلّم.",alreadyIn:"أنت في هذه الحلقة بالفعل.",hideClass:"إخفاء هذه الحلقة من صفحتي",hiddenClasses:"حلقات مخفية من صفحتك",showClass:"إظهار",classHidden:"أُخفيت من صفحتك، ولم يُحذف شيء.",codeChoose:"اكتب الرقم الذي تريده (٤ أرقام)، أو اضغط «رقم عشوائي». الرقم القديم يتوقف عن العمل.",codeRandom:"رقم عشوائي",iAmStudent:"طالب",iAmTeacher:"معلّم",whoAreYou:"أنشئ حسابًا بصفتك",yourName:"الاسم كما يعرفه المعلّم",classCode:"رقم الحلقة (٤ أرقام)",classCodeHelp:"يعطيك المعلّم هذا الرقم.",age13:"عمري ١٣ سنة أو أكثر",age13Help:"من هم دون ١٣ سنة لا يحتاجون حسابًا؛ يحتفظ المعلّم بسجلّاتهم.",errClass:"رقم الحلقة غير صحيح أو أن الانضمام مغلق. تأكّد منه مع المعلّم.",errName:"اكتب اسمك.",needAge:"هذا الخيار مطلوب لإنشاء حساب.",
+ inRow:n=>`${n} غياب متتالٍ بلا عذر`,newClass:"حلقة جديدة",newClassD:"لكل دفعة حلقة مستقلة برقمها الخاص، ولا تختلط الدفعات.",classNamePh:"مثال: الدفعة ٧ · الحصة ٣",create:"إنشاء",archive:"أرشفة هذه الحلقة",archiveQ:n=>`أرشفة «${n}»؟`,archiveD:"تختفي من القائمة وتبقى كل سجلّاتها محفوظة، ويمكنك إعادتها في أي وقت.",archivedT:"حلقات مؤرشفة",unarchive:"إعادة",switchClass:"الحلقة",classCreated:n=>`أُنشئت «${n}»`,fuT:n=>`${n}: غياب بلا عذر منذ أكثر من أسبوع. هل نتابع؟`,dismiss:"إخفاء التنبيه",actArchive:n=>`أُرشفت الحلقة «${n}»`,actUnarchive:n=>`أُعيدت الحلقة «${n}»`,actJoin:n=>`انضمام «${n}» عبر رقم الحلقة`,joinAnother:"الانضمام إلى حلقة أخرى",joinAnotherD:"اكتب رقم الحلقة الجديدة (٤ أرقام). يبقى سجلّك في الحلقات السابقة محفوظًا.",send:"إرسال",joinedWait:"أُرسل الطلب. انتظر موافقة المعلّم.",alreadyIn:"أنت في هذه الحلقة بالفعل.",hideClass:"إخفاء هذه الحلقة من صفحتي",hiddenClasses:"حلقات مخفية من صفحتك",showClass:"إظهار",classHidden:"أُخفيت من صفحتك، ولم يُحذف شيء.",todayL:"اليوم",plan:"الحفظ",planSub:"الحفظ والمراجعة",planBefore:n=>`تبدأ الخطة بعد ${n} يوم`,planEnd:"اكتملت الخطة",planEndD:"انتهت أسابيع الخطة التسعة. يمكن تسجيل الدروس المتأخرة من صفحة كل اسم.",weekN:n=>`الأسبوع ${n}`,revWeek:"أسبوع مراجعة",planSetT:"حدّد بداية الخطة",planSetD:"اختر يوم الأحد الذي يبدأ فيه الأسبوع الأول، فيظهر نصاب كل يوم تلقائيًا.",planStartBtn:"تحديد البداية",restDay:"يوم راحة",catchDay:"راحة واستدراك",catchD:"يوم مناسب لتسميع الدروس المتأخرة.",sard:"السرد",owedT:"دروس لم تُسمَّع في موعدها بعد",owedN:n=>`استدراك ${n}`,paceOwn:"خطة خاصة",paceClass:"مع الحلقة",pace:"السرعة",paceD:"«خطة خاصة»: الدرس التالي حين يكون الطالب جاهزًا، ولا يُحسب تأخير. تُقارن النتائج بخطته الخاصة.",allDone:"اكتملت كل الدروس",pickBtn:"اختيار أسماء",fairNote:"القاعدة واحدة للجميع: الدرس المتأخر يبقى في «الاستدراك» حتى يُسمَّع.",catchTitle:"الاستدراك",catchNote:"دروس فات موعدها ولم تُسمَّع بعد. تُسجَّل حين تُسمَّع، ولا تُحذف.",pickT:n=>`مراجعة عشوائية · ${n}`,pickRule:n=>`${n} أسماء من نصاب المراجعة. لكل اسم فرصة، والأسماء المسجّلة سابقًا «جزئي» أو «لم يُسمَّع» فرصتها أكبر. القاعدة نفسها للجميع.`,useThese:"اعتماد",pickAgain:"اختيار آخر",planStartT:"بداية الخطة",planStartD:"اختر أي يوم في الأسبوع الأول، فتبدأ الخطة من الأحد الذي قبله. الجمعة راحة والسبت يوم السرد كما في الجدول.",planStartsOn:d=>`يبدأ الأسبوع الأول: ${d}`,lessonsDone:"دروس مُتقنة",owedShort:"استدراك",revStyle:"طريقة المراجعة",styleAll:"قراءة النصاب كاملًا",styleRandom:"أسماء عشوائية",styleD:"«أسماء عشوائية»: ٥ أسماء (١٠ في أسابيع المراجعة) تُختار بقاعدة عادلة تميل إلى الأسماء الأضعف.",owedOne:"متأخر",markedOn:d=>`سُجّل ${d}`,weakT:"أسماء تحتاج عناية",weakD:"من تسجيلات «جزئي» و«لم يُسمَّع». تُرجَّح في المراجعة العشوائية.",revHist:"سجل المراجعة",pDone:"تم",pPartial:"جزئي",pMissed:"لم يُسمَّع",pg1:a=>`المتن ص ${a}`,pg2:(a,b)=>`المتن ص ${a}–${b}`,lesN:n=>`الدرس ${n}`,histHifz:"الحفظ",actHifz:(n,l,s)=>`${n}: ${l} ← ${s}`,actRev:(n,k,d,s)=>`${n}: ${k} ${d} ← ${s}`,actPClear:(n,k)=>`${n}: مُسح تسجيل ${k}`,todayPlan:"خطة اليوم",fullPlan:"كل الدروس",planT:"خطة الحفظ",planNow:x=>`اليوم: ${x}`,planChange:"تغيير البداية",hifzCol:"الحفظ",revCol:"المراجعة",codeChoose:"اكتب الرقم الذي تريده (٤ أرقام)، أو اضغط «رقم عشوائي». الرقم القديم يتوقف عن العمل.",codeRandom:"رقم عشوائي",iAmStudent:"طالب",iAmTeacher:"معلّم",whoAreYou:"أنشئ حسابًا بصفتك",yourName:"الاسم كما يعرفه المعلّم",classCode:"رقم الحلقة (٤ أرقام)",classCodeHelp:"يعطيك المعلّم هذا الرقم.",age13:"عمري ١٣ سنة أو أكثر",age13Help:"من هم دون ١٣ سنة لا يحتاجون حسابًا؛ يحتفظ المعلّم بسجلّاتهم.",errClass:"رقم الحلقة غير صحيح أو أن الانضمام مغلق. تأكّد منه مع المعلّم.",errName:"اكتب اسمك.",needAge:"هذا الخيار مطلوب لإنشاء حساب.",
  waitingT:"بانتظار موافقة المعلّم",waitingD:"أُرسل طلب انضمامك. ستظهر سجلّاتك هنا بعد موافقة المعلّم.",declinedT:"لم تتم الموافقة على الطلب",declinedD:"تواصل مع المعلّم إن كان هذا خطأ.",myPage:"صفحتي",myAtt:"حضوري",reportsSoon:"ستظهر هنا تقارير الحفظ والمراجعة بعد أن يُكملها المعلّم.",
  joinReqs:n=>`طلبات انضمام (${n})`,joinWaiting:n=>`${n} بانتظار موافقتك للانضمام`,approveNew:"إضافة كاسم جديد",matchTo:"أو اربطه باسم موجود:",pickName:"اختر الاسم",link:"ربط",decline:"رفض",approved:"تمت الموافقة",
  classCodeT:"رقم الحلقة للطلاب",classCodeD:"يكتب الطلاب هذا الرقم عند إنشاء الحساب، ثم توافق أنت على انضمامهم.",changeCode:"تغيير الرقم",codeTaken:"هذا الرقم مستخدم لحلقة أخرى. اختر رقمًا آخر.",code4:"اكتب ٤ أرقام.",joinOpen:"الانضمام مفتوح",joinClosed:"الانضمام مغلق",copyStuMsg:"نسخ رسالة للطلاب",
@@ -247,7 +256,7 @@ en:{portal:"Teacher portal",site:"The Most Beautiful Names of Allah",tagline:"Cl
  wk:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],wks:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],
  attSummary:"Attendance summary",streak:"Absent in a row now",backToSite:"Back to the website",stage:"Stage 1",
  count:n=>`${n} student${n===1?"":"s"}`,
- inRow:n=>`${n} unexcused in a row`,newClass:"New class",newClassD:"Each group (دفعة) gets its own class and number. Groups never mix.",classNamePh:"e.g. Group 7 · Period 3",create:"Create",archive:"Archive this class",archiveQ:n=>`Archive “${n}”?`,archiveD:"It leaves the list, and all its records stay saved. You can bring it back at any time.",archivedT:"Archived classes",unarchive:"Bring back",switchClass:"Class",classCreated:n=>`Created “${n}”`,fuT:n=>`${n} hasn’t attended for over a week without an excuse. Follow up?`,dismiss:"Dismiss",actArchive:n=>`Archived class “${n}”`,actUnarchive:n=>`Brought back class “${n}”`,actJoin:n=>`“${n}” joined with the class number`,joinAnother:"Join another class",joinAnotherD:"Type the new class number (4 digits). Your record in earlier classes stays saved.",send:"Send",joinedWait:"Request sent. Please wait for your teacher to approve.",alreadyIn:"You’re already in this class.",hideClass:"Hide this class from my page",hiddenClasses:"Classes hidden from your page",showClass:"Show",classHidden:"Hidden from your page. Nothing was deleted.",codeChoose:"Type the number you want (4 digits), or tap “Random number”. The old number stops working.",codeRandom:"Random number",iAmStudent:"Student",iAmTeacher:"Teacher",whoAreYou:"Create an account as a",yourName:"Your name, as your teacher knows it",classCode:"Class number (4 digits)",classCodeHelp:"Your teacher gives you this number.",age13:"I am 13 or older",age13Help:"Under 13s don’t need an account; the teacher keeps their records.",errClass:"That class number isn’t right, or joining is closed. Please check with your teacher.",errName:"Please type your name.",needAge:"Please tick this box to create an account.",
+ inRow:n=>`${n} unexcused in a row`,newClass:"New class",newClassD:"Each group (دفعة) gets its own class and number. Groups never mix.",classNamePh:"e.g. Group 7 · Period 3",create:"Create",archive:"Archive this class",archiveQ:n=>`Archive “${n}”?`,archiveD:"It leaves the list, and all its records stay saved. You can bring it back at any time.",archivedT:"Archived classes",unarchive:"Bring back",switchClass:"Class",classCreated:n=>`Created “${n}”`,fuT:n=>`${n} hasn’t attended for over a week without an excuse. Follow up?`,dismiss:"Dismiss",actArchive:n=>`Archived class “${n}”`,actUnarchive:n=>`Brought back class “${n}”`,actJoin:n=>`“${n}” joined with the class number`,joinAnother:"Join another class",joinAnotherD:"Type the new class number (4 digits). Your record in earlier classes stays saved.",send:"Send",joinedWait:"Request sent. Please wait for your teacher to approve.",alreadyIn:"You’re already in this class.",hideClass:"Hide this class from my page",hiddenClasses:"Classes hidden from your page",showClass:"Show",classHidden:"Hidden from your page. Nothing was deleted.",todayL:"Today",plan:"Memorization",planSub:"Hifz and review",planBefore:n=>`The plan starts in ${n} days`,planEnd:"The plan is complete",planEndD:"All 9 weeks are finished. Late lessons can still be marked on each student’s page.",weekN:n=>`Week ${n}`,revWeek:"Review week",planSetT:"Set the plan start",planSetD:"Choose the Sunday that starts Week 1, and each day’s lesson appears on its own.",planStartBtn:"Set start date",restDay:"Rest day",catchDay:"Rest and catch-up",catchD:"A good day to hear late lessons.",sard:"Full recital",owedT:"Lessons not yet recited on their day",owedN:n=>`${n} to catch up`,paceOwn:"Own pace",paceClass:"With the class",pace:"Pace",paceD:"“Own pace”: the next lesson comes when the student is ready, and nothing counts as late. Results are compared with their own plan.",allDone:"All lessons done",pickBtn:"Pick names",fairNote:"One rule for everyone: a late lesson stays under “Catch-up” until it’s recited.",catchTitle:"Catch-up",catchNote:"Lessons past their day and not recited yet. They’re marked when recited, never removed.",pickT:n=>`Random review · ${n}`,pickRule:n=>`${n} names from the review list. Every name can come up; names marked partial or not recited before are more likely. Same rule for everyone.`,useThese:"Use these",pickAgain:"Pick again",planStartT:"Plan start",planStartD:"Pick any day in Week 1; the plan starts on the Sunday before it. Friday is rest and Saturday is the full recital, as in the schedule.",planStartsOn:d=>`Week 1 starts: ${d}`,lessonsDone:"Lessons done",owedShort:"Catch-up",revStyle:"Review style",styleAll:"Read the whole list",styleRandom:"Random names",styleD:"“Random names”: 5 names (10 in review weeks), picked by a fair rule that leans toward weaker names.",owedOne:"Late",markedOn:d=>`marked ${d}`,weakT:"Names needing care",weakD:"From “partial” and “not recited” marks. They come up more often in random review.",revHist:"Review history",pDone:"Done",pPartial:"Partial",pMissed:"Not recited",pg1:a=>`Matn p. ${a}`,pg2:(a,b)=>`Matn pp. ${a}–${b}`,lesN:n=>`Lesson ${n}`,histHifz:"Memorization",actHifz:(n,l,s)=>`${n}: ${l} → ${s}`,actRev:(n,k,d,s)=>`${n}: ${k} ${d} → ${s}`,actPClear:(n,k)=>`${n}: cleared ${k}`,todayPlan:"Today’s plan",fullPlan:"All lessons",planT:"Memorization plan",planNow:x=>`Today: ${x}`,planChange:"Change start",hifzCol:"Hifz",revCol:"Review",codeChoose:"Type the number you want (4 digits), or tap “Random number”. The old number stops working.",codeRandom:"Random number",iAmStudent:"Student",iAmTeacher:"Teacher",whoAreYou:"Create an account as a",yourName:"Your name, as your teacher knows it",classCode:"Class number (4 digits)",classCodeHelp:"Your teacher gives you this number.",age13:"I am 13 or older",age13Help:"Under 13s don’t need an account; the teacher keeps their records.",errClass:"That class number isn’t right, or joining is closed. Please check with your teacher.",errName:"Please type your name.",needAge:"Please tick this box to create an account.",
  waitingT:"Waiting for your teacher",waitingD:"Your request to join was sent. Your records will appear here once your teacher approves.",declinedT:"Request not approved",declinedD:"Please contact your teacher if this is a mistake.",myPage:"My page",myAtt:"My attendance",reportsSoon:"Your Hifz and Review reports will appear here after your teacher finishes them.",
  joinReqs:n=>`Join requests (${n})`,joinWaiting:n=>`${n} waiting for you to approve`,approveNew:"Add as a new name",matchTo:"Or match to a name already on your list:",pickName:"Choose a name",link:"Match",decline:"Decline",approved:"Approved",
  classCodeT:"Class number for students",classCodeD:"Students type this number when they create an account. Then you approve them.",changeCode:"Change number",codeTaken:"Another class already uses this number. Please pick another.",code4:"Please type 4 digits.",joinOpen:"Joining is open",joinClosed:"Joining is closed",copyStuMsg:"Copy message for students",
@@ -306,7 +315,7 @@ function sheet(html,onMount){const ov=document.createElement("div");ov.className
 /* ---------- header + tabs ---------- */
 function header(title,sub,back){const nav=S.user&&!S.pendingDel;
  return `<header class="hd"><div class="in"><a class="brand" href="./"><span class="bm">الله</span><span class="bt">${t("portal")}<small>${t("site")}</small></span></a><div class="lsw" role="group" aria-label="${t("lang")}"><button data-lang="ar" aria-pressed="${LANG==="ar"}">ع</button><button data-lang="en" aria-pressed="${LANG==="en"}">EN</button></div></div>
- ${nav?`<nav class="tn" aria-label="${t("portal")}"><div class="in">${(S.profile?.role==="student"?[["mine","home"],["settings","gear"]]:[["today","cal"],["students","users"],["history","hist"],["settings","gear"]]).map(([v,i])=>`<button data-view="${v}" ${S.view===v||(v==="mine"&&S.view!=="settings"&&S.profile?.role==="student")||(v==="students"&&S.view==="student")||(v==="today"&&S.view==="report")?'aria-current="page"':""}>${ic(i)}<span>${t(v==="mine"?"myPage":v)}</span></button>`).join("")}</div></nav>`:""}</header>
+ ${nav?`<nav class="tn" aria-label="${t("portal")}"><div class="in">${(S.profile?.role==="student"?[["mine","home"],["settings","gear"]]:[["today","cal"],["plan","book"],["students","users"],["history","hist"],["settings","gear"]]).map(([v,i])=>`<button data-view="${v}" ${S.view===v||(v==="mine"&&S.view!=="settings"&&S.profile?.role==="student")||(v==="students"&&S.view==="student")||(v==="today"&&S.view==="report")?'aria-current="page"':""}>${ic(i)}<span>${t(v==="mine"?"myPage":v)}</span></button>`).join("")}</div></nav>`:""}</header>
  ${title?`<div class="ph"><div class="in">${back?`<button class="back" data-act="back" aria-label="${t("back")}">${ic("arrow")}</button>`:""}<div class="pt"><h1>${esc(title)}</h1>${sub?`<div class="mut sm">${esc(sub)}</div>`:""}</div></div></div>`:""}`}
 function tabbar(){return ""}
 
@@ -360,14 +369,15 @@ async function loadAll(){
 async function loadMine(){
  S.myReqs=await q(sb.from("join_requests").select("*").eq("student_user",S.user.id).order("created_at"));
  S.mine=await q(sb.from("students").select("*").eq("user_id",S.user.id));
- const ids=[...new Set(S.myReqs.map(r=>r.class_id))];S.myCls=ids.length?await q(sb.from("classes").select("id,name,off_days").in("id",ids)):[];
+ const ids=[...new Set(S.myReqs.map(r=>r.class_id))];S.myCls=ids.length?await q(sb.from("classes").select("id,name,off_days,plan_start").in("id",ids)):[];
  const vis=S.myReqs.filter(r=>!r.hidden_by_student);const want=LS.get("teacher.mycls","");
  S.req=vis.find(r=>r.class_id===want)||vis[vis.length-1]||null;
  S.cls=S.req?S.myCls.find(c=>c.id===S.req.class_id)||null:null;
  S.me=S.req?S.mine.find(m=>m.class_id===S.req.class_id)||null:null;
- S.att={};const sids=S.mine.map(m=>m.id);if(sids.length){const rows=await q(sb.from("attendance").select("student_id,day,status").in("student_id",sids).order("day"));for(const r of rows)(S.att[r.student_id]??={})[r.day]=r.status}}
+ S.att={};const sids=S.mine.map(m=>m.id);if(sids.length){const rows=await q(sb.from("attendance").select("student_id,day,status").in("student_id",sids).order("day"));for(const r of rows)(S.att[r.student_id]??={})[r.day]=r.status}
+ S.hifz={};S.rev={};if(sids.length){try{const[h,r]=await Promise.all([q(sb.from("hifz").select("*").in("student_id",sids)),q(sb.from("review").select("*").in("student_id",sids))]);for(const x of h)(S.hifz[x.student_id]??={})[x.lesson]=x;for(const x of r)(S.rev[x.student_id]??={})[x.day+"|"+x.kind]=x}catch(_){}}}
 async function loadReqs(){try{S.reqs=await q(sb.from("join_requests").select("*").eq("class_id",S.cls.id).eq("status","pending").order("created_at"))}catch(_){S.reqs=[]}}
-async function loadStudents(){S.students=await q(sb.from("students").select("*").eq("class_id",S.cls.id).order("sort_order").order("created_at"));await loadReqs();await loadAtt()}
+async function loadStudents(){S.students=await q(sb.from("students").select("*").eq("class_id",S.cls.id).order("sort_order").order("created_at"));await loadReqs();await loadAtt();await loadProg()}
 async function loadAtt(){const ids=S.students.map(s=>s.id);S.att={};if(!ids.length)return;
  const from=addDays(S.day,-120);const rows=await q(sb.from("attendance").select("student_id,day,status").in("student_id",ids).gte("day",from).order("day"));
  for(const r of rows)(S.att[r.student_id]??={})[r.day]=r.status}
@@ -390,7 +400,7 @@ async function allPresent(){const todo=active().filter(s=>!S.att[s.id]?.[S.day])
 
 /* ---------- views ---------- */
 function render(){if(!S.user){renderAuth();return}if(S.pendingDel){renderPending();return}if(S.profile?.role==="student"){S.view==="settings"?renderSettings():renderMine();return}
- ({report:renderReport,today:renderToday,students:renderStudents,student:renderStudent,history:renderHistory,settings:renderSettings}[S.view]||renderToday)()}
+ ({plan:renderPlan,report:renderReport,today:renderToday,students:renderStudents,student:renderStudent,history:renderHistory,settings:renderSettings}[S.view]||renderToday)()}
 
 function clsBar(){const cs=S.classes||[];return `<div class="clsbar">${cs.length>1?`<select class="inp" id="clsSel" aria-label="${t("switchClass")}">${cs.map(c=>`<option value="${c.id}" ${c.id===S.cls.id?"selected":""}>${esc(c.name)} · ${esc(c.join_code||"")}</option>`).join("")}</select>`:`<div class="mut sm" style="flex:1">${t("switchClass")}: <b>${esc(S.cls.name)}</b> · <span dir="ltr">${esc(S.cls.join_code||"")}</span></div>`}<button class="btn sm" data-act="newClass">${ic("plus")}${t("newClass")}</button></div>`}
 /* First day of the current unexcused run (used so a dismissed follow-up stays hidden until a new run starts). */
@@ -413,7 +423,7 @@ function renderToday(){
   <button class="btn blk" data-act="addStu">${ic("plus")}${t("addStudent")}</button>`;
  }
  app.innerHTML=`${header(S.cls.name,t("count",list.length))}<main>
- ${clsBar()}<div class="dayhd"><button class="rbtn prev" data-act="prev" aria-label="←">${ic("chev")}</button><div class="d"><b>${esc(fmtDay(day))}</b>${day!==todayIso()?`<button class="link sm" data-act="today">${t("goToday")}</button>`:`<span class="mut sm">${isOff(day)?t("dayOff"):t("today")}</span>`}</div><button class="rbtn next" data-act="next" aria-label="→">${ic("chev")}</button></div>
+ ${clsBar()}<div class="dayhd"><button class="rbtn prev" data-act="prev" aria-label="←">${ic("chev")}</button><div class="d"><b>${esc(fmtDay(day))}</b>${day!==todayIso()?`<button class="link sm" data-act="today">${t("goToday")}</button>`:`<span class="mut sm">${isOff(day)?t("dayOff"):t("todayL")}</span>`}</div><button class="rbtn next" data-act="next" aria-label="→">${ic("chev")}</button></div>
  ${(S.reqs||[]).length?`<button class="flag" data-view="students" style="width:100%;border:0;text-align:start;font:inherit">${ic("users")}<b style="flex:1">${t("joinWaiting",NUM(S.reqs.length))}</b>${ic("chev")}</button>`:""}
  ${list.length?`<button class="btn blk" data-act="report" style="margin-top:10px">${ic("chart")}${t("report")}</button>`:""}
  ${body}</main>${tabbar()}`;
@@ -423,12 +433,17 @@ function calHtml(sid){const a=S.att[sid]||{};const end=todayIso();const endD=fro
  let cells=t("wks").map(w=>`<div class="h">${w}</div>`).join("");
  for(let d=start;d<=addDays(end,6-endD.getDay());d=addDays(d,1)){const v=a[d];const cl=d>end?"x":v?ST[v].c:isOff(d)?"o":"";cells+=`<div class="c ${cl}">${NUM(fromIso(d).getDate())}</div>`}
  return `<div class="cal">${cells}</div><div class="legend" style="margin:12px 0 0"><span><i class="lg p"></i>${t("present")}</span><span><i class="lg a"></i>${t("absent")}</span><span><i class="lg e"></i>${t("excused")}</span></div>`}
+function minePlan(me){if(!S.cls?.plan_start)return"";const e0=planEntry(S.cls,todayIso());const e=stuPlan(me,e0);const owed=owedLes(me,todayIso());
+ let inner="";if(e.t==="hifz"||e.t==="rev"||e.t==="sard"){inner=`${e.t==="hifz"&&e.h!=null?`<div class="pl-r"><span class="pl-k">${t("tabHifz")}</span><div>${namesHtml(LES[e.h],"hz")}<div class="mut sm">${lesTitle(e.h)} · ${pgTxt(e.h)}</div></div></div>`:""}${(e.r||[]).length?`<div class="pl-r"><span class="pl-k">${e.t==="sard"?t("sard"):t("tabReview")}</span><div>${namesHtml(e.r.flatMap(itNames))}</div></div>`:""}`}
+ else inner=`<p class="mut" style="margin:0">${e.t==="rest"?t("restDay"):e.t==="catch"?t("catchDay"):esc(planHead(e))}</p>`;
+ return `<div class="card plan"><div class="pl-h">${t("todayPlan")} · ${esc(planHead(e0))}</div>${inner}${owed.length?`<div class="pl-r"><span class="pl-k" style="color:var(--warn)">${t("owedShort")}</span><div>${namesHtml(owed.flatMap(i=>LES[i]),"weak")}</div></div>`:""}</div>`}
 function renderMine(){
  const r=S.req,me=S.me;let body="";const vis=(S.myReqs||[]).filter(x=>!x.hidden_by_student),hid=(S.myReqs||[]).filter(x=>x.hidden_by_student);const cname=id=>S.myCls.find(c=>c.id===id)?.name||"—";
  if(me){const a=S.att[me.id]||{};const c={present:0,absent:0,excused:0};Object.values(a).forEach(v=>c[v]++);
   body=`<div class="sum" style="grid-template-columns:repeat(3,1fr)"><div class="p"><b>${NUM(c.present)}</b><span>${stIc("present")}${t("sPresent")}</span></div><div class="a"><b>${NUM(c.absent)}</b><span>${stIc("absent")}${t("sAbsent")}</span></div><div class="e"><b>${NUM(c.excused)}</b><span>${stIc("excused")}${t("sExcused")}</span></div></div>
+  ${minePlan(me)}
   <div class="card"><h2>${t("myAtt")}</h2>${calHtml(me.id)}</div>
-  <div class="card soon"><div class="ic">${ic("book")}</div><p class="mut" style="margin:0">${t("reportsSoon")}</p></div>`}
+  ${S.cls?.plan_start?`<details class="card"><summary style="font-weight:700;cursor:pointer">${t("fullPlan")}</summary><div style="margin-top:10px">${hifzTab(me)}</div></details>${reviewTab(me)}`:""}`}
  else if(r&&r.status==="declined")body=`<div class="card soon"><div class="ic">${ic("flag")}</div><b>${t("declinedT")}</b><p class="mut">${t("declinedD")}</p></div>`;
  else body=`<div class="card soon"><div class="ic">${ic("hist")}</div><b>${t("waitingT")}</b><p class="mut">${t("waitingD")}</p><button class="btn sm" data-act="refreshMine">↻</button></div>`;
  const tabs=vis.length>1?`<div class="tabs" role="tablist">${vis.map(x=>`<button role="tab" data-mycls="${x.class_id}" aria-selected="${x.class_id===r?.class_id}">${esc(cname(x.class_id))}</button>`).join("")}</div>`:"";
@@ -469,8 +484,9 @@ function renderStudent(){
   <div class="card"><div class="cal">${cells}</div><div class="legend" style="margin:12px 0 0"><span><i class="lg p"></i>${t("present")}</span><span><i class="lg a"></i>${t("absent")}</span><span><i class="lg e"></i>${t("excused")}</span></div></div>
   <div class="card"><h2>${t("attSummary")}</h2>${recent.length?recent.map(([d,v])=>`<div class="li" style="padding:8px 0"><div class="tx">${esc(fmtDay(d))}</div>${stBadge(v)}</div>`).join(""):`<p class="mut">${t("notMarked")}</p>`}</div>`;
  }else{
-  const msg={hifz:"soonHifz",review:"soonReview",scores:"soonScores",awards:"soonAwards"}[S.stuTab];const icn={hifz:"book",review:"undo",scores:"chart",awards:"star"}[S.stuTab];
-  body=`<div class="card soon"><div class="ic">${ic(icn)}</div><p class="mut" style="margin:0">${t(msg)}</p></div>`;
+  if(S.stuTab==="hifz")body=hifzTab(s);else if(S.stuTab==="review")body=reviewTab(s);else{
+  const msg={scores:"soonScores",awards:"soonAwards"}[S.stuTab];const icn={hifz:"book",review:"undo",scores:"chart",awards:"star"}[S.stuTab];
+  body=`<div class="card soon"><div class="ic">${ic(icn)}</div><p class="mut" style="margin:0">${t(msg)}</p></div>`;}
  }
  app.innerHTML=`${header(s.name,S.cls.name,true)}<main>
  <div class="tabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" data-stab="${k}" aria-selected="${S.stuTab===k}">${t(l)}</button>`).join("")}</div>
@@ -481,11 +497,12 @@ function renderStudent(){
 }
 
 async function renderHistory(){
- app.innerHTML=`${header(t("history"),S.cls.name)}<main><div class="chips" style="margin-bottom:12px">${[["all","histAll"],["attendance","histAtt"],["student","histStu"],["class","histSet"]].map(([k,l])=>`<button class="chip" data-hf="${k}" aria-pressed="${S.histF===k}">${t(l)}</button>`).join("")}</div><div class="card" id="hl"><div class="spin" style="margin:20px auto"></div></div></main>${tabbar()}`;
- try{let qq=sb.from("audit_log").select("*").order("at",{ascending:false}).limit(300);if(S.histF!=="all")qq=qq.eq("kind",S.histF);const rows=await q(qq);
+ app.innerHTML=`${header(t("history"),S.cls.name)}<main><div class="chips" style="margin-bottom:12px">${[["all","histAll"],["attendance","histAtt"],["hifz","histHifz"],["student","histStu"],["class","histSet"]].map(([k,l])=>`<button class="chip" data-hf="${k}" aria-pressed="${S.histF===k}">${t(l)}</button>`).join("")}</div><div class="card" id="hl"><div class="spin" style="margin:20px auto"></div></div></main>${tabbar()}`;
+ try{let qq=sb.from("audit_log").select("*").order("at",{ascending:false}).limit(300);if(S.histF==="hifz")qq=qq.in("kind",["hifz","review","sard"]);else if(S.histF!=="all")qq=qq.eq("kind",S.histF);const rows=await q(qq);
   const el=$("#hl");if(!el)return;
   el.innerHTML=rows.length?rows.map(r=>{let line="";const d=r.day?fmtShort(r.day):"";
    if(r.kind==="attendance")line=r.action==="set"?t("actSet",r.student_name,d,stLabel(r.new_value)):r.action==="change"?t("actChange",r.student_name,d,stLabel(r.old_value),stLabel(r.new_value)):t("actClear",r.student_name,d,stLabel(r.old_value));
+   else if(r.kind==="hifz"||r.kind==="review"||r.kind==="sard"){const les=r.kind==="hifz"?lesTitle(+String(r.old_value||"0").split(":")[0]):"";const k=r.kind==="hifz"?les:r.kind==="sard"?t("sard"):t("tabReview");const lab=v=>v&&PST[v]?t(PST[v].l):t("notMarked");line=r.action==="clear"?t("actPClear",r.student_name,k):r.kind==="hifz"?t("actHifz",r.student_name,les,lab(r.new_value)):t("actRev",r.student_name,k,d,lab(r.new_value))}
    else if(r.kind==="student")line={add:()=>t("actAdd",r.new_value),rename:()=>t("actRename",r.old_value,r.new_value),remove:()=>t("actRemove",r.student_name),join:()=>t("actJoin",r.student_name),restore:()=>t("actRestore",r.student_name),note:()=>t("actNote",r.student_name)}[r.action]?.()||r.action;
    else if(r.kind==="class")line=r.action==="off_days"?t("actOff",offTxt(r.old_value),offTxt(r.new_value)):r.action==="archive"?t("actArchive",r.new_value):r.action==="unarchive"?t("actUnarchive",r.new_value):t("actClass",r.old_value,r.new_value);
    const who=r.actor===S.user.id?t("you"):(r.actor_email||"—");
@@ -500,6 +517,7 @@ function renderSettings(){
  ${S.profile?.role==="student"?"":`${S.invite?`<div class="card"><h2>${t("invites")}</h2><p class="mut sm" style="margin-top:0">${t("invitesD")}</p><div class="copy" style="padding-bottom:12px;font-size:1.15rem;font-weight:700;letter-spacing:.06em;direction:ltr;text-align:center">${esc(S.invite.code.slice(0,4)+" "+S.invite.code.slice(4))}</div><div class="row2" style="margin-top:10px"><button class="btn sm pri" data-act="copyInvite">${ic("copy")}${t("copyMsg")}</button><button class="btn sm" data-act="newInvite">${t("newCode")}</button></div></div>`:""}
  ${S.profile?.role!=="student"&&S.cls?.join_code?`<div class="card"><h2>${t("classCodeT")}</h2><p class="mut sm" style="margin-top:0">${t("classCodeD")}</p><div class="copy" style="padding-bottom:12px;font-size:2rem;font-weight:700;letter-spacing:.25em;direction:ltr;text-align:center">${esc(S.cls.join_code)}</div>
   <div class="row2" style="margin-top:10px"><button class="btn sm pri" data-act="copyStu">${ic("copy")}${t("copyStuMsg")}</button><button class="btn sm" data-act="changeCode">${t("changeCode")}</button><button class="chip" data-act="toggleJoin" aria-pressed="${S.cls.join_open}">${S.cls.join_open?t("joinOpen"):t("joinClosed")}</button></div></div>`:""}
+ <div class="card"><h2>${t("planT")}</h2>${S.cls.plan_start?`<p style="margin:0 0 4px"><b>${esc(t("planStartsOn",fmtDay(S.cls.plan_start)))}</b></p><p class="mut sm" style="margin:0 0 10px">${esc(t("planNow",planHead(planEntry(S.cls,todayIso()))))}</p>`:`<p class="mut sm" style="margin-top:0">${t("planSetD")}</p>`}<button class="btn sm${S.cls.plan_start?"":" pri"}" data-act="planStart">${ic("cal")}${S.cls.plan_start?t("planChange"):t("planStartBtn")}</button></div>
  <div class="card"><h2>${t("klass")}</h2><div class="fld"><label for="cn">${t("className")}</label><div class="row2"><input class="inp" id="cn" maxlength="80" value="${esc(S.cls.name)}" style="flex:1"><button class="btn" data-act="saveCls">${t("save")}</button></div></div>
   <div class="fld"><label>${t("offDays")}</label><div class="chips">${t("wk").map((w,i)=>`<button class="chip" data-off="${i}" aria-pressed="${off.includes(i)}">${w}</button>`).join("")}</div>
   <div class="row2" style="margin-top:6px"><button class="link sm" data-preset="4">${t("presetUS")}</button><button class="link sm" data-preset="5">${t("presetSA")}</button></div></div>
@@ -530,9 +548,12 @@ function renderReport(){
  const day=S.day,week=S.rep==="week",list=reportOrder(day);const days=week?weekDays(day):[day];
  const title=week?t("repWeek"):t("repDay");const sub=week?`${fmtShort(days[0])} – ${fmtShort(days[days.length-1])}`:fmtDay(day);
  const tot={present:0,absent:0,excused:0};
+ const pe=!week&&planEntry(S.cls,day);const repP=pe&&["hifz","rev","sard"].includes(pe.t);
+ const repH=s=>{const sp=stuPlan(s,pe);if(sp.t!=="hifz"||sp.h==null)return"<span class='dash'>–</span>";const h=hifzOf(s.id,sp.h);return h?pIc(h.status):"<span class='dash'>–</span>"};
+ const repR=s=>{const r=S.rev?.[s.id]?.[day+"|"+(pe.t==="sard"?"sard":"review")];return r?pIc(r.status):"<span class='dash'>–</span>"};
  const rows=list.map((s,i)=>{const a=S.att[s.id]||{};const c={present:0,absent:0,excused:0};days.forEach(x=>{if(a[x])c[a[x]]++,tot[a[x]]++});const la=longAbsent(s.id,day);
-  return `<tr class="${la?"la":""}"><td>${NUM(i+1)}</td><td class="n">${esc(s.name)}${la?` <span class="pill">${t("longAbs")}</span>`:""}</td>${week?days.map(x=>`<td>${a[x]?stIc(a[x]):"<span class='dash'>–</span>"}</td>`).join("")+`<td>${NUM(c.present)}</td><td>${NUM(c.absent)}</td><td>${NUM(c.excused)}</td>`:`<td>${stBadge(a[day])}</td>`}</tr>`}).join("");
- const head=week?`<th>${t("no")}</th><th class="n">${t("name")}</th>${days.map(x=>`<th>${t("wks")[fromIso(x).getDay()]}<br><small>${NUM(fromIso(x).getDate())}</small></th>`).join("")}<th>${stIc("present")}</th><th>${stIc("absent")}</th><th>${stIc("excused")}</th>`:`<th>${t("no")}</th><th class="n">${t("name")}</th><th>${t("status")}</th>`;
+  return `<tr class="${la?"la":""}"><td>${NUM(i+1)}</td><td class="n">${esc(s.name)}${la?` <span class="pill">${t("longAbs")}</span>`:""}</td>${week?days.map(x=>`<td>${a[x]?stIc(a[x]):"<span class='dash'>–</span>"}</td>`).join("")+`<td>${NUM(c.present)}</td><td>${NUM(c.absent)}</td><td>${NUM(c.excused)}</td>`:`<td>${stBadge(a[day])}</td>${repP?`<td>${repH(s)}</td><td>${repR(s)}</td>`:""}`}</tr>`}).join("");
+ const head=week?`<th>${t("no")}</th><th class="n">${t("name")}</th>${days.map(x=>`<th>${t("wks")[fromIso(x).getDay()]}<br><small>${NUM(fromIso(x).getDate())}</small></th>`).join("")}<th>${stIc("present")}</th><th>${stIc("absent")}</th><th>${stIc("excused")}</th>`:`<th>${t("no")}</th><th class="n">${t("name")}</th><th>${t("status")}</th>${repP?`<th>${t("hifzCol")}</th><th>${pe.t==="sard"?t("sard"):t("revCol")}</th>`:""}`;
  app.innerHTML=`${header(title,sub,true)}<main>
  <div class="row2" style="margin-bottom:12px"><button class="btn pri" data-act="print" style="flex:1">${ic("dl")}${t("print")}</button><button class="btn" data-act="repcsv">${t("csv")}</button></div>
  <div class="chips" style="margin-bottom:12px"><button class="chip" data-rep="day" aria-pressed="${!week}">${t("repDay")}</button><button class="chip" data-rep="week" aria-pressed="${week}">${t("repWeek")}</button></div>
@@ -547,13 +568,115 @@ function reportCsv(){const day=S.day,week=S.rep==="week",list=reportOrder(day);c
  const lines=[head,...list.map((s,i)=>{const a=S.att[s.id]||{};const c={present:0,absent:0,excused:0};const cells=days.map(x=>{if(a[x])c[a[x]]++;return a[x]?t(a[x]):""});return [i+1,s.name+(longAbsent(s.id,day)?` (${t("longAbs")})`:""),...cells,...(week?[c.present,c.absent,c.excused]:[])]})].map(r=>r.map(csvCell).join(","));
  download(`attendance-${week?"week":"day"}-${day}.csv`,"\ufeff"+lines.join("\r\n"),"text/csv;charset=utf-8")}
 
+/* ---------- Stage 2: memorization plan (from the program's «خطة حفظ» schedule and the متن page numbers) ---------- */
+const LES=[["الرب","الله","الرحمن","الرحيم"],["الملك","المليك","الحي","القيوم"],["الواحد","الأحد","الصمد"],["الخلاق","الخالق","البارئ","المصور"],["الرازق","الرزاق","الهادي"],["العليم","الخبير","الحكيم","السميع"],["البصير","الحميد","المجيد"],["الكبير","العظيم","العلي","الأعلى","المتعال"],["القوي","المتين","القدوس","السلام"],["المؤمن","المهيمن","العزيز"],["الجبار","المتكبر","القدير","القادر","المقتدر"],["الشهيد","الرقيب","الحسيب"],["الحفيظ","المحيط","الواسع","المقيت"],["الأول","الآخر","الظاهر","الباطن","الحكم"],["الغني","الشاكر","الشكور"],["المعطي","الجواد","الكريم","الأكرم"],["الحق","اللطيف"],["البر","الرؤوف","الحليم"],["الكافي","القريب","المجيب"],["القهار","القاهر","القابض","الباسط","الوهاب"],["العفو","الغفور","الغفار","التواب"],["الفتاح","النور","الودود"],["الولي","المولى"],["النصير","الديان","الوارث"],["الوكيل","الكفيل","المحسن","الطيب"],["الشافي","المقدم","المؤخر"],["الجميل","المنان"],["الحيي","الستير","الستار"],["السيد","الرفيق","الوتر"]];
+/* متن page for each lesson (first–last page) */
+const LPG=[[3,5],[6,7],[8,9],[10,10],[11,12],[13,15],[16,18],[19,20],[21,22],[23,25],[26,28],[29,31],[32,35],[36,37],[38,39],[40,41],[42,43],[44,46],[47,49],[50,52],[53,54],[55,57],[58,58],[59,61],[62,64],[65,66],[67,68],[69,69],[70,72]];
+const rg=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
+const PLAN=(()=>{const R={t:"rest"},H=(h,r)=>({t:"hifz",h,r}),V=r=>({t:"rev",r}),SD=r=>({t:"sard",r}),C={t:"catch"};
+ return [
+ [H(0,[]),H(1,[0]),H(2,[0,1]),H(3,[0,1,2]),H(4,[0,1,2,3]),R,SD(rg(0,4))],
+ [H(5,rg(0,4)),H(6,rg(1,5)),H(7,rg(2,6)),H(8,rg(3,7)),H(9,rg(4,8)),R,SD(rg(0,9))],
+ [H(10,rg(5,9)),H(11,rg(6,10)),H(12,rg(7,11)),H(13,rg(8,12)),H(14,rg(9,13)),R,SD(rg(0,14))],
+ [V([0,1,2]),V([3,4,5]),V([6,7,8]),V([9,10,11]),V([12,13,14]),C,C],
+ [H(15,[0,1,2]),H(16,[3,4,5,15]),H(17,[6,7,8,15,[16,["الحق"]]]),H(18,[9,10,11,15,16,17]),H(19,[12,13,14,15,16,17,18]),R,SD(rg(0,19))],
+ [H(20,rg(15,19)),H(21,rg(15,20)),H(22,rg(16,21)),H(23,[[16,["اللطيف"]],...rg(17,22)]),H(24,rg(19,23)),R,SD(rg(10,24))],
+ [H(25,rg(20,24)),H(26,rg(20,25)),H(27,rg(21,26)),H(28,rg(22,27)),R,R,SD(rg(15,28))],
+ [V(rg(15,19)),V([0,1,2,3,[4,["الرازق","الرزاق"]]]),V([[4,["الهادي"]],5,6,7]),V([8,9,10,11]),V([12,13,14]),R,R],
+ [V(rg(15,19)),V(rg(20,24)),V(rg(25,28))]]})();
+/* the plan day on which each lesson is memorized (days from plan start) */
+const LDAY=(()=>{const m=[];PLAN.forEach((w,wi)=>w.forEach((e,di)=>{if(e.t==="hifz")m[e.h]=wi*7+di}));return m})();
+const itNames=it=>Array.isArray(it)?it[1]:LES[it];
+const itLes=it=>Array.isArray(it)?it[0]:it;
+const daysBetween=(a,b)=>Math.round((fromIso(b)-fromIso(a))/864e5);
+const sundayOf=iso=>addDays(iso,-fromIso(iso).getDay());
+function planEntry(cls,day){if(!cls?.plan_start)return null;const n=daysBetween(cls.plan_start,day);if(n<0)return{t:"before",n};const w=Math.floor(n/7),d=n%7;const e=PLAN[w]?.[d];if(!e)return{t:"end",n};return{...e,w,d,n}}
+const lesDate=(cls,i)=>cls?.plan_start?addDays(cls.plan_start,LDAY[i]):null;
+const pgTxt=i=>{const[a,b]=LPG[i];return a===b?t("pg1",NUM(a)):t("pg2",NUM(a),NUM(b))};
+const lesTitle=i=>t("lesN",NUM(i+1));
+const namesHtml=(arr,cls="")=>`<span class="nmz ${cls}">${arr.map(n=>`<b>${esc(n)}</b>`).join("")}</span>`;
+/* progress lookups */
+const hifzOf=(sid,i)=>S.hifz?.[sid]?.[i]||null;
+const doneLes=sid=>LES.map((_,i)=>i).filter(i=>hifzOf(sid,i)?.status==="done");
+function owedLes(s,day){if(s.pace==="own"||!S.cls?.plan_start)return[];return LES.map((_,i)=>i).filter(i=>{const d=lesDate(S.cls,i);return d<day&&hifzOf(s.id,i)?.status!=="done"})}
+/* what one student has today (own-pace students go at their own speed) */
+function stuPlan(s,e){if(!e||!["hifz","rev","sard"].includes(e.t))return e;
+ if(s.pace!=="own")return e;
+ const done=doneLes(s.id);const next=LES.findIndex((_,i)=>hifzOf(s.id,i)?.status!=="done");
+ if(e.t==="sard")return{...e,r:done};
+ if(e.t==="rev")return{...e,r:done.slice(-5)};
+ return{...e,h:next<0?null:next,r:done.slice(-5)}}
+/* fair random review: every name can be picked; names marked partial/missed before are more likely */
+function weakW(sid){const w={};const bump=(n,k)=>w[n]=(w[n]||0)+k;
+ for(const[i,h]of Object.entries(S.hifz?.[sid]||{}))if(h.status!=="done")LES[i].forEach(n=>bump(n,h.status==="missed"?2:1));
+ for(const r of Object.values(S.rev?.[sid]||{})){if(r.status==="done")continue;const k=r.status==="missed"?2:1;(r.picked||[]).forEach(n=>bump(n,k))}return w}
+function pickNames(sid,items,count){const pool=[...new Set(items.flatMap(itNames))];const w=weakW(sid);const out=[];const bag=pool.map(n=>[n,1+(w[n]||0)]);
+ while(out.length<count&&bag.length){const tot=bag.reduce((a,[,x])=>a+x,0);let r=crypto.getRandomValues(new Uint32Array(1))[0]/2**32*tot;let k=0;for(;k<bag.length-1;k++){r-=bag[k][1];if(r<0)break}out.push(bag[k][0]);bag.splice(k,1)}
+ return out}
+const PST={done:{i:"sP",c:"p",l:"pDone"},partial:{i:"sE",c:"e",l:"pPartial"},missed:{i:"sA",c:"a",l:"pMissed"}};
+const pIc=k=>`<svg class="i si ${PST[k].c}" viewBox="0 0 24 24" aria-hidden="true">${IC[PST[k].i]}</svg>`;
+const pBadge=k=>k?`<span class="sb ${PST[k].c}">${pIc(k)}${t(PST[k].l)}</span>`:`<span class="sb">${t("notMarked")}</span>`;
+const pSeg=(attr,cur,dis)=>`<div class="seg" role="group">${["done","partial","missed"].map(k=>`<button class="${PST[k].c}" ${attr} data-ps="${k}" aria-pressed="${cur===k}" ${dis?"disabled":""}>${pIc(k)}<span>${t(PST[k].l)}</span></button>`).join("")}</div>`;
+async function loadProg(){const ids=S.students.map(s=>s.id);S.hifz={};S.rev={};if(!ids.length)return;
+ try{const[h,r]=await Promise.all([q(sb.from("hifz").select("*").in("student_id",ids)),q(sb.from("review").select("*").in("student_id",ids).gte("day",addDays(todayIso(),-200)))]);
+  for(const x of h)(S.hifz[x.student_id]??={})[x.lesson]=x;for(const x of r)(S.rev[x.student_id]??={})[x.day+"|"+x.kind]=x}catch(e){toast(errText(e))}}
+function planHead(e){if(!e)return"";if(e.t==="before")return t("planBefore",NUM(-e.n));if(e.t==="end")return t("planEnd");return `${t("weekN",NUM(e.w+1))} · ${t("wk")[(e.d)%7]}${[3,7,8].includes(e.w)?` · ${t("revWeek")}`:""}`}
+function renderPlan(){
+ if(S.view!=="plan")return;const day=S.day,e=planEntry(S.cls,day),list=active(),fut=day>todayIso();let body="";
+ if(!S.cls.plan_start)body=`<div class="card soon"><div class="ic">${ic("book")}</div><b>${t("planSetT")}</b><p class="mut">${t("planSetD")}</p><button class="btn pri" data-act="planStart">${ic("cal")}${t("planStartBtn")}</button></div>`;
+ else if(e.t==="before"||e.t==="end")body=`<div class="card soon"><div class="ic">${ic("book")}</div><b>${esc(planHead(e))}</b>${e.t==="end"?`<p class="mut">${t("planEndD")}</p>`:""}</div>`;
+ else if(e.t==="rest"||e.t==="catch")body=`<div class="card off"><div class="soon" style="padding:0"><div class="ic">${ic("leaf")}</div></div><b>${e.t==="rest"?t("restDay"):t("catchDay")}</b>${e.t==="catch"?`<p class="mut">${t("catchD")}</p>`:""}</div>${owedCard(list,day)}`;
+ else{
+  const kind=e.t==="sard"?"sard":"review";
+  const today=`<div class="card plan"><div class="pl-h">${esc(planHead(e))}</div>
+   ${e.t==="hifz"?`<div class="pl-r"><span class="pl-k">${t("tabHifz")}</span><div>${namesHtml(LES[e.h],"hz")}<div class="mut sm">${lesTitle(e.h)} · ${pgTxt(e.h)}</div></div></div>`:""}
+   ${e.r?.length?`<div class="pl-r"><span class="pl-k">${e.t==="sard"?t("sard"):t("tabReview")}</span><div>${namesHtml(e.r.flatMap(itNames))}</div></div>`:e.t==="hifz"?`<div class="pl-r"><span class="pl-k">${t("tabReview")}</span><div class="mut">—</div></div>`:""}</div>`;
+  const rows=list.map(s=>{const sp=stuPlan(s,e);const a=S.att[s.id]?.[day];const owed=owedLes(s,day).length;const rv=S.rev[s.id]?.[day+"|"+kind];const rnd=s.review_style==="random"&&kind==="review";const picks=(S.picks?.[s.id+"|"+day])||rv?.picked;
+   const hzDayMatch=sp.t==="hifz"&&sp.h!=null?hifzOf(s.id,sp.h)?.status:null;
+   return `<div class="pst"><div class="pst-h"><div class="av">${esc(initials(s.name))}</div><button class="nm" data-stu="${s.id}" data-stab2="hifz">${esc(s.name)}${a&&a!=="present"?`<small class="mut">${t(a)}</small>`:""}</button>${owed?`<span class="pill owe" title="${t("owedT")}">${t("owedN",NUM(owed))}</span>`:""}${s.pace==="own"?`<span class="pill">${t("paceOwn")}</span>`:""}</div>
+    ${sp.t==="hifz"?(sp.h==null?`<div class="mut sm">${t("allDone")}</div>`:`<div class="pr"><div class="pr-l">${t("tabHifz")}<small>${s.pace==="own"&&sp.h!==e.h?esc(LES[sp.h].join("، ")):lesTitle(sp.h)}</small></div>${pSeg(`data-hz="${s.id}" data-les="${sp.h}"`,hzDayMatch,fut)}</div>`):""}
+    ${(sp.r||[]).length||kind==="sard"?`<div class="pr"><div class="pr-l">${kind==="sard"?t("sard"):t("tabReview")}${rnd?`<small>${picks?esc(picks.join("، ")):`<button class="link sm" data-pick="${s.id}" style="min-height:0;padding:0">${t("pickBtn")}</button>`}</small>`:""}</div>${pSeg(`data-rv="${s.id}" data-kind="${kind}"`,rv?.status,fut)}</div>`:""}
+   </div>`}).join("");
+  body=`${today}${list.length?`<div class="card">${rows}</div>`:`<div class="card soon"><p>${t("noStudents")}</p></div>`}${owedCard(list,day)}<p class="mut sm" style="text-align:center">${t("fairNote")}</p>`;
+ }
+ app.innerHTML=`${header(S.cls.name,t("planSub"))}<main>${clsBar()}
+ <div class="dayhd"><button class="rbtn prev" data-act="pprev" aria-label="←">${ic("chev")}</button><div class="d"><b>${esc(fmtDay(day))}</b>${day!==todayIso()?`<button class="link sm" data-act="ptoday">${t("goToday")}</button>`:`<span class="mut sm">${t("todayL")}</span>`}</div><button class="rbtn next" data-act="pnext" aria-label="→">${ic("chev")}</button></div>
+ ${body}</main>`;
+}
+function owedCard(list,day){const o=list.map(s=>[s,owedLes(s,day)]).filter(([,l])=>l.length);if(!o.length)return"";
+ return `<div class="card"><h2>${t("catchTitle")}</h2><p class="mut sm" style="margin-top:0">${t("catchNote")}</p>${o.map(([s,l])=>`<div class="li"><div class="tx"><b>${esc(s.name)}</b><div class="mut sm">${l.map(i=>esc(LES[i].join("، "))).join(" · ")}</div></div><button class="btn sm" data-stu="${s.id}" data-stab2="hifz">${ic("chev")}</button></div>`).join("")}</div>`}
+async function setHifz(sid,les,status,day){const cur=hifzOf(sid,les);const next=cur?.status===status?null:status;const prevMap={...(S.hifz[sid]||{})};
+ if(next)(S.hifz[sid]??={})[les]={...(cur||{}),student_id:sid,lesson:les,status:next,day};else delete S.hifz[sid][les];render();
+ try{if(next){const r=await q(sb.from("hifz").upsert({student_id:sid,lesson:les,status:next,day,updated_at:new Date().toISOString()},{onConflict:"student_id,lesson"}).select().single());S.hifz[sid][les]=r}
+  else await q(sb.from("hifz").delete().eq("student_id",sid).eq("lesson",les))}catch(err){S.hifz[sid]=prevMap;render();toast(errText(err))}}
+async function setReview(sid,kind,status,day){const key=day+"|"+kind;const cur=S.rev[sid]?.[key];const next=cur?.status===status?null:status;const picked=S.picks?.[sid+"|"+day]||cur?.picked||null;
+ if(next)(S.rev[sid]??={})[key]={...(cur||{}),student_id:sid,day,kind,status:next,picked};else delete S.rev[sid][key];render();
+ try{if(next){const r=await q(sb.from("review").upsert({student_id:sid,day,kind,status:next,picked,updated_at:new Date().toISOString()},{onConflict:"student_id,day,kind"}).select().single());S.rev[sid][key]=r}
+  else await q(sb.from("review").delete().eq("student_id",sid).eq("day",day).eq("kind",kind))}catch(err){if(cur)S.rev[sid][key]=cur;else delete S.rev[sid]?.[key];render();toast(errText(err))}}
+function pickSheet(s){const e=stuPlan(s,planEntry(S.cls,S.day));const n=[3,7,8].includes(e?.w)?10:5;let names=pickNames(s.id,e?.r||[],n);
+ sheet(`<h2>${t("pickT",s.name)}</h2><p class="mut sm" style="margin-top:0">${t("pickRule",NUM(n))}</p><div id="pk"></div><div class="row2" style="margin-top:12px"><button class="btn pri" style="flex:1" data-y>${t("useThese")}</button><button class="btn" data-again>${t("pickAgain")}</button><button class="btn" data-x>${t("cancel")}</button></div>`,(el,close)=>{
+  const draw=()=>el.querySelector("#pk").innerHTML=namesHtml(names,"big");draw();el.querySelector("[data-x]").onclick=close;
+  el.querySelector("[data-again]").onclick=()=>{names=pickNames(s.id,e?.r||[],n);draw()};
+  el.querySelector("[data-y]").onclick=()=>{(S.picks??={})[s.id+"|"+S.day]=names;close();render()}})}
+function planStartSheet(){const v=S.cls.plan_start||sundayOf(todayIso());sheet(`<h2>${t("planStartT")}</h2><p class="mut sm" style="margin-top:0">${t("planStartD")}</p><form id="fps"><div class="fld"><input class="inp" type="date" id="psd" value="${v}" required></div><p class="mut sm" id="psn"></p><div class="row2"><button class="btn pri" style="flex:1">${t("save")}</button><button type="button" class="btn" data-x>${t("cancel")}</button></div></form>`,(el,close)=>{el.querySelector("[data-x]").onclick=close;const i=el.querySelector("#psd");const note=()=>{if(!i.value)return;el.querySelector("#psn").textContent=t("planStartsOn",fmtDay(sundayOf(i.value)))};i.oninput=note;note();
+ el.querySelector("#fps").onsubmit=async e=>{e.preventDefault();if(!i.value)return;close();await saveClass({plan_start:sundayOf(i.value)});S.view="plan";render()}})}
+/* student page: memorization tab */
+function hifzTab(s){const day=todayIso();const owed=owedLes(s,day);const done=doneLes(s.id).length;
+ return `<div class="sum" style="grid-template-columns:repeat(3,1fr)"><div class="p"><b>${NUM(done)}/${NUM(LES.length)}</b><span>${t("lessonsDone")}</span></div><div class="a"><b>${NUM(owed.length)}</b><span>${t("owedShort")}</span></div><div><b style="font-size:.95rem;line-height:1.9">${s.pace==="own"?t("paceOwn"):t("paceClass")}</b><span>${t("pace")}</span></div></div>
+ ${S.profile?.role==="student"?"":`<div class="card"><h2>${t("pace")}</h2><div class="chips"><button class="chip" data-pace="class" aria-pressed="${s.pace!=="own"}">${t("paceClass")}</button><button class="chip" data-pace="own" aria-pressed="${s.pace==="own"}">${t("paceOwn")}</button></div><p class="mut sm" style="margin:8px 0 0">${t("paceD")}</p>
+  <h2 style="margin-top:16px">${t("revStyle")}</h2><div class="chips"><button class="chip" data-rstyle="all" aria-pressed="${s.review_style!=="random"}">${t("styleAll")}</button><button class="chip" data-rstyle="random" aria-pressed="${s.review_style==="random"}">${t("styleRandom")}</button></div><p class="mut sm" style="margin:8px 0 0">${t("styleD")}</p></div>`}
+ <div class="card">${LES.map((names,i)=>{const h=hifzOf(s.id,i);const d=lesDate(S.cls,i);const late=owed.includes(i);return `<div class="les${late?" late":""}"><div class="les-h"><span class="les-n">${NUM(i+1)}</span><div class="tx">${namesHtml(names)}<div class="mut sm">${pgTxt(i)}${d?` · ${esc(fmtShort(d))}`:""}${late?` · <b style="color:var(--warn)">${t("owedOne")}</b>`:""}${h?` · ${t("markedOn",esc(fmtShort(h.day)))}`:""}</div></div>${S.profile?.role==="student"?pBadge(h?.status):""}</div>${S.profile?.role==="student"?"":pSeg(`data-hz="${s.id}" data-les="${i}" data-today="1"`,h?.status)}</div>`}).join("")}</div>`}
+function reviewTab(s){const rows=Object.values(S.rev?.[s.id]||{}).sort((a,b)=>b.day.localeCompare(a.day));const w=weakW(s.id);const weak=Object.entries(w).sort((a,b)=>b[1]-a[1]).slice(0,10);
+ return `${weak.length?`<div class="card"><h2>${t("weakT")}</h2><p class="mut sm" style="margin-top:0">${t("weakD")}</p>${namesHtml(weak.map(([n])=>n),"weak")}</div>`:""}
+ <div class="card"><h2>${t("revHist")}</h2>${rows.length?rows.slice(0,60).map(r=>`<div class="li" style="padding:8px 0"><div class="tx">${esc(fmtDay(r.day))}<div class="mut sm">${r.kind==="sard"?t("sard"):t("tabReview")}${r.picked?.length?` · ${esc(r.picked.join("، "))}`:""}</div></div>${pBadge(r.status)}</div>`).join(""):`<p class="mut" style="margin:0">${t("notMarked")}</p>`}</div>`}
+
 /* ---------- downloads ---------- */
 function download(name,text,type){const b=new Blob([text],{type});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
 const csvCell=v=>{let s=String(v??"");if(/^[=+\-@]/.test(s))s="'"+s;return /[",\n]/.test(s)?`"${s.replace(/"/g,'""')}"`:s};
 async function doDownload(kind){
  try{const ids=S.students.map(s=>s.id);const rows=ids.length?await q(sb.from("attendance").select("student_id,day,status,updated_at").in("student_id",ids).order("day")):[];
   const name=id=>S.students.find(s=>s.id===id)?.name||"";
-  if(kind==="json"){const log=await q(sb.from("audit_log").select("*").order("at"));LS.set("teacher.backup",new Date().toISOString());download(`teacher-backup-${todayIso()}.json`,JSON.stringify({exported:new Date().toISOString(),class:S.cls,students:S.students,attendance:rows,history:log},null,2),"application/json");return}
+  if(kind==="json"){const log=await q(sb.from("audit_log").select("*").order("at"));LS.set("teacher.backup",new Date().toISOString());const hz=ids.length?await q(sb.from("hifz").select("*").in("student_id",ids)):[];const rv=ids.length?await q(sb.from("review").select("*").in("student_id",ids)):[];download(`teacher-backup-${todayIso()}.json`,JSON.stringify({exported:new Date().toISOString(),class:S.cls,students:S.students,attendance:rows,hifz:hz,review:rv,history:log},null,2),"application/json");return}
   const pick=rows.filter(r=>kind==="all"||r.status===kind||(kind==="absent"&&r.status==="excused"));
   const head=LANG==="ar"?["التاريخ","اليوم","الطالب","الحالة"]:["Date","Day","Student","Status"];
   const lines=[head,...pick.map(r=>[r.day,t("wk")[fromIso(r.day).getDay()],name(r.student_id),t(r.status)])].map(r=>r.map(csvCell).join(","));
@@ -595,7 +718,11 @@ document.addEventListener("click",async e=>{const b=e.target.closest("button,[da
   try{const{data:r,error}=await sb.rpc("answer_join",{p_request:d.jr,p_action:d.ja,p_student:sid});if(error)throw error;if(r!=="ok")throw{message:r};await loadStudents();renderStudents();toast(d.ja==="decline"?t("saved"):t("approved"))}catch(e){toast(errText(e))}return}
  if(d.view){S.view=d.view;S.forceDay=false;window.scrollTo(0,0);render();if(d.view==="today")loadAtt().then(renderToday).catch(()=>{});return}
  if(d.mark){setStatus(d.mark,d.st);return}
- if(d.stu){S.stu=d.stu;S.stuTab="att";S.view="student";window.scrollTo(0,0);render();return}
+ if(d.hz){setHifz(d.hz,+d.les,d.ps,d.today?todayIso():S.day);return}
+ if(d.rv){setReview(d.rv,d.kind,d.ps,S.day);return}
+ if(d.pick){const s=S.students.find(x=>x.id===d.pick);s&&pickSheet(s);return}
+ if(d.pace||d.rstyle){const s=S.students.find(x=>x.id===S.stu);if(!s)return;const patch=d.pace?{pace:d.pace}:{review_style:d.rstyle};try{const r=await q(sb.from("students").update(patch).eq("id",s.id).select().single());Object.assign(s,r);render();toast(t("saved"))}catch(err){toast(errText(err))}return}
+ if(d.stu){S.stu=d.stu;S.stuTab=d.stab2||"att";S.view="student";window.scrollTo(0,0);render();return}
  if(d.stab){S.stuTab=d.stab;renderStudent();return}
  if(d.restore){const s=S.students.find(x=>x.id===d.restore);s&&restoreStudent(s);return}
  if(d.remind){const s=S.students.find(x=>x.id===d.remind);s&&remindSheet(s);return}
@@ -616,6 +743,9 @@ document.addEventListener("click",async e=>{const b=e.target.closest("button,[da
   case "repcsv":reportCsv();break;
   case "prev":case "next":S.day=addDays(S.day,a==="prev"?-1:1);S.forceDay=false;renderToday();break;
   case "today":S.day=todayIso();S.forceDay=false;renderToday();break;
+  case "pprev":case "pnext":S.day=addDays(S.day,a==="pprev"?-1:1);renderPlan();break;
+  case "ptoday":S.day=todayIso();renderPlan();break;
+  case "planStart":planStartSheet();break;
   case "force":S.forceDay=true;renderToday();break;
   case "allp":allPresent();break;
   case "addStu":addStudentSheet();break;
