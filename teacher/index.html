@@ -826,5 +826,7 @@ document.title=`${portalName()} · ${t("site")}`;
 fetch(SB_URL+"/auth/v1/settings",{headers:{apikey:SB_KEY}}).then(r=>r.json()).then(j=>{S.google=!!j?.external?.google;if(!S.user)renderAuth()}).catch(()=>{});
 boot();
 </script>
+<link rel="stylesheet" href="../extra.css?v=1">
+<script src="../extra.js?v=1" data-mode="portal" defer></script>
 </body>
 </html>
