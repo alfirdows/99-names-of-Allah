@@ -96,6 +96,9 @@ function onMotion(e){shk.got=true;const now=Date.now();let f=0;const l=e.acceler
 addEventListener('devicemotion',onMotion);
 if(needAsk){const once=()=>{removeEventListener('touchend',once,true);removeEventListener('click',once,true);if(shk.got)return;try{Promise.resolve(DeviceMotionEvent.requestPermission()).catch(()=>{})}catch(e){}};addEventListener('touchend',once,true);addEventListener('click',once,true)}
 setTimeout(()=>h2cLoad().catch(()=>{}),5000);
+// phones: the header flag moves into the ☰ menu so the page title keeps its room
+function mountMenuRow(){const pn=document.querySelector('.hdov .hdpanel');if(!pn||pn.querySelector('#axMRp'))return;const a=document.createElement('button');a.type='button';a.id='axMRp';a.className='hdi';a.innerHTML=IC.flag+'<span>'+X('Report a problem','الإبلاغ عن مشكلة')+'</span>';a.onclick=e=>{e.preventDefault();const x=pn.parentElement.querySelector('.hdx');x&&x.click();setTimeout(report,260)};pn.appendChild(a)}
+try{new MutationObserver(mountMenuRow).observe(document.body||document.documentElement,{childList:true,subtree:true})}catch(e){}
 function boot(){mountDoor();mountFlag()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 setTimeout(boot,1200);
