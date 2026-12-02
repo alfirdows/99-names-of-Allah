@@ -97,7 +97,20 @@ function onMotion(e){shk.got=true;const now=Date.now();let f=0;const l=e.acceler
  if(l&&(l.x!=null||l.y!=null))f=Math.hypot(l.x||0,l.y||0,l.z||0);else{const a=e.accelerationIncludingGravity;if(!a)return;f=Math.abs(Math.hypot(a.x||0,a.y||0,a.z||0)-9.81)}
  if(f>6&&now-shk.t>110){if(now-shk.t>1100)shk.n=0;shk.n++;shk.t=now;if(shk.n>=2&&now-shk.last>4000){shk.last=now;shk.n=0;report()}}}
 addEventListener('devicemotion',onMotion);
-if(needAsk){const once=()=>{removeEventListener('touchend',once,true);removeEventListener('click',once,true);if(shk.got)return;try{Promise.resolve(DeviceMotionEvent.requestPermission()).catch(()=>{})}catch(e){}};addEventListener('touchend',once,true);addEventListener('click',once,true)}
+/* 2 Dec fix: a first touch that is a scroll is not a "tap" for iPhone, so the ask failed silently and was never tried again.
+   Now: after it was allowed once, ask on each real tap until iPhone answers. The first time, a short sheet explains it
+   and asks from its own Turn on button, so the iPhone question is never a surprise. */
+const lsG=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lsS=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const grant=r=>r==='granted'?(lsS('asma1.shakeOk','1'),true):false;
+if(needAsk&&lsG('asma1.shakeOk')){let busy=false;const off=()=>{removeEventListener('touchend',once,true);removeEventListener('click',once,true)};
+ const once=e=>{if(e&&e.isTrusted===false||busy)return;if(shk.got){off();return}let p;try{p=DeviceMotionEvent.requestPermission()}catch(err){return}busy=true;
+  Promise.resolve(p).then(r=>{off();grant(r)}).catch(()=>{}).then(()=>{busy=false})};
+ addEventListener('touchend',once,true);addEventListener('click',once,true)}
+function shakeIntro(){if(!needAsk||lsG('asma1.shakeOk')||lsG('asma1.shakeIntro')||shk.got)return;if(open){setTimeout(shakeIntro,8000);return}lsS('asma1.shakeIntro','1');
+ sheet(X('Shake to report','هزّ للإبلاغ'),`<p class="ax-note">${X('If something looks wrong, gently shake your phone. A picture of the screen is added for you. Your iPhone will ask once to allow motion.','إذا رأيت خطأً فهزّ جهازك برفق، وتُضاف صورة الشاشة تلقائيًا. سيطلب منك iPhone مرة واحدة السماح بالحركة.')}</p><button type="button" class="ax-send" id="axShOn">${X('Turn on','تشغيل')}</button>`,
+  el=>{el.querySelector('#axShOn').onclick=()=>{let p;try{p=DeviceMotionEvent.requestPermission()}catch(e){p=Promise.reject(e)}
+   Promise.resolve(p).then(r=>{close();if(grant(r)){vib([10,30,10]);toast(X('Shake to report is on.','تم تشغيل الهزّ للإبلاغ.'))}else toast(X('Motion was not allowed. Close the app fully and open it again to try once more.','لم يُسمح بالحركة. أغلق التطبيق تمامًا وافتحه مجددًا للمحاولة مرة أخرى.'))}).catch(()=>close())}})}
+if(MODE==='site')setTimeout(shakeIntro,6000);
 setTimeout(()=>h2cLoad().catch(()=>{}),5000);
 // phones: the header flag moves into the ☰ menu so the page title keeps its room
 function mountMenuRow(){const pn=document.querySelector('.hdov .hdpanel');if(!pn||pn.querySelector('#axMRp'))return;const a=document.createElement('button');a.type='button';a.id='axMRp';a.className='hdi';a.innerHTML=IC.flag+'<span>'+X('Report a problem','الإبلاغ عن مشكلة')+'</span>';a.onclick=e=>{e.preventDefault();const x=pn.parentElement.querySelector('.hdx');x&&x.click();setTimeout(report,260)};pn.appendChild(a)}
