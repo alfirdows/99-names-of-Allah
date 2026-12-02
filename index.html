@@ -2163,7 +2163,7 @@ var HON_IC={
  lantern:'<path d="M12 2.5v2"/><path d="M9.5 4.5h5"/><path d="M8 7.5h8"/><path d="M8.6 7.5 7.5 12l1.1 5.5h6.8l1.1-5.5-1.1-4.5"/><path d="M12 10v5"/><path d="M8.5 17.5h7"/><path d="M10 21h4"/><path d="M12 17.5V21"/>',
  star8:'<path d="M12.00 2.50L13.88 7.47L18.72 5.28L16.53 10.12L21.50 12.00L16.53 13.88L18.72 18.72L13.88 16.53L12.00 21.50L10.12 16.53L5.28 18.72L7.47 13.88L2.50 12.00L7.47 10.12L5.28 5.28L10.12 7.47z"/>',
  star8c:'<path d="M12.00 2.50L13.88 7.47L18.72 5.28L16.53 10.12L21.50 12.00L16.53 13.88L18.72 18.72L13.88 16.53L12.00 21.50L10.12 16.53L5.28 18.72L7.47 13.88L2.50 12.00L7.47 10.12L5.28 5.28L10.12 7.47z"/><circle cx="12" cy="12" r="2"/>',
- crescent:'<path d="M15.5 4.2a8 8 0 1 0 4.6 13.3A6.6 6.6 0 0 1 15.5 4.2z"/>',
+ cal3:'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="8" cy="15" r="1.2"/><circle cx="12" cy="15" r="1.2"/><circle cx="16" cy="15" r="1.2"/>',
  book:'<path d="M4 5.5h5.5A2.5 2.5 0 0 1 12 8v11a2.5 2.5 0 0 0-2.5-2H4z"/><path d="M20 5.5h-5.5A2.5 2.5 0 0 0 12 8v11a2.5 2.5 0 0 1 2.5-2H20z"/>',
  rosette:'<circle cx="12" cy="12" r="2.6"/><circle cx="12" cy="6" r="2.6"/><circle cx="12" cy="18" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="12" r="2.6"/>',
  arch:'<path d="M5.5 20.5V11a6.5 6.5 0 0 1 13 0v9.5"/><path d="M9.5 20.5V14a2.5 2.5 0 0 1 5 0v6.5"/><path d="M3.5 20.5h17"/>',
@@ -2173,7 +2173,7 @@ var HON_IC={
 const honSvg=k=>`<svg class="hsv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${HON_IC[k]}</svg>`;
 var HONORS=[
  {id:"first",ic:"lantern",ok:s=>s.mem>=1},
- {id:"d3",ic:"crescent",ok:s=>s.streak>=3},
+ {id:"d3",ic:"cal3",ok:s=>s.streak>=3},
  {id:"ten",ic:"book",ok:s=>s.mem>=10},
  {id:"d7",ic:"star8",ok:s=>s.streak>=7},
  {id:"part",ic:"rosette",ok:s=>s.parts>=1},
