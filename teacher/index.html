@@ -111,6 +111,7 @@ main{max-width:880px;margin:auto;padding:16px 20px calc(48px + env(safe-area-ins
 .li .tx{flex:1;min-width:0}
 .log{padding:10px 0;border-bottom:1px solid var(--line);font-size:.88rem}.log:last-child{border-bottom:0}
 .log .w{color:var(--muted);font-size:.78rem}
+.clsbar{display:flex;gap:8px;align-items:center;margin-bottom:12px}.clsbar select{flex:1;min-height:42px;padding:6px 10px}
 .tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);margin:0 -16px 14px;padding:0 16px}
 .tabs button{border:0;background:none;padding:10px 9px;font-weight:600;font-size:.88rem;color:var(--muted);border-bottom:2px solid transparent;white-space:nowrap}
 .tabs button[aria-selected="true"]{color:var(--acc);border-bottom-color:var(--acc)}
@@ -180,9 +181,9 @@ ar:{portal:"بوابة المعلّم",site:"أسماء الله الحسنى",t
  today:"الحضور",students:"الطلاب",history:"السجلّ",settings:"الإعدادات",
  present:"حضور",absent:"غياب بلا عذر",excused:"غياب بعذر",notMarked:"لم يُسجَّل",allPresent:"حضور الجميع",
  dayOff:"يوم إجازة",noClass:"لا توجد حلقة في هذا اليوم.",markAnyway:"سجّل الحضور على أي حال",future:"هذا يوم لم يأتِ بعد.",goToday:"اذهب إلى اليوم",
- addStudent:"إضافة اسم",studentName:"الاسم",add:"إضافة",save:"حفظ",cancel:"إلغاء",close:"إغلاق",edit:"تعديل",rename:"تغيير الاسم",remove:"إزالة",restore:"استعادة",
- noStudents:"لا توجد أسماء بعد. أضف الأسماء حين تصلك.",removedList:"أُزيلوا مؤخرًا",removedNote:"تُحذف نهائيًا بعد ٣٠ يومًا. يمكنك استعادتهم قبل ذلك.",daysLeft:n=>`يُحذف بعد ${n} يوم`,
- removeQ:n=>`إزالة «${n}»؟`,removeBody:"يختفي الاسم من القوائم، ويمكن استعادته مع كل سجلّاته خلال ٣٠ يومًا، ثم يُحذف نهائيًا.",removed:n=>`أُزيل «${n}»`,undo:"تراجع",restored:n=>`استُعيد «${n}»`,
+ addStudent:"إضافة اسم",studentName:"الاسم",add:"إضافة",save:"حفظ",cancel:"إلغاء",close:"إغلاق",edit:"تعديل",rename:"تغيير الاسم",remove:"إخفاء",restore:"إظهار",
+ noStudents:"لا توجد أسماء بعد. أضف الأسماء حين تصلك.",removedList:"أسماء مخفية",removedNote:"لا يُحذف شيء: الدرجات والحضور محفوظة، ويمكنك إظهار الاسم في أي وقت.",daysLeft:n=>`يُحذف بعد ${n} يوم`,
+ removeQ:n=>`إخفاء «${n}»؟`,removeBody:"يختفي الاسم من القائمة اليومية فقط. لا يُحذف شيء: تبقى الدرجات والحضور محفوظة، ويمكنك إظهاره في أي وقت.",removed:n=>`أُخفي «${n}»`,undo:"تراجع",restored:n=>`ظهر «${n}» من جديد`,
  flagT:n=>`${n}: غياب ٣ أيام متتالية أو أكثر بلا عذر`,flagT2:(n,k)=>`${n}: ${k} أيام غياب متتالية بلا عذر`,remind:"رسالة تذكير",flagged:"تنبيه: غياب متتالٍ",
  remindMsg:n=>`السلام عليكم ورحمة الله ${n}،\nافتقدناك في حلقة أسماء الله الحسنى في الأيام الماضية، ونرجو أن يكون كل شيء على ما يرام.\nنودّ معرفة رغبتك في الاستمرار معنا، وإن تعذّر عليك الحضور فلا حرج.\nجزاك الله خيرًا.`,
  copy:"نسخ",copied:"تم النسخ",
@@ -191,13 +192,13 @@ ar:{portal:"بوابة المعلّم",site:"أسماء الله الحسنى",t
  note:"ملاحظة خاصة",notePh:"مثال: وقت أطول للحفظ",noteSaved:"حُفظت الملاحظة",
  histAll:"الكل",histAtt:"الحضور",histStu:"الطلاب",histSet:"الإعدادات",noHist:"لا توجد تغييرات بعد.",by:"بواسطة",you:"أنت",
  actSet:(n,d,v)=>`${n} · ${d}: سُجّل ${v}`,actChange:(n,d,a,b)=>`${n} · ${d}: ${a} ← ${b}`,actClear:(n,d,a)=>`${n} · ${d}: أُلغي ${a}`,
- actAdd:n=>`أُضيف «${n}»`,actRename:(a,b)=>`تغيّر الاسم: «${a}» ← «${b}»`,actRemove:n=>`أُزيل «${n}»`,actRestore:n=>`استُعيد «${n}»`,actNote:n=>`تغيّرت ملاحظة «${n}»`,actOff:(a,b)=>`أيام الإجازة: ${a} ← ${b}`,actClass:(a,b)=>`اسم الحلقة: «${a}» ← «${b}»`,
+ actAdd:n=>`أُضيف «${n}»`,actRename:(a,b)=>`تغيّر الاسم: «${a}» ← «${b}»`,actRemove:n=>`أُخفي «${n}»`,actRestore:n=>`أُظهر «${n}» من جديد`,actNote:n=>`تغيّرت ملاحظة «${n}»`,actOff:(a,b)=>`أيام الإجازة: ${a} ← ${b}`,actClass:(a,b)=>`اسم الحلقة: «${a}» ← «${b}»`,
  klass:"الحلقة",className:"اسم الحلقة",defClass:"حلقتي",offDays:"أيام الإجازة (بلا حلقة)",presetUS:"أمريكا: الخميس",presetSA:"السعودية: الجمعة",
  lang:"اللغة",theme:"المظهر",light:"فاتح",dark:"داكن",auto:"تلقائي",
  downloads:"التنزيلات",dlAll:"كل السجلّات",dlAbs:"الغياب فقط",dlPres:"الحضور فقط",dlJson:"نسخة كاملة (JSON)",dlNote:"ملف CSV يفتح في Excel أو Numbers أو Google Sheets.",
  tourAgain:"إعادة الجولة التعريفية",account:"الحساب",signout:"تسجيل الخروج",delAcc:"حذف حسابي",delQ:"حذف حسابك وكل سجلّاتك؟",delBody:"يُحذف بعد ٣٠ يومًا. إن سجّلت الدخول قبل ذلك يمكنك استعادة كل شيء بضغطة.",delYes:"نعم، احذف بعد ٣٠ يومًا",
  pendingDel:d=>`حسابك مجدول للحذف يوم ${d}.`,restoreAcc:"استعادة حسابي",accRestored:"تمت استعادة حسابك.",
- privacyFull:"• لا يرى سجلّات طلابك إلا أنت (أقفال على مستوى قاعدة البيانات).\n• نحفظ فقط: أسماء الطلاب، والحضور، وملاحظاتك، وسجلّ التعديلات.\n• لا تسجيل للأصوات، ولا إعلانات، ولا مشاركة مع أي جهة.\n• يمكنك تنزيل كل شيء أو حذف حسابك في أي وقت (يُحذف نهائيًا بعد ٣٠ يومًا).\n• ننصح بكتابة الاسم الأول فقط.",
+ privacyFull:"• لا يرى سجلّات طلابك إلا أنت (أقفال على مستوى قاعدة البيانات).\n• نحفظ فقط: أسماء الطلاب، والحضور، وملاحظاتك، وسجلّ التعديلات.\n• لا تسجيل للأصوات، ولا إعلانات، ولا مشاركة مع أي جهة.\n• يمكنك تنزيل كل شيء أو حذف حسابك في أي وقت (يُحذف نهائيًا بعد ٣٠ يومًا).\n• الأسماء المخفية والحلقات المؤرشفة لا تُحذف أبدًا.\n• ننصح بكتابة الاسم الأول فقط.",
  term:"المصطلحات",ruleTitle:"قاعدة التنبيه (واحدة للجميع)",rule:"يظهر التنبيه لكل اسم له ٣ أيام حلقة متتالية أو أكثر مسجَّلة «غياب بلا عذر». أيام الإجازة والأيام غير المسجَّلة لا تُحسب، والغياب بعذر يقطع السلسلة.",
  tour:[["مرحبًا في بوابة المعلّم","هنا تسجّل حضور حلقتك يوميًا، وكل تعديل يُحفظ في السجلّ."],["أضف الأسماء","من «الطلاب» اضغط «إضافة اسم». يمكنك إزالة أي اسم واستعادته خلال ٣٠ يومًا."],["سجّل الحضور بضغطة","لكل اسم ثلاثة أزرار: حضور، غياب، بعذر. اضغط «حضور الجميع» ثم غيّر الغياب فقط."],["تنبيه عادل للجميع","عند غياب ٣ أيام متتالية بلا عذر يظهر تنبيه ورسالة تذكير جاهزة للنسخ."],["كل تعديل محفوظ","«السجلّ» يبيّن من غيّر ماذا ومتى: من ← إلى."]],
  next:"التالي",skip:"تخطَّ",done:"ابدأ",tourNote:"ستظهر هذه الجولة في أول ٣ أيام، ويمكنك إعادتها من الإعدادات.",
@@ -205,7 +206,7 @@ ar:{portal:"بوابة المعلّم",site:"أسماء الله الحسنى",t
  wk:["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],wks:["أحد","إثن","ثلا","أرب","خمي","جمع","سبت"],
  attSummary:"ملخص الحضور",streak:"غياب متتالٍ الآن",backToSite:"العودة إلى الموقع",stage:"المرحلة الأولى",
  count:n=>`عدد الأسماء: ${n}`,
- inRow:n=>`${n} غياب متتالٍ بلا عذر`,codeChoose:"اكتب الرقم الذي تريده (٤ أرقام)، أو اضغط «رقم عشوائي». الرقم القديم يتوقف عن العمل.",codeRandom:"رقم عشوائي",iAmStudent:"طالب",iAmTeacher:"معلّم",whoAreYou:"أنشئ حسابًا بصفتك",yourName:"الاسم كما يعرفه المعلّم",classCode:"رقم الحلقة (٤ أرقام)",classCodeHelp:"يعطيك المعلّم هذا الرقم.",age13:"عمري ١٣ سنة أو أكثر",age13Help:"من هم دون ١٣ سنة لا يحتاجون حسابًا؛ يحتفظ المعلّم بسجلّاتهم.",errClass:"رقم الحلقة غير صحيح أو أن الانضمام مغلق. تأكّد منه مع المعلّم.",errName:"اكتب اسمك.",needAge:"هذا الخيار مطلوب لإنشاء حساب.",
+ inRow:n=>`${n} غياب متتالٍ بلا عذر`,newClass:"حلقة جديدة",newClassD:"لكل دفعة حلقة مستقلة برقمها الخاص، ولا تختلط الدفعات.",classNamePh:"مثال: الدفعة ٧ · الحصة ٣",create:"إنشاء",archive:"أرشفة هذه الحلقة",archiveQ:n=>`أرشفة «${n}»؟`,archiveD:"تختفي من القائمة وتبقى كل سجلّاتها محفوظة، ويمكنك إعادتها في أي وقت.",archivedT:"حلقات مؤرشفة",unarchive:"إعادة",switchClass:"الحلقة",classCreated:n=>`أُنشئت «${n}»`,fuT:n=>`${n}: غياب بلا عذر منذ أكثر من أسبوع. هل نتابع؟`,dismiss:"إخفاء التنبيه",actArchive:n=>`أُرشفت الحلقة «${n}»`,actUnarchive:n=>`أُعيدت الحلقة «${n}»`,actJoin:n=>`انضمام «${n}» عبر رقم الحلقة`,joinAnother:"الانضمام إلى حلقة أخرى",joinAnotherD:"اكتب رقم الحلقة الجديدة (٤ أرقام). يبقى سجلّك في الحلقات السابقة محفوظًا.",send:"إرسال",joinedWait:"أُرسل الطلب. انتظر موافقة المعلّم.",alreadyIn:"أنت في هذه الحلقة بالفعل.",hideClass:"إخفاء هذه الحلقة من صفحتي",hiddenClasses:"حلقات مخفية من صفحتك",showClass:"إظهار",classHidden:"أُخفيت من صفحتك، ولم يُحذف شيء.",codeChoose:"اكتب الرقم الذي تريده (٤ أرقام)، أو اضغط «رقم عشوائي». الرقم القديم يتوقف عن العمل.",codeRandom:"رقم عشوائي",iAmStudent:"طالب",iAmTeacher:"معلّم",whoAreYou:"أنشئ حسابًا بصفتك",yourName:"الاسم كما يعرفه المعلّم",classCode:"رقم الحلقة (٤ أرقام)",classCodeHelp:"يعطيك المعلّم هذا الرقم.",age13:"عمري ١٣ سنة أو أكثر",age13Help:"من هم دون ١٣ سنة لا يحتاجون حسابًا؛ يحتفظ المعلّم بسجلّاتهم.",errClass:"رقم الحلقة غير صحيح أو أن الانضمام مغلق. تأكّد منه مع المعلّم.",errName:"اكتب اسمك.",needAge:"هذا الخيار مطلوب لإنشاء حساب.",
  waitingT:"بانتظار موافقة المعلّم",waitingD:"أُرسل طلب انضمامك. ستظهر سجلّاتك هنا بعد موافقة المعلّم.",declinedT:"لم تتم الموافقة على الطلب",declinedD:"تواصل مع المعلّم إن كان هذا خطأ.",myPage:"صفحتي",myAtt:"حضوري",reportsSoon:"ستظهر هنا تقارير الحفظ والمراجعة بعد أن يُكملها المعلّم.",
  joinReqs:n=>`طلبات انضمام (${n})`,joinWaiting:n=>`${n} بانتظار موافقتك للانضمام`,approveNew:"إضافة كاسم جديد",matchTo:"أو اربطه باسم موجود:",pickName:"اختر الاسم",link:"ربط",decline:"رفض",approved:"تمت الموافقة",
  classCodeT:"رقم الحلقة للطلاب",classCodeD:"يكتب الطلاب هذا الرقم عند إنشاء الحساب، ثم توافق أنت على انضمامهم.",changeCode:"تغيير الرقم",codeTaken:"هذا الرقم مستخدم لحلقة أخرى. اختر رقمًا آخر.",code4:"اكتب ٤ أرقام.",joinOpen:"الانضمام مفتوح",joinClosed:"الانضمام مغلق",copyStuMsg:"نسخ رسالة للطلاب",
@@ -221,9 +222,9 @@ en:{portal:"Teacher portal",site:"The Most Beautiful Names of Allah",tagline:"Cl
  today:"Attendance",students:"Students",history:"History",settings:"Settings",
  present:"Present",absent:"Unexcused absence",excused:"Excused absence",notMarked:"Not marked",allPresent:"All present",
  dayOff:"Day off",noClass:"No class on this day.",markAnyway:"Take attendance anyway",future:"This day hasn’t come yet.",goToday:"Go to today",
- addStudent:"Add student",studentName:"Student name",add:"Add",save:"Save",cancel:"Cancel",close:"Close",edit:"Edit",rename:"Rename",remove:"Remove",restore:"Restore",
- noStudents:"No students yet. Add their names when you get them.",removedList:"Recently removed",removedNote:"Deleted for good after 30 days. You can restore them before then.",daysLeft:n=>`Deleted in ${n} day${n===1?"":"s"}`,
- removeQ:n=>`Remove “${n}”?`,removeBody:"They leave the lists. For 30 days you can restore them with all their records; after that they are deleted for good.",removed:n=>`Removed “${n}”`,undo:"Undo",restored:n=>`Restored “${n}”`,
+ addStudent:"Add student",studentName:"Student name",add:"Add",save:"Save",cancel:"Cancel",close:"Close",edit:"Edit",rename:"Rename",remove:"Hide",restore:"Show again",
+ noStudents:"No students yet. Add their names when you get them.",removedList:"Hidden names",removedNote:"Nothing is deleted: scores and attendance stay saved, and you can show a name again at any time.",daysLeft:n=>`Deleted in ${n} day${n===1?"":"s"}`,
+ removeQ:n=>`Hide “${n}”?`,removeBody:"The name leaves the daily list only. Nothing is deleted: scores and attendance stay saved, and you can show it again at any time.",removed:n=>`Hid “${n}”`,undo:"Undo",restored:n=>`“${n}” is shown again`,
  flagT:n=>`${n} missed 3 or more classes in a row without excuse`,flagT2:(n,k)=>`${n}: ${k} unexcused absences in a row`,remind:"Reminder message",flagged:"Flag: absences in a row",
  remindMsg:n=>`Assalamu alaykum wa rahmatullah ${n},\nWe missed you in the Names of Allah class these past days. We hope you’re well.\nWould you like to continue with us? Please let us know, and if you can’t attend, that’s completely fine.\nJazakAllahu khayran.`,
  copy:"Copy",copied:"Copied",
@@ -232,13 +233,13 @@ en:{portal:"Teacher portal",site:"The Most Beautiful Names of Allah",tagline:"Cl
  note:"Private note",notePh:"e.g. needs a slower pace",noteSaved:"Note saved",
  histAll:"All",histAtt:"Attendance",histStu:"Students",histSet:"Settings",noHist:"No changes yet.",by:"by",you:"you",
  actSet:(n,d,v)=>`${n} · ${d}: marked ${v}`,actChange:(n,d,a,b)=>`${n} · ${d}: ${a} → ${b}`,actClear:(n,d,a)=>`${n} · ${d}: cleared ${a}`,
- actAdd:n=>`Added student “${n}”`,actRename:(a,b)=>`Renamed “${a}” → “${b}”`,actRemove:n=>`Removed student “${n}”`,actRestore:n=>`Restored student “${n}”`,actNote:n=>`Changed note for “${n}”`,actOff:(a,b)=>`Days off: ${a} → ${b}`,actClass:(a,b)=>`Class name: “${a}” → “${b}”`,
+ actAdd:n=>`Added student “${n}”`,actRename:(a,b)=>`Renamed “${a}” → “${b}”`,actRemove:n=>`Hid “${n}”`,actRestore:n=>`Showed “${n}” again`,actNote:n=>`Changed note for “${n}”`,actOff:(a,b)=>`Days off: ${a} → ${b}`,actClass:(a,b)=>`Class name: “${a}” → “${b}”`,
  klass:"Class",className:"Class name",defClass:"My class",offDays:"Days off (no class)",presetUS:"USA: Thursday",presetSA:"Saudi: Friday",
  lang:"Language",theme:"Appearance",light:"Light",dark:"Dark",auto:"Auto",
  downloads:"Downloads",dlAll:"All records",dlAbs:"Absences only",dlPres:"Present only",dlJson:"Full backup (JSON)",dlNote:"CSV files open in Excel, Numbers or Google Sheets.",
  tourAgain:"Replay the welcome tour",account:"Account",signout:"Sign out",delAcc:"Delete my account",delQ:"Delete your account and all records?",delBody:"It’s deleted after 30 days. If you sign in before then, you can restore everything with one tap.",delYes:"Yes, delete in 30 days",
  pendingDel:d=>`Your account is scheduled for deletion on ${d}.`,restoreAcc:"Restore my account",accRestored:"Your account is restored.",
- privacyFull:"• Only you can see your students’ records (locked at the database level).\n• Saved: student names, attendance, your notes, and the edit history.\n• No voice recordings, no ads, nothing shared with anyone.\n• Download everything or delete your account at any time (deleted for good after 30 days).\n• Tip: use first names only.",
+ privacyFull:"• Only you can see your students’ records (locked at the database level).\n• Saved: student names, attendance, your notes, and the edit history.\n• No voice recordings, no ads, nothing shared with anyone.\n• Download everything or delete your account at any time (deleted for good after 30 days).\n• Hidden names and archived classes are never deleted.\n• Tip: use first names only.",
  term:"Terms",ruleTitle:"Flag rule (the same for everyone)",rule:"A flag shows for any student with 3 or more class days in a row marked “unexcused absence”. Days off and unmarked days are skipped; an excused absence breaks the run.",
  tour:[["Welcome to your teacher portal","Take your class attendance here every day. Every change is saved in the History."],["Add your students","In Students, tap “Add student”. You can remove anyone and restore them within 30 days."],["One tap per student","Each name has three buttons: Present, Absent, Excused. Tap “All present”, then change only the absent ones."],["A fair flag for everyone","3 unexcused absences in a row shows a flag and a ready reminder message to copy."],["Every change is kept","History shows who changed what and when: from → to."]],
  next:"Next",skip:"Skip",done:"Start",tourNote:"This tour shows on your first 3 days. Replay it any time in Settings.",
@@ -246,7 +247,7 @@ en:{portal:"Teacher portal",site:"The Most Beautiful Names of Allah",tagline:"Cl
  wk:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],wks:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],
  attSummary:"Attendance summary",streak:"Absent in a row now",backToSite:"Back to the website",stage:"Stage 1",
  count:n=>`${n} student${n===1?"":"s"}`,
- inRow:n=>`${n} unexcused in a row`,codeChoose:"Type the number you want (4 digits), or tap “Random number”. The old number stops working.",codeRandom:"Random number",iAmStudent:"Student",iAmTeacher:"Teacher",whoAreYou:"Create an account as a",yourName:"Your name, as your teacher knows it",classCode:"Class number (4 digits)",classCodeHelp:"Your teacher gives you this number.",age13:"I am 13 or older",age13Help:"Under 13s don’t need an account; the teacher keeps their records.",errClass:"That class number isn’t right, or joining is closed. Please check with your teacher.",errName:"Please type your name.",needAge:"Please tick this box to create an account.",
+ inRow:n=>`${n} unexcused in a row`,newClass:"New class",newClassD:"Each group (دفعة) gets its own class and number. Groups never mix.",classNamePh:"e.g. Group 7 · Period 3",create:"Create",archive:"Archive this class",archiveQ:n=>`Archive “${n}”?`,archiveD:"It leaves the list, and all its records stay saved. You can bring it back at any time.",archivedT:"Archived classes",unarchive:"Bring back",switchClass:"Class",classCreated:n=>`Created “${n}”`,fuT:n=>`${n} hasn’t attended for over a week without an excuse. Follow up?`,dismiss:"Dismiss",actArchive:n=>`Archived class “${n}”`,actUnarchive:n=>`Brought back class “${n}”`,actJoin:n=>`“${n}” joined with the class number`,joinAnother:"Join another class",joinAnotherD:"Type the new class number (4 digits). Your record in earlier classes stays saved.",send:"Send",joinedWait:"Request sent. Please wait for your teacher to approve.",alreadyIn:"You’re already in this class.",hideClass:"Hide this class from my page",hiddenClasses:"Classes hidden from your page",showClass:"Show",classHidden:"Hidden from your page. Nothing was deleted.",codeChoose:"Type the number you want (4 digits), or tap “Random number”. The old number stops working.",codeRandom:"Random number",iAmStudent:"Student",iAmTeacher:"Teacher",whoAreYou:"Create an account as a",yourName:"Your name, as your teacher knows it",classCode:"Class number (4 digits)",classCodeHelp:"Your teacher gives you this number.",age13:"I am 13 or older",age13Help:"Under 13s don’t need an account; the teacher keeps their records.",errClass:"That class number isn’t right, or joining is closed. Please check with your teacher.",errName:"Please type your name.",needAge:"Please tick this box to create an account.",
  waitingT:"Waiting for your teacher",waitingD:"Your request to join was sent. Your records will appear here once your teacher approves.",declinedT:"Request not approved",declinedD:"Please contact your teacher if this is a mistake.",myPage:"My page",myAtt:"My attendance",reportsSoon:"Your Hifz and Review reports will appear here after your teacher finishes them.",
  joinReqs:n=>`Join requests (${n})`,joinWaiting:n=>`${n} waiting for you to approve`,approveNew:"Add as a new name",matchTo:"Or match to a name already on your list:",pickName:"Choose a name",link:"Match",decline:"Decline",approved:"Approved",
  classCodeT:"Class number for students",classCodeD:"Students type this number when they create an account. Then you approve them.",changeCode:"Change number",codeTaken:"Another class already uses this number. Please pick another.",code4:"Please type 4 digits.",joinOpen:"Joining is open",joinClosed:"Joining is closed",copyStuMsg:"Copy message for students",
@@ -262,6 +263,7 @@ const NUM=n=>LANG==="ar"?String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]):S
 
 /* ---------- icons (own simple line icons) ---------- */
 const IC={
+ eyeoff:'<path d="M3 3l18 18"/><path d="M10.6 5.1A10 10 0 0 1 12 5c6 0 9.5 7 9.5 7a17 17 0 0 1-2.9 3.8M6.6 6.6C4 8.3 2.5 12 2.5 12S6 19 12 19a9.6 9.6 0 0 0 5.3-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',box:'<rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v9.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V9M10 13h4"/>',
  sP:'<circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.7 2.7L16.2 9.5"/>',sA:'<circle cx="12" cy="12" r="9"/><path d="m9.2 9.2 5.6 5.6M14.8 9.2l-5.6 5.6"/>',sE:'<circle cx="12" cy="12" r="9"/><path d="M8.5 12h7"/>',leaf:'<path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19 13 11"/>',
  check:'<path d="M20 6 9 17l-5-5"/>',users:'<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.8-3 3-4.6 5.5-4.6s4.7 1.6 5.5 4.6"/><path d="M16 5.2a3 3 0 0 1 0 5.6M17.6 14.6c1.6.6 2.6 2 3 4.4"/>',
  hist:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
@@ -350,16 +352,20 @@ async function q(p){const{data,error}=await p;if(error)throw error;return data}
 async function loadAll(){
  S.profile=(await q(sb.from("profiles").select("*").eq("id",S.user.id).maybeSingle()))||{id:S.user.id,tour_days:[],tour_off:false};
  if(S.profile.role==="student"){await loadMine();return}
- let cls=await q(sb.from("classes").select("*").order("created_at"));
+ const all=await q(sb.from("classes").select("*").eq("owner",S.user.id).order("created_at"));S.archivedCls=all.filter(c=>c.archived_at);let cls=all.filter(c=>!c.archived_at);
  if(!cls.length)cls=[await q(sb.from("classes").insert({name:t("defClass"),off_days:[LANG==="ar"?5:4]}).select().single())];
  S.classes=cls;S.cls=cls.find(c=>c.id===LS.get("teacher.cls",""))||cls[0];
  await loadStudents();
 }
 async function loadMine(){
- S.req=(await q(sb.from("join_requests").select("*").eq("student_user",S.user.id).order("created_at",{ascending:false}).limit(1)))[0]||null;
- S.me=(await q(sb.from("students").select("*").eq("user_id",S.user.id).limit(1)))[0]||null;
- S.cls=S.req?(await q(sb.from("classes").select("id,name,off_days").eq("id",S.req.class_id).maybeSingle())):null;
- S.att={};if(S.me){const rows=await q(sb.from("attendance").select("student_id,day,status").eq("student_id",S.me.id).order("day"));for(const r of rows)(S.att[r.student_id]??={})[r.day]=r.status}}
+ S.myReqs=await q(sb.from("join_requests").select("*").eq("student_user",S.user.id).order("created_at"));
+ S.mine=await q(sb.from("students").select("*").eq("user_id",S.user.id));
+ const ids=[...new Set(S.myReqs.map(r=>r.class_id))];S.myCls=ids.length?await q(sb.from("classes").select("id,name,off_days").in("id",ids)):[];
+ const vis=S.myReqs.filter(r=>!r.hidden_by_student);const want=LS.get("teacher.mycls","");
+ S.req=vis.find(r=>r.class_id===want)||vis[vis.length-1]||null;
+ S.cls=S.req?S.myCls.find(c=>c.id===S.req.class_id)||null:null;
+ S.me=S.req?S.mine.find(m=>m.class_id===S.req.class_id)||null:null;
+ S.att={};const sids=S.mine.map(m=>m.id);if(sids.length){const rows=await q(sb.from("attendance").select("student_id,day,status").in("student_id",sids).order("day"));for(const r of rows)(S.att[r.student_id]??={})[r.day]=r.status}}
 async function loadReqs(){try{S.reqs=await q(sb.from("join_requests").select("*").eq("class_id",S.cls.id).eq("status","pending").order("created_at"))}catch(_){S.reqs=[]}}
 async function loadStudents(){S.students=await q(sb.from("students").select("*").eq("class_id",S.cls.id).order("sort_order").order("created_at"));await loadReqs();await loadAtt()}
 async function loadAtt(){const ids=S.students.map(s=>s.id);S.att={};if(!ids.length)return;
@@ -386,6 +392,9 @@ async function allPresent(){const todo=active().filter(s=>!S.att[s.id]?.[S.day])
 function render(){if(!S.user){renderAuth();return}if(S.pendingDel){renderPending();return}if(S.profile?.role==="student"){S.view==="settings"?renderSettings():renderMine();return}
  ({report:renderReport,today:renderToday,students:renderStudents,student:renderStudent,history:renderHistory,settings:renderSettings}[S.view]||renderToday)()}
 
+function clsBar(){const cs=S.classes||[];return `<div class="clsbar">${cs.length>1?`<select class="inp" id="clsSel" aria-label="${t("switchClass")}">${cs.map(c=>`<option value="${c.id}" ${c.id===S.cls.id?"selected":""}>${esc(c.name)} · ${esc(c.join_code||"")}</option>`).join("")}</select>`:`<div class="mut sm" style="flex:1">${t("switchClass")}: <b>${esc(S.cls.name)}</b> · <span dir="ltr">${esc(S.cls.join_code||"")}</span></div>`}<button class="btn sm" data-act="newClass">${ic("plus")}${t("newClass")}</button></div>`}
+/* First day of the current unexcused run (used so a dismissed follow-up stays hidden until a new run starts). */
+function runStart(sid,upTo){const a=S.att[sid]||{};const days=Object.keys(a).filter(d=>d<=upTo&&!isOff(d)).sort().reverse();let first=null;for(const d of days){if(a[d]==="absent")first=d;else break}return first}
 function renderToday(){
  if(S.view!=="today")return;
  const list=active(),day=S.day,off=isOff(day)&&!S.forceDay,fut=day>todayIso();
@@ -395,7 +404,7 @@ function renderToday(){
  if(!list.length)body=`<div class="card soon"><div class="ic">${ic("users")}</div><p>${t("noStudents")}</p><button class="btn pri" data-act="addStu">${ic("plus")}${t("addStudent")}</button></div>`;
  else if(off)body=`<div class="card off"><div class="soon" style="padding:0"><div class="ic">${ic("leaf")}</div></div><b>${t("dayOff")}</b><p class="mut">${t("noClass")}</p><button class="btn sm" data-act="force">${t("markAnyway")}</button></div>`;
  else{
-  body=`${flags.map(([s,n])=>`<div class="flag">${ic("flag")}<div style="flex:1"><b>${esc(t("flagT2",s.name,NUM(n)))}</b><div><button class="link" style="color:inherit;text-decoration:underline;padding:4px 0;min-height:0" data-remind="${s.id}">${t("remind")}</button></div></div></div>`).join("")}
+  body=`${flags.filter(([s])=>!(longAbsent(s.id,day)&&s.followup_dismissed&&s.followup_dismissed===runStart(s.id,day))).map(([s,n])=>{const wk=longAbsent(s.id,day);return `<div class="flag">${ic("flag")}<div style="flex:1"><b>${esc(wk?t("fuT",s.name):t("flagT2",s.name,NUM(n)))}</b><div style="display:flex;gap:16px"><button class="link" style="color:inherit;text-decoration:underline;padding:4px 0;min-height:0" data-remind="${s.id}">${t("remind")}</button>${wk?`<button class="link" style="color:inherit;opacity:.8;padding:4px 0;min-height:0" data-dismiss="${s.id}">${t("dismiss")}</button>`:""}</div></div></div>`}).join("")}
   <div class="sum"><div class="p"><b>${NUM(c.present)}</b><span>${stIc("present")}${t("sPresent")}</span></div><div class="a"><b>${NUM(c.absent)}</b><span>${stIc("absent")}${t("sAbsent")}</span></div><div class="e"><b>${NUM(c.excused)}</b><span>${stIc("excused")}${t("sExcused")}</span></div><div><b>${NUM(c.none)}</b><span>${t("notMarked")}</span></div></div>
   <div class="card"><div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><div style="flex:1;font-weight:600">${t("today")}</div>${c.none&&!fut?`<button class="btn sm pri" data-act="allp">${ic("check")}${t("allPresent")}</button>`:""}</div>
   ${list.map(s=>{const v=S.att[s.id]?.[day];const run=absentRun(s.id,day);return `<div class="st"><div class="av">${esc(initials(s.name))}</div><button class="nm" data-stu="${s.id}">${esc(s.name)}${run>=3?`<small>${ic("flag")}${t("inRow",NUM(run))}</small>`:""}</button>
@@ -404,7 +413,7 @@ function renderToday(){
   <button class="btn blk" data-act="addStu">${ic("plus")}${t("addStudent")}</button>`;
  }
  app.innerHTML=`${header(S.cls.name,t("count",list.length))}<main>
- <div class="dayhd"><button class="rbtn prev" data-act="prev" aria-label="←">${ic("chev")}</button><div class="d"><b>${esc(fmtDay(day))}</b>${day!==todayIso()?`<button class="link sm" data-act="today">${t("goToday")}</button>`:`<span class="mut sm">${isOff(day)?t("dayOff"):t("today")}</span>`}</div><button class="rbtn next" data-act="next" aria-label="→">${ic("chev")}</button></div>
+ ${clsBar()}<div class="dayhd"><button class="rbtn prev" data-act="prev" aria-label="←">${ic("chev")}</button><div class="d"><b>${esc(fmtDay(day))}</b>${day!==todayIso()?`<button class="link sm" data-act="today">${t("goToday")}</button>`:`<span class="mut sm">${isOff(day)?t("dayOff"):t("today")}</span>`}</div><button class="rbtn next" data-act="next" aria-label="→">${ic("chev")}</button></div>
  ${(S.reqs||[]).length?`<button class="flag" data-view="students" style="width:100%;border:0;text-align:start;font:inherit">${ic("users")}<b style="flex:1">${t("joinWaiting",NUM(S.reqs.length))}</b>${ic("chev")}</button>`:""}
  ${list.length?`<button class="btn blk" data-act="report" style="margin-top:10px">${ic("chart")}${t("report")}</button>`:""}
  ${body}</main>${tabbar()}`;
@@ -415,24 +424,32 @@ function calHtml(sid){const a=S.att[sid]||{};const end=todayIso();const endD=fro
  for(let d=start;d<=addDays(end,6-endD.getDay());d=addDays(d,1)){const v=a[d];const cl=d>end?"x":v?ST[v].c:isOff(d)?"o":"";cells+=`<div class="c ${cl}">${NUM(fromIso(d).getDate())}</div>`}
  return `<div class="cal">${cells}</div><div class="legend" style="margin:12px 0 0"><span><i class="lg p"></i>${t("present")}</span><span><i class="lg a"></i>${t("absent")}</span><span><i class="lg e"></i>${t("excused")}</span></div>`}
 function renderMine(){
- const r=S.req,me=S.me;let body="";
+ const r=S.req,me=S.me;let body="";const vis=(S.myReqs||[]).filter(x=>!x.hidden_by_student),hid=(S.myReqs||[]).filter(x=>x.hidden_by_student);const cname=id=>S.myCls.find(c=>c.id===id)?.name||"—";
  if(me){const a=S.att[me.id]||{};const c={present:0,absent:0,excused:0};Object.values(a).forEach(v=>c[v]++);
   body=`<div class="sum" style="grid-template-columns:repeat(3,1fr)"><div class="p"><b>${NUM(c.present)}</b><span>${stIc("present")}${t("sPresent")}</span></div><div class="a"><b>${NUM(c.absent)}</b><span>${stIc("absent")}${t("sAbsent")}</span></div><div class="e"><b>${NUM(c.excused)}</b><span>${stIc("excused")}${t("sExcused")}</span></div></div>
   <div class="card"><h2>${t("myAtt")}</h2>${calHtml(me.id)}</div>
   <div class="card soon"><div class="ic">${ic("book")}</div><p class="mut" style="margin:0">${t("reportsSoon")}</p></div>`}
  else if(r&&r.status==="declined")body=`<div class="card soon"><div class="ic">${ic("flag")}</div><b>${t("declinedT")}</b><p class="mut">${t("declinedD")}</p></div>`;
  else body=`<div class="card soon"><div class="ic">${ic("hist")}</div><b>${t("waitingT")}</b><p class="mut">${t("waitingD")}</p><button class="btn sm" data-act="refreshMine">↻</button></div>`;
- app.innerHTML=`${header(me?.name||r?.name||t("myPage"),S.cls?.name||"")}<main>${body}</main>`;
+ const tabs=vis.length>1?`<div class="tabs" role="tablist">${vis.map(x=>`<button role="tab" data-mycls="${x.class_id}" aria-selected="${x.class_id===r?.class_id}">${esc(cname(x.class_id))}</button>`).join("")}</div>`:"";
+ const more=`<div class="card"><h2>${t("joinAnother")}</h2><p class="mut sm" style="margin-top:0">${t("joinAnotherD")}</p><form id="fjc" class="row2"><input class="inp code" id="jcc" inputmode="numeric" maxlength="9" required style="flex:1"><button class="btn pri">${t("send")}</button></form>
+  ${vis.length>1&&r?`<button class="link sm" data-act="hideMyCls" style="margin-top:10px">${t("hideClass")}</button>`:""}
+  ${hid.length?`<div class="mut sm" style="margin-top:12px">${t("hiddenClasses")}</div>${hid.map(x=>`<div class="li"><div class="tx">${esc(cname(x.class_id))}</div><button class="btn sm" data-showcls="${x.class_id}">${t("showClass")}</button></div>`).join("")}`:""}</div>`;
+ app.innerHTML=`${header(me?.name||r?.name||t("myPage"),S.cls?.name||"")}<main>${tabs}${body}${more}</main>`;
+ const f=$("#fjc");if(f)f.onsubmit=async e=>{e.preventDefault();const v=normDigits($("#jcc").value).replace(/\D/g,"");if(!/^\d{4}$/.test(v)){toast(t("code4"));return}
+  try{const{data:res,error}=await sb.rpc("join_class",{p_code:v});if(error)throw error;if(res==="bad_code"){toast(t("errClass"));return}
+   await loadMine();
+   if(res==="ok"){const last=S.myReqs[S.myReqs.length-1];if(last){LS.set("teacher.mycls",last.class_id);await loadMine()}}renderMine();toast(res==="already"?t("alreadyIn"):t("joinedWait"))}catch(err){toast(errText(err))}};
 }
 function renderStudents(){
  const list=active(),rem=S.students.filter(s=>s.removed_at);
- app.innerHTML=`${header(t("students"),`${S.cls.name} · ${t("count",list.length)}`)}<main>
+ app.innerHTML=`${header(t("students"),`${S.cls.name} · ${t("count",list.length)}`)}<main>${clsBar()}
  ${(S.reqs||[]).length?`<div class="card" style="border-color:var(--acc)"><h2>${t("joinReqs",NUM(S.reqs.length))}</h2>${S.reqs.map(r=>{const free=list.filter(s=>!s.user_id);return `<div class="li" style="display:block"><b>${esc(r.name)}</b> <span class="mut sm">${esc(fmtTime(r.created_at))}</span>
   <div class="row2" style="margin-top:8px"><button class="btn sm pri" data-jr="${r.id}" data-ja="new">${ic("plus")}${t("approveNew")}</button><button class="btn sm danger" data-jr="${r.id}" data-ja="decline">${t("decline")}</button></div>
   ${free.length?`<div class="mut sm" style="margin-top:8px">${t("matchTo")}</div><div class="row2" style="margin-top:4px"><select class="inp" id="jm-${r.id}" style="flex:1;min-height:40px;padding:6px 10px"><option value="">${t("pickName")}</option>${free.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join("")}</select><button class="btn sm" data-jr="${r.id}" data-ja="link">${t("link")}</button></div>`:""}</div>`}).join("")}</div>`:""}
  <button class="btn pri blk" data-act="addStu" style="margin-bottom:12px">${ic("plus")}${t("addStudent")}</button>
  <div class="card">${list.length>1?`<p class="mut sm" style="margin:0 0 4px">${t("orderNote")}</p>`:""}${list.length?list.map((s,i)=>{const run=absentRun(s.id,todayIso());return `<div class="li"><div class="av">${esc(initials(s.name))}</div><div class="tx"><b>${esc(s.name)}</b>${run>=3?` <span class="pill" style="background:var(--warn-soft);color:var(--warn)">${t("inRow",NUM(run))}</span>`:""}${s.note?`<div class="mut sm" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(s.note)}</div>`:""}</div><button class="mv" data-mv="${s.id}" data-dir="-1" aria-label="${t("moveUp")}" ${i===0?"disabled":""}><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button><button class="mv" data-mv="${s.id}" data-dir="1" aria-label="${t("moveDown")}" ${i===list.length-1?"disabled":""}><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><button class="btn sm" data-stu="${s.id}" aria-label="${esc(s.name)}">${ic("chev")}</button></div>`}).join(""):`<p class="mut" style="margin:0">${t("noStudents")}</p>`}</div>
- ${rem.length?`<div class="card"><h2>${t("removedList")}</h2><p class="mut" style="margin-top:0">${t("removedNote")}</p>${rem.map(s=>{const left=Math.max(0,30-Math.floor((Date.now()-new Date(s.removed_at))/864e5));return `<div class="li"><div class="av" style="opacity:.5">${esc(initials(s.name))}</div><div class="tx"><b>${esc(s.name)}</b><div class="mut sm">${t("daysLeft",NUM(left))}</div></div><button class="btn sm" data-restore="${s.id}">${ic("undo")}${t("restore")}</button></div>`}).join("")}</div>`:""}
+ ${rem.length?`<div class="card"><h2>${t("removedList")}</h2><p class="mut" style="margin-top:0">${t("removedNote")}</p>${rem.map(s=>{return `<div class="li"><div class="av" style="opacity:.5">${esc(initials(s.name))}</div><div class="tx"><b>${esc(s.name)}</b><div class="mut sm">${esc(fmtTime(s.removed_at))}</div></div><button class="btn sm" data-restore="${s.id}">${ic("undo")}${t("restore")}</button></div>`}).join("")}</div>`:""}
  </main>${tabbar()}`;
 }
 
@@ -459,7 +476,7 @@ function renderStudent(){
  <div class="tabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" data-stab="${k}" aria-selected="${S.stuTab===k}">${t(l)}</button>`).join("")}</div>
  ${body}
  <div class="card"><h2>${t("note")}</h2><textarea class="inp" id="stNote" rows="2" maxlength="500" placeholder="${t("notePh")}">${esc(s.note||"")}</textarea><div class="row2" style="margin-top:8px"><button class="btn sm pri" data-act="saveNote">${t("save")}</button></div></div>
- <div class="row2"><button class="btn sm" data-act="renameStu">${t("rename")}</button><button class="btn sm danger" data-act="removeStu">${ic("trash")}${t("remove")}</button></div>
+ <div class="row2"><button class="btn sm" data-act="renameStu">${t("rename")}</button><button class="btn sm" data-act="removeStu">${ic("eyeoff")}${t("remove")}</button></div>
  </main>${tabbar()}`;
 }
 
@@ -469,8 +486,8 @@ async function renderHistory(){
   const el=$("#hl");if(!el)return;
   el.innerHTML=rows.length?rows.map(r=>{let line="";const d=r.day?fmtShort(r.day):"";
    if(r.kind==="attendance")line=r.action==="set"?t("actSet",r.student_name,d,stLabel(r.new_value)):r.action==="change"?t("actChange",r.student_name,d,stLabel(r.old_value),stLabel(r.new_value)):t("actClear",r.student_name,d,stLabel(r.old_value));
-   else if(r.kind==="student")line={add:()=>t("actAdd",r.new_value),rename:()=>t("actRename",r.old_value,r.new_value),remove:()=>t("actRemove",r.student_name),restore:()=>t("actRestore",r.student_name),note:()=>t("actNote",r.student_name)}[r.action]?.()||r.action;
-   else if(r.kind==="class")line=r.action==="off_days"?t("actOff",offTxt(r.old_value),offTxt(r.new_value)):t("actClass",r.old_value,r.new_value);
+   else if(r.kind==="student")line={add:()=>t("actAdd",r.new_value),rename:()=>t("actRename",r.old_value,r.new_value),remove:()=>t("actRemove",r.student_name),join:()=>t("actJoin",r.student_name),restore:()=>t("actRestore",r.student_name),note:()=>t("actNote",r.student_name)}[r.action]?.()||r.action;
+   else if(r.kind==="class")line=r.action==="off_days"?t("actOff",offTxt(r.old_value),offTxt(r.new_value)):r.action==="archive"?t("actArchive",r.new_value):r.action==="unarchive"?t("actUnarchive",r.new_value):t("actClass",r.old_value,r.new_value);
    const who=r.actor===S.user.id?t("you"):(r.actor_email||"—");
    return `<div class="log"><div>${esc(line)}</div><div class="w">${esc(fmtTime(r.at))} · ${t("by")} ${esc(who)}</div></div>`}).join(""):`<p class="mut" style="margin:0">${t("noHist")}</p>`;
  }catch(e){const el=$("#hl");if(el)el.innerHTML=`<p class="msg bad">${esc(errText(e))}</p>`}
@@ -486,7 +503,9 @@ function renderSettings(){
  <div class="card"><h2>${t("klass")}</h2><div class="fld"><label for="cn">${t("className")}</label><div class="row2"><input class="inp" id="cn" maxlength="80" value="${esc(S.cls.name)}" style="flex:1"><button class="btn" data-act="saveCls">${t("save")}</button></div></div>
   <div class="fld"><label>${t("offDays")}</label><div class="chips">${t("wk").map((w,i)=>`<button class="chip" data-off="${i}" aria-pressed="${off.includes(i)}">${w}</button>`).join("")}</div>
   <div class="row2" style="margin-top:6px"><button class="link sm" data-preset="4">${t("presetUS")}</button><button class="link sm" data-preset="5">${t("presetSA")}</button></div></div>
-  <div class="msg warn" style="margin:0"><b>${t("ruleTitle")}</b><div class="rule">${t("rule")}</div></div></div>
+  <div class="msg warn" style="margin:0"><b>${t("ruleTitle")}</b><div class="rule">${t("rule")}</div></div>
+  <div class="row2" style="margin-top:12px"><button class="btn sm" data-act="newClass">${ic("plus")}${t("newClass")}</button><button class="btn sm" data-act="archiveCls">${ic("box")}${t("archive")}</button></div>
+  ${(S.archivedCls||[]).length?`<div class="mut sm" style="margin-top:14px">${t("archivedT")}</div>${S.archivedCls.map(c=>`<div class="li"><div class="tx"><b>${esc(c.name)}</b><div class="mut sm">${esc(fmtTime(c.archived_at))}</div></div><button class="btn sm" data-unarch="${c.id}">${ic("undo")}${t("unarchive")}</button></div>`).join("")}`:""}</div>
  <div class="card"><h2>${t("downloads")}</h2><div class="row2"><button class="btn sm" data-dl="all">${ic("dl")}${t("dlAll")}</button><button class="btn sm" data-dl="absent">${ic("dl")}${t("dlAbs")}</button><button class="btn sm" data-dl="present">${ic("dl")}${t("dlPres")}</button><button class="btn sm" data-dl="json">${ic("dl")}${t("dlJson")}</button></div><p class="mut sm" style="margin:8px 0 0">${t("dlNote")}</p></div>`}
  <div class="card"><h2>${t("lang")} · ${t("theme")}</h2><div class="chips" style="margin-bottom:8px"><button class="chip" data-lang="ar" aria-pressed="${LANG==="ar"}">العربية</button><button class="chip" data-lang="en" aria-pressed="${LANG==="en"}">English</button></div>
   <div class="chips">${["auto","light","dark"].map(k=>`<button class="chip" data-theme="${k}" aria-pressed="${th===k}">${t(k)}</button>`).join("")}</div></div>
@@ -552,7 +571,7 @@ function maybeTour(){const days=S.profile.tour_days||[];const d=todayIso();if(S.
 function addStudentSheet(){sheet(`<h2>${t("addStudent")}</h2><form id="fs"><div class="fld"><label for="sn">${t("studentName")}</label><input class="inp" id="sn" maxlength="80" autocomplete="off" required></div><p class="mut sm" style="margin-top:-4px">${esc(t("privacyFull").split("\n").pop().replace(/^•\s*/,""))}</p><div class="row2"><button class="btn pri" style="flex:1">${t("add")}</button><button type="button" class="btn" data-x>${t("cancel")}</button></div></form>`,(el,close)=>{
  el.querySelector("[data-x]").onclick=close;const i=el.querySelector("#sn");setTimeout(()=>i.focus(),50);
  el.querySelector("#fs").onsubmit=async e=>{e.preventDefault();const n=i.value.trim();if(!n)return;try{const r=await q(sb.from("students").insert({name:n,class_id:S.cls.id}).select().single());S.students.push(r);i.value="";toast(`${t("saved")}: ${n}`);render();i.focus()}catch(err){toast(errText(err))}}})}
-async function removeStudent(s){sheet(`<h2>${esc(t("removeQ",s.name))}</h2><p class="mut">${t("removeBody")}</p><div class="row2"><button class="btn danger" style="flex:1" data-y>${ic("trash")}${t("remove")}</button><button class="btn" data-x>${t("cancel")}</button></div>`,(el,close)=>{
+async function removeStudent(s){sheet(`<h2>${esc(t("removeQ",s.name))}</h2><p class="mut">${t("removeBody")}</p><div class="row2"><button class="btn pri" style="flex:1" data-y>${ic("eyeoff")}${t("remove")}</button><button class="btn" data-x>${t("cancel")}</button></div>`,(el,close)=>{
  el.querySelector("[data-x]").onclick=close;el.querySelector("[data-y]").onclick=async()=>{close();try{const r=await q(sb.from("students").update({removed_at:new Date().toISOString()}).eq("id",s.id).select().single());Object.assign(s,r);S.view="students";render();toast(t("removed",s.name),{label:t("undo"),fn:()=>restoreStudent(s)})}catch(e){toast(errText(e))}}})}
 async function restoreStudent(s){try{const r=await q(sb.from("students").update({removed_at:null}).eq("id",s.id).select().single());Object.assign(s,r);render();toast(t("restored",s.name))}catch(e){toast(errText(e))}}
 function renameStudent(s){sheet(`<h2>${t("rename")}</h2><form id="fr"><div class="fld"><input class="inp" id="rn" maxlength="80" value="${esc(s.name)}" required></div><div class="row2"><button class="btn pri" style="flex:1">${t("save")}</button><button type="button" class="btn" data-x>${t("cancel")}</button></div></form>`,(el,close)=>{el.querySelector("[data-x]").onclick=close;
@@ -560,7 +579,15 @@ function renameStudent(s){sheet(`<h2>${t("rename")}</h2><form id="fr"><div class
 function remindSheet(s){const msg=t("remindMsg",s.name);sheet(`<h2>${t("remind")}</h2><p class="mut sm">${esc(t("flagT2",s.name,NUM(absentRun(s.id,S.day))))}</p><div class="copy" id="cp">${esc(msg)}<button class="btn sm pri" data-c>${ic("copy")}${t("copy")}</button></div><div class="row2" style="margin-top:12px"><button class="btn blk" data-x>${t("close")}</button></div>`,(el,close)=>{el.querySelector("[data-x]").onclick=close;el.querySelector("[data-c]").onclick=async e=>{try{await navigator.clipboard.writeText(msg);e.currentTarget.innerHTML=ic("check")+t("copied")}catch(_){const r=document.createRange();r.selectNodeContents(el.querySelector("#cp"));getSelection().removeAllRanges();getSelection().addRange(r)}}})}
 async function saveClass(patch){try{const r=await q(sb.from("classes").update(patch).eq("id",S.cls.id).select().single());Object.assign(S.cls,r);render();toast(t("saved"))}catch(e){toast(errText(e))}}
 
+async function switchClass(id){const c=S.classes.find(x=>x.id===id);if(!c)return;S.cls=c;LS.set("teacher.cls",id);try{await loadStudents()}catch(e){toast(errText(e))}render()}
+document.addEventListener("change",e=>{if(e.target.id==="clsSel")switchClass(e.target.value)});
+function newClassSheet(){sheet(`<h2>${t("newClass")}</h2><p class="mut sm" style="margin-top:0">${t("newClassD")}</p><form id="fnc"><div class="fld"><label for="ncn">${t("className")}</label><input class="inp" id="ncn" maxlength="80" placeholder="${esc(t("classNamePh"))}" required></div><div class="row2"><button class="btn pri" style="flex:1">${t("create")}</button><button type="button" class="btn" data-x>${t("cancel")}</button></div></form>`,(el,close)=>{el.querySelector("[data-x]").onclick=close;const i=el.querySelector("#ncn");setTimeout(()=>i.focus(),50);
+ el.querySelector("#fnc").onsubmit=async e=>{e.preventDefault();const n=i.value.trim();if(!n)return;try{const c=await q(sb.from("classes").insert({name:n,off_days:S.cls?.off_days||[LANG==="ar"?5:4]}).select().single());S.classes.push(c);close();await switchClass(c.id);toast(t("classCreated",n))}catch(err){toast(errText(err))}}})}
 document.addEventListener("click",async e=>{const b=e.target.closest("button,[data-view]");if(!b)return;const d=b.dataset;
+ if(d.dismiss){const s=S.students.find(x=>x.id===d.dismiss);if(!s)return;const st=runStart(s.id,S.day);const prev=s.followup_dismissed;s.followup_dismissed=st;renderToday();try{await q(sb.from("students").update({followup_dismissed:st}).eq("id",s.id))}catch(err){s.followup_dismissed=prev;renderToday();toast(errText(err))}return}
+ if(d.unarch){try{await q(sb.from("classes").update({archived_at:null}).eq("id",d.unarch));await loadAll();renderSettings();toast(t("saved"))}catch(err){toast(errText(err))}return}
+ if(d.mycls){LS.set("teacher.mycls",d.mycls);await loadMine();renderMine();return}
+ if(d.showcls){try{const{error}=await sb.rpc("hide_my_class",{p_class:d.showcls,p_hide:false});if(error)throw error;LS.set("teacher.mycls",d.showcls);await loadMine();renderMine()}catch(err){toast(errText(err))}return}
  if(d.lang){setLang(d.lang);return}
  if(d.mode){S.authMode=d.mode;renderAuth();return}
  if(d.role){const keep={em:$("#em")?.value,pw:$("#pw")?.value};S.signRole=d.role;renderAuth();if($("#em"))$("#em").value=keep.em||"";if($("#pw"))$("#pw").value=keep.pw||"";return}
@@ -597,6 +624,9 @@ document.addEventListener("click",async e=>{const b=e.target.closest("button,[da
   case "saveNote":if(stu){const n=$("#stNote").value.trim();try{const r=await q(sb.from("students").update({note:n||null}).eq("id",stu.id).select().single());Object.assign(stu,r);toast(t("noteSaved"))}catch(err){toast(errText(err))}}break;
   case "saveCls":{const n=$("#cn").value.trim();if(n&&n!==S.cls.name)saveClass({name:n});break}
   case "tour":showTour(true);break;
+  case "newClass":newClassSheet();break;
+  case "archiveCls":sheet(`<h2>${esc(t("archiveQ",S.cls.name))}</h2><p class="mut">${t("archiveD")}</p><div class="row2"><button class="btn pri" style="flex:1" data-y>${ic("box")}${t("archive")}</button><button class="btn" data-x>${t("cancel")}</button></div>`,(el,close)=>{el.querySelector("[data-x]").onclick=close;el.querySelector("[data-y]").onclick=async()=>{close();try{await q(sb.from("classes").update({archived_at:new Date().toISOString()}).eq("id",S.cls.id));LS.set("teacher.cls",null);await loadAll();render();toast(t("saved"))}catch(err){toast(errText(err))}}});break;
+  case "hideMyCls":if(S.req){try{const{error}=await sb.rpc("hide_my_class",{p_class:S.req.class_id,p_hide:true});if(error)throw error;LS.set("teacher.mycls",null);await loadMine();renderMine();toast(t("classHidden"))}catch(err){toast(errText(err))}}break;
   case "refreshMine":await loadMine();renderMine();break;
   case "copyStu":{const m=t("stuMsg",S.cls.join_code,S.cls.name);try{await navigator.clipboard.writeText(m);toast(t("copied"))}catch(_){sheet(`<div class="copy">${esc(m)}</div>`)}break}
   case "toggleJoin":saveClass({join_open:!S.cls.join_open});break;
