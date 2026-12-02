@@ -43,4 +43,7 @@ a.ax-door:active{transform:scale(.985)}a.ax-door:hover{border-color:var(--gold,#
 .ax-toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:2147483000;transform:translate(-50%,20px);max-width:min(92vw,440px);padding:12px 18px;border-radius:14px;background:#1d2420;color:#fff;font-size:.92rem;opacity:0;pointer-events:none;transition:.25s;text-align:center}
 .ax-toast.on{opacity:1;transform:translate(-50%,0)}
 .ax-flash{position:fixed;inset:0;z-index:2147483001;background:#fff;pointer-events:none;animation:axF .45s ease-out forwards}@keyframes axF{from{opacity:.75}to{opacity:0}}
-@media (max-width:380px){.ax-acc span{display:none}.ax-acc{padding:0 9px!important}}
+/* phones: icon-only so the page title keeps its room (on Home the title is hidden, so the word fits) */
+@media (max-width:520px){body:not(.athome) .ax-acc span{display:none}body:not(.athome) .ax-acc{padding:0!important;width:40px;justify-content:center}
+ body:not(.athome) .top #axRp{display:none}}
+@media (max-width:380px){.ax-acc span{display:none}.ax-acc{padding:0!important;width:40px;justify-content:center}}
