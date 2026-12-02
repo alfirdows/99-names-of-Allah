@@ -131,6 +131,8 @@ html[lang="en"] .kicker{text-transform:uppercase;letter-spacing:.14em;font-size:
 .hero h1{font-family:var(--name);margin:4px 0 6px;font-weight:700;font-size:clamp(2.2rem,7vw,3.4rem);line-height:1.6;color:var(--acc)}
 .hero .en1{margin:0;font-size:1.05rem;color:var(--muted)}
 .hadith{margin:22px auto 0;max-width:560px;font-family:var(--text);font-size:calc(1.3rem*var(--fs));line-height:2}
+.hadith .hl{display:block;white-space:nowrap;overflow:visible}
+.hadith .hs{display:block;text-wrap:balance}.hadith .hs+.hs{margin-top:2px}
 .hadith small{display:block;font-family:var(--font);font-size:.82rem;color:var(--muted);line-height:1.6}
 .lead{margin:18px auto 0;max-width:520px;color:var(--muted)}
 .cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:26px}
@@ -991,7 +993,7 @@ const TX={
  lang:["العربية","English"],level:["Level","المستوى"],
  kicker:["The Most Beautiful Names of Allah","تعلّم أسماء الله الحسنى"],
  hsub:["Al-Asmāʾ al-Ḥusnā, with evidence from the Qur’an and Sunnah and the meaning of each name","مع الدليل من القرآن والسنة ومعنى كل اسم"],
- hadithSrc:["The Prophet ﷺ said: “Allah has ninety-nine names, one hundred less one. Whoever learns them by heart and lives by them enters Paradise.” (al-Bukhārī)","صحيح البخاري"],
+ hadithSrc:["The Prophet ﷺ said: “Allah has ninety‑nine names, one hundred less one.|Whoever learns them by heart and lives by them enters Paradise.”|(al-Bukhārī)","صحيح البخاري"],
  lead:["Read each name with its meaning, memorize it, practise and test yourself. Free for everyone.","اقرأ كل اسم بمعناه، واحفظه، وتدرّب عليه، واختبر نفسك. مجاني للجميع."],
  pStu:["Student portal","بوابة الطالب"],pStuD:["Your teacher gives you a 4-digit class number. Join to see your plan, attendance and review.","يعطيك معلّمك رقم الحلقة (٤ أرقام). انضم لترى خطتك وحضورك ومراجعتك."],pTea:["Teacher portal","بوابة المعلّم"],pTeaD:["Attendance, Hifz and Review for your classes.","الحضور والحفظ والمراجعة لحلقاتك."],clsJoin:["Join a class","الانضمام إلى حلقة"],clsIn:["Teacher sign in","دخول المعلّم"],startMem:["Memorize","ابدأ الحفظ"],read:["Read","اقرأ الأسماء"],
  fLessons:["lessons","درسًا"],fNames:["names","اسمًا"],fSets:["sets","مجموعات"],fEv:["evidence + meaning","الدليل والمعنى"],
@@ -1227,14 +1229,18 @@ $("#fab").onclick=()=>{let i=LS.get("cur."+PID,0);
 addEventListener("hashchange",()=>{const was=VIEW;Player.stop();stopSpeech();stopSay();if(!Mem.opening&&location.hash!=="#"+was){Game.id=null;Game.set=null;Mem.run=false}if(location.hash!==(Mem.mode==="read"?"#names":"#memorize"))Mem.stopLive();Mem.opening=false;render();scrollTo(0,0)});
 
 /* ---------- home ---------- */
-V.home=el=>{
+/* Hadith on two full lines (ends at «اسمًا» and «الجنة»): shrink the text just enough to fit the screen, never cut. */
+function fitHadith(){const h=document.querySelector(".hadith");if(!h)return;const ls=[...h.querySelectorAll(".hl")];ls.forEach(l=>l.style.fontSize="");
+ const w=h.clientWidth;let k=1;for(let i=0;i<3;i++){const need=Math.max(...ls.map(l=>l.scrollWidth));if(need<=w)break;k=Math.max(.4,k*(w-2)/need);ls.forEach(l=>l.style.fontSize=(k*100).toFixed(2)+"%")}}
+addEventListener("resize",()=>requestAnimationFrame(fitHadith));
+V.home=el=>{setTimeout(fitHadith,0);document.fonts&&document.fonts.ready.then(fitHadith);
   const d=(ST.days[today()]||[]).length, mem=memNames();
   el.innerHTML=`
   <section class="hero pat"><div class="wrap"><div class="frame"><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i>
     <div class="orn" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="kicker">${esc(t("kicker"))}</div>
     <h1 lang="ar">أَسْمَاءُ اللَّهِ الْحُسْنَى</h1>
     <p class="en1">${esc(t("hsub"))}</p>
-    <p class="hadith" lang="ar" dir="rtl">قَالَ رَسُولُ اللَّهِ ﷺ: «إِنَّ لِلَّهِ تِسْعَةً وَتِسْعِينَ اسْمًا، مِائَةً إِلَّا وَاحِدًا، مَنْ أَحْصَاهَا دَخَلَ الْجَنَّةَ»<small>${esc(t("hadithSrc"))}</small></p>
+    <p class="hadith" lang="ar" dir="rtl"><span class="hl">قَالَ رَسُولُ اللَّهِ ﷺ: «إِنَّ لِلَّهِ تِسْعَةً وَتِسْعِينَ اسْمًا،</span> <span class="hl">مِائَةً إِلَّا وَاحِدًا، مَنْ أَحْصَاهَا دَخَلَ الْجَنَّةَ»</span><small dir="auto">${t("hadithSrc").split("|").map(x=>`<span class="hs">${esc(x)}</span>`).join(" ")}</small></p>
     <p class="lead">${esc(t("lead"))}</p>
     <div class="cta"><a class="btn pri" href="#memorize">${ic("memorize")}${t("startMem")}</a><a class="btn out" href="#names">${ic("names")}${t("read")}</a></div>
     <ul class="facts"><li><b>${N(DATA.length)}</b> ${t("fLessons")}</li><li><b>${N(TOTAL)}</b> ${t("fNames")}</li><li><b>${N(SETS)}</b> ${t("fSets")}</li><li><b>${t("fEv")}</b></li></ul>
