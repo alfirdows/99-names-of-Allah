@@ -329,6 +329,7 @@ html[data-theme=dark] .mline .tx .r{color:#ff9b8f}
 .mem button.up{background:var(--surface);color:var(--ink);border-color:var(--acc)}
 .mem button.done{background:var(--ok-soft);color:var(--ok);border-color:var(--ok);cursor:default}
 .opts{display:grid;gap:10px}
+.opts:has(.tfb){grid-template-columns:1fr 1fr}.tfb.y{color:var(--ok)}.tfb.n{color:var(--bad,#b3261e)}.mopts{grid-template-columns:1fr 1fr}.swp{touch-action:pan-y;transition:transform .15s;cursor:grab;user-select:none}.mopts button[aria-pressed=true]{border-color:var(--acc);background:var(--acc-soft,#e8f1eb);box-shadow:inset 0 0 0 1px var(--acc)}
 .opts button{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:10px 16px;min-height:52px;direction:rtl;font-family:var(--text);font-weight:600;font-size:calc(1rem*var(--fs));line-height:1.85;text-align:center}
 .opts button.nmc{font-family:var(--name);font-size:calc(1.35rem*var(--fs))}
 .opts button:hover{border-color:var(--acc)}
@@ -1103,7 +1104,7 @@ const TX={
  again:["Play again","العب مرة أخرى"],otherGame:["Other games","ألعاب أخرى"],wellDone:["Well done","ممتاز"],
  quizHead:["Test what you memorized","اختبر حفظك"],quizSub:["Wrong answers go to your review list.","الإجابات الخاطئة تُضاف إلى قائمة المراجعة."],
  qLessons:["Lessons","الدروس"],qStarted:["Lessons I started","الدروس التي بدأتها"],qReview:["My review list","قائمة المراجعة"],
- qType:["Question type","نوع السؤال"],qEv:["Daleel → name","الدليل ← الاسم"],askEv:["Which name is hidden in this daleel?","ما الاسم المخفي في هذا الدليل؟"],qMixed:["Mixed","منوّع"],qM2N:["Meaning → name","المعنى ← الاسم"],qN2M:["Name → meaning","الاسم ← المعنى"],qNext:["What comes next?","ما الذي يليه؟"],qFill:["Missing word","الكلمة الناقصة"],
+ qType:["Question type","نوع السؤال"],qTF:["True or false","صح أم خطأ"],askTF:["Is this the meaning of this name?","هل هذا معنى هذا الاسم؟"],tfYes:["True","صح"],tfNo:["False","خطأ"],qMulti:["Pick all that fit","اختر كل ما يناسب"],askMulti:["Which names share this meaning? Pick all of them.","أي الأسماء لها هذا المعنى؟ اختر كلّها."],checkL:["Check","تحقّق"],tfSwipe:["Swipe right for true, left for false","اسحب يمينًا لـ«صح»، ويسارًا لـ«خطأ»"],qEv:["Daleel → name","الدليل ← الاسم"],askEv:["Which name is hidden in this daleel?","ما الاسم المخفي في هذا الدليل؟"],qMixed:["Mixed","منوّع"],qM2N:["Meaning → name","المعنى ← الاسم"],qN2M:["Name → meaning","الاسم ← المعنى"],qNext:["What comes next?","ما الذي يليه؟"],qFill:["Missing word","الكلمة الناقصة"],
  qLen:["Length","عدد الأسئلة"],questions:["questions","أسئلة"],startQuiz:["Start","ابدأ"],noLessons:["No lessons match yet. Study a few lessons first, or choose All.","لا توجد دروس بعد. ادرس بعض الدروس أولًا أو اختر الكل."],
  askM2N:["Which name has this meaning?","ما الاسم الذي هذا معناه؟"],askN2M:["What does this name mean?","ما معنى هذا الاسم؟"],askNext:["Which lesson comes next in the book?","أي درس يأتي بعده في الكتاب؟"],askFill:["Which word is missing from the meaning?","ما الكلمة الناقصة من المعنى؟"],
  correct:["Correct","صحيح"],wrongA:["Not quite. The right answer is highlighted.","ليس تمامًا. الإجابة الصحيحة مظللة."],nextQ:["Next","التالي"],endQ:["End","إنهاء"],
@@ -1995,15 +1996,19 @@ const PLAY={
 /* ---------- quiz ---------- */
 const Q={scope:"all",kind:"mixed",n:10,qs:null,at:0,right:0,miss:[],done:false};
 function qPool(){if(Q.scope[0]==="L")return[+Q.scope.slice(1)];if(Q.scope==="all")return DATA.map((_,i)=>i);if(Q.scope==="started")return DATA.map((_,i)=>i).filter(i=>status(i)!=="new");if(Q.scope==="review")return DATA.map((_,i)=>i).filter(i=>status(i)==="review");return setRange(+Q.scope.slice(3))}
-function buildQs(){const pool=qPool();if(!pool.length)return[];const order=shuffle([...pool]),kinds=Q.kind==="mixed"?["m2n","n2m","fill","next",...(LS.get("showEv",false)?["ev"]:[])]:[Q.kind],qs=[];
+function buildQs(){const pool=qPool();if(!pool.length)return[];const order=shuffle([...pool]),kinds=Q.kind==="mixed"?["m2n","n2m","fill","next","tf","multi",...(LS.get("showEv",false)?["ev"]:[])]:[Q.kind],qs=[];
   const others=(i,c)=>{const near=shuffle(c.filter(x=>x!==i)),far=shuffle(DATA.map((_,x)=>x).filter(x=>x!==i&&!near.includes(x)));return[...near,...far]};
   for(let n=0;n<Q.n;n++){const i=order[n%order.length];let k=kinds[n%kinds.length];if(k==="next"&&i===DATA.length-1)k="n2m";if(k==="m2n"&&SELF_NAMING.has(i))k="n2m";
     if(k==="fill"){const f=fillQ(i);if(f){qs.push(f);continue}k="n2m"}
+    if(k==="tf"){const real=Math.random()<.5,j=real?i:others(i,pool).filter(x=>!SELF_NAMING.has(x))[0];qs.push({k,i,m:j,a:real?1:0,opts:[1,0]});continue}
+    if(k==="multi"){const g=GROUPS.includes(i)?i:shuffle(pool.filter(x=>GROUPS.includes(x)))[0]??shuffle([...GROUPS])[0];const ans=DATA[g].names;const alt=shuffle(DATA.map((_,x)=>x).filter(x=>x!==g)).flatMap(x=>DATA[x].names).slice(0,Math.max(2,6-ans.length));qs.push({k,i:g,a:ans,ws:shuffle([...ans,...alt])});continue}
     if(k==="ev"){const f=evQ(i);if(f){qs.push({...f,opts:shuffle([i,...others(i,pool).slice(0,3)])});continue}k="n2m"}
     if(k==="next"){const a=i+1;qs.push({k,i,a,opts:shuffle([a,...others(a,[a-2,a+1,a+2,i-1].filter(x=>x>=0&&x<DATA.length&&x!==i)).slice(0,3)])})}
     else qs.push({k,i,a:i,opts:shuffle([i,...others(i,pool).filter(x=>!(k==="m2n"&&SELF_NAMING.has(x))).slice(0,3)])})}
   return shuffle(qs)}
 /* Daleel (optional, only when the daleel is turned on): the verse or hadith with the name hidden; pick the name. */
+/* lessons whose names share one meaning in the book (for "pick all that fit") */
+const GROUPS=DATA.map((L,i)=>i).filter(i=>{const L=DATA[i];return L.names.length>1&&!L.m.some(m=>{const c=m.indexOf(":");return c>=0&&c<30})&&L.m.length===1&&!L.names.some(n=>norm(meaningOf(i)).includes(norm(strip(n)).replace(/^ال/,"")))});
 function evQ(i){const L=DATA[i];if(!L.ev||!L.ev.length)return null;
   const cl=x=>norm(x.replace(/[^؀-ۿ]/g,"")).replace(/[ؐ-ؚۖ-ۭ]/g,"");
   const keys=new Set(L.names.flatMap(n=>{const x=cl(n);return x==="الله"?[x]:[x,x.replace(/^ال/,"")]}).filter(x=>x.length>=2));
@@ -2022,7 +2027,7 @@ V.quiz=el=>{
   if(!Q.qs){
     const scopes=[["all",t("all")],["started",t("qStarted")],["review",t("qReview")],...Array.from({length:SETS},(_,k)=>["set"+k,setLabel(k)])];
     qb.innerHTML=`<div class="stack"><div><h3 style="margin-bottom:8px">${t("qLessons")}</h3><div class="chips">${scopes.map(([v,l])=>`<button class="chip ${Q.scope===v?"on":""}" data-s="${v}">${l}</button>`).join("")}</div></div>
-      <div><h3 style="margin-bottom:8px">${t("qType")}</h3><div class="seg">${[["mixed","qMixed"],["m2n","qM2N"],["n2m","qN2M"],["fill","qFill"],["next","qNext"],...(LS.get("showEv",false)?[["ev","qEv"]]:[])].map(([v,l])=>`<button class="${Q.kind===v?"on":""}" data-k="${v}">${t(l)}</button>`).join("")}</div></div>
+      <div><h3 style="margin-bottom:8px">${t("qType")}</h3><div class="seg">${[["mixed","qMixed"],["m2n","qM2N"],["n2m","qN2M"],["fill","qFill"],["next","qNext"],["tf","qTF"],["multi","qMulti"],...(LS.get("showEv",false)?[["ev","qEv"]]:[])].map(([v,l])=>`<button class="${Q.kind===v?"on":""}" data-k="${v}">${t(l)}</button>`).join("")}</div></div>
       <div><h3 style="margin-bottom:8px">${t("qLen")}</h3><div class="chips">${[5,10,20].map(n=>`<button class="chip ${Q.n===n?"on":""}" data-n="${n}">${N(n)} ${t("questions")}</button>`).join("")}</div></div>
       <div class="row"><button class="btn pri" id="qs">${ic("play")}${t("startQuiz")}</button><span class="note" id="qe"></span></div></div>`;
     $$("[data-s]",qb).forEach(b=>b.onclick=()=>{Q.scope=b.dataset.s;render()});$$("[data-k]",qb).forEach(b=>b.onclick=()=>{Q.kind=b.dataset.k;render()});$$("[data-n]",qb).forEach(b=>b.onclick=()=>{Q.n=+b.dataset.n;render()});
@@ -2038,7 +2043,15 @@ V.quiz=el=>{
     if(!Q.xpDone){Q.xpDone=true;if(pct===1)LS.set("qfull."+PID,1);if(Q.right)addXP(Q.right*5);else HON.soon()}return}
   Q.xpDone=false;
   const q=Q.qs[Q.at];let ask,prompt,opt;
-  if(q.k==="ev"){ask=t("askEv");prompt=`<p lang="ar" class="evq">${esc(q.ev)}</p><p class="note">${esc(q.ref||"")}</p>`;opt=i=>`<button class="nmc" data-o="${i}">${esc(nm(i))}</button>`}
+  if(q.k==="multi"){ask=t("askMulti");const sel=new Set();
+    qb.innerHTML=`<div class="ghead"><b>${ask}</b><span class="sc">${N(Q.at+1)} / ${N(Q.qs.length)}</span></div><div class="prompt" lang="ar"><p>${esc(meaningOf(q.i))}</p></div><div class="opts mopts" lang="ar">${q.ws.map((w,k)=>`<button class="nmc" data-m="${k}" aria-pressed="false">${esc(w)}</button>`).join("")}</div><div id="qdl"></div>
+    <div class="row"><button class="btn pri" id="qk" disabled>${t("checkL")}</button><button class="btn pri" id="qn" hidden>${t("nextQ")}</button><button class="btn sm" id="qx">${t("endQ")}</button><span class="note" id="qf"></span></div>`;
+    $$("[data-m]",qb).forEach(b=>b.onclick=()=>{if(Q.done)return;const k=+b.dataset.m;sel.has(k)?sel.delete(k):sel.add(k);b.setAttribute("aria-pressed",sel.has(k));$("#qk").disabled=!sel.size});
+    $("#qk").onclick=()=>{if(Q.done)return;Q.done=true;const want=new Set(q.ws.map((w,k)=>q.a.includes(w)?k:-1).filter(k=>k>=0));const ok=sel.size===want.size&&[...sel].every(k=>want.has(k));if(ok)Q.right++;else Q.miss.push(q.i);
+      $$("[data-m]",qb).forEach(x=>{const k=+x.dataset.m;if(want.has(k))x.classList.add("right");else if(sel.has(k))x.classList.add("wrong")});$("#qf").textContent=ok?t("correct"):t("wrongA");$("#qk").hidden=true;$("#qn").hidden=false;$("#qdl").innerHTML=dlx(q.i);$("#qn").focus()};
+    $("#qn").onclick=()=>{Q.at++;Q.done=false;render()};$("#qx").onclick=()=>{Q.qs.length=Q.at+(Q.done?1:0);Q.at=Q.qs.length;render()};return}
+  if(q.k==="tf"){ask=t("askTF");prompt=`<div class="nm">${esc(nm(q.i))}</div><p>${esc(meaningOf(q.m))}</p>`;opt=v=>`<button class="tfb ${v?"y":"n"}" data-o="${v}">${v?"✓ "+t("tfYes"):"✕ "+t("tfNo")}</button>`}
+  else if(q.k==="ev"){ask=t("askEv");prompt=`<p lang="ar" class="evq">${esc(q.ev)}</p><p class="note">${esc(q.ref||"")}</p>`;opt=i=>`<button class="nmc" data-o="${i}">${esc(nm(i))}</button>`}
   else if(q.k==="m2n"){ask=t("askM2N");prompt=`<p>${esc(meaningOf(q.i))}</p>`;opt=i=>`<button class="nmc" data-o="${i}">${esc(nm(i))}</button>`}
   else if(q.k==="n2m"){ask=t("askN2M");prompt=`<div class="nm">${esc(nm(q.i))}</div>`;opt=i=>`<button data-o="${i}">${esc(meaningOf(i))}</button>`}
   else if(q.k==="fill"){ask=t("askFill");prompt=`<div class="nm">${esc(nm(q.i))}</div><p>${q.w.map((x,k)=>k===q.b?`<span class="gapw" id="gapw">?</span>${esc((x.match(/[،.؛:»)]+$/)||[""])[0])}`:esc(x)).join(" ")}</p>`;opt=k=>`<button data-o="${k}">${esc(q.ws[k])}</button>`}
@@ -2047,6 +2060,9 @@ V.quiz=el=>{
     <div class="row"><button class="btn pri" id="qn" hidden>${t("nextQ")}</button><button class="btn sm" id="qx">${t("endQ")}</button><span class="note" id="qf"></span></div>`;
   $$("[data-o]",qb).forEach(b=>b.onclick=()=>{if(Q.done)return;Q.done=true;const ok=+b.dataset.o===q.a;if(ok)Q.right++;else Q.miss.push(q.k==="next"?q.a:q.i);
     $$("[data-o]",qb).forEach(x=>{if(+x.dataset.o===q.a)x.classList.add("right")});if(!ok)b.classList.add("wrong");$("#qf").textContent=ok?t("correct"):t("wrongA");$("#qn").hidden=false;if(q.k==="fill"){const g=$("#gapw");g.textContent=q.ws[q.a];g.classList.add("right")}$("#qdl").innerHTML=dlx(q.k==="fill"?q.i:q.a);$("#qn").focus()});
+  if(q.k==="tf"){const pr=$(".prompt",qb);pr.classList.add("swp");pr.insertAdjacentHTML("afterend",`<p class="note" style="text-align:center;margin:0">${t("tfSwipe")}</p>`);let x0=null;
+    pr.addEventListener("pointerdown",e=>{x0=e.clientX;pr.setPointerCapture(e.pointerId)});pr.addEventListener("pointermove",e=>{if(x0==null||Q.done)return;const dx=e.clientX-x0;pr.style.transform=`translateX(${dx}px) rotate(${dx/40}deg)`});
+    pr.addEventListener("pointerup",e=>{if(x0==null)return;const dx=e.clientX-x0;x0=null;pr.style.transform="";if(Math.abs(dx)>70&&!Q.done)$(`[data-o="${dx>0?1:0}"]`,qb).click()})}
   $("#qn").onclick=()=>{Q.at++;Q.done=false;render()};$("#qx").onclick=()=>{Q.qs.length=Q.at+(Q.done?1:0);Q.at=Q.qs.length;render()};
 };
 
