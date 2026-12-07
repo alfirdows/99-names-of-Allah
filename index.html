@@ -1083,7 +1083,7 @@ const TX={
  lv0:["Words shown","الكلمات ظاهرة"],lv1:["Hide some","أخفِ بعضها"],lv2:["Hide most","أخفِ أكثرها"],lv3:["First letters","أوائل الحروف"],lv4:["Words hidden","الكلمات مخفية"],
  trl:["AI translation · please check with your teacher","ترجمة آلية · راجعها مع معلمك"],
  pdfB:["Download the book (PDF)","حمّل الكتاب (PDF)"],pdfD:["The original book متن الأسماء, free to download, print and share.","الكتاب الأصلي «متن الأسماء»، مجاني للتحميل والطباعة والنشر."],
- hideEv:["Hide the evidence (tap to reveal)","أخفِ الدليل (اضغط لإظهاره)"],showEv:["Show the evidence (daleel)","إظهار الدليل"],showEvD:["Memorizing the daleel is optional. Turn this off to see only the names and their meanings.","حفظ الدليل اختياري. أطفئ هذا الخيار لترى الأسماء ومعانيها فقط."],evOnT:["The daleel is now shown","تم إظهار الدليل"],evOffT:["The daleel is now hidden","تم إخفاء الدليل"],evOn:["Daleel shown","الدليل ظاهر"],evOff:["Daleel hidden","الدليل مخفي"],hideNm:["Hide the name","أخفِ الاسم"],
+ hideEv:["Hide the evidence (tap to reveal)","أخفِ الدليل (اضغط لإظهاره)"],showEv:["Show the evidence (daleel)","إظهار الدليل"],showEvD:["Optional, off at first. Turn it on to memorize the daleel too and to get daleel questions in the Quiz.","اختياري ومطفأ في البداية. شغّله لتحفظ الدليل أيضًا، وتظهر لك أسئلة على الدليل في الاختبار."],evOnT:["The daleel is now shown","تم إظهار الدليل"],evOffT:["The daleel is now hidden","تم إخفاء الدليل"],evOn:["Daleel shown","الدليل ظاهر"],evOff:["Daleel hidden","الدليل مخفي"],hideNm:["Hide the name","أخفِ الاسم"],
  nextWord:["Show next word","أظهر الكلمة التالية"],peekB:["Peek","لمحة"],showAll:["Show all","أظهر الكل"],listen:["Listen","استمع"],stop:["Stop","إيقاف"],
  noVoice:["This device has no Arabic voice installed, so Listen is not available here.","لا يوجد صوت عربي على هذا الجهاز، لذلك لا يعمل الاستماع هنا."],
  reps:["Repetitions","التكرار"],repsHint:["Read it aloud, then tap.","اقرأ بصوت مسموع ثم اضغط."],recited:["I recited it","قرأته"],reset:["Reset","إعادة"],
@@ -1103,7 +1103,7 @@ const TX={
  again:["Play again","العب مرة أخرى"],otherGame:["Other games","ألعاب أخرى"],wellDone:["Well done","ممتاز"],
  quizHead:["Test what you memorized","اختبر حفظك"],quizSub:["Wrong answers go to your review list.","الإجابات الخاطئة تُضاف إلى قائمة المراجعة."],
  qLessons:["Lessons","الدروس"],qStarted:["Lessons I started","الدروس التي بدأتها"],qReview:["My review list","قائمة المراجعة"],
- qType:["Question type","نوع السؤال"],qMixed:["Mixed","منوّع"],qM2N:["Meaning → name","المعنى ← الاسم"],qN2M:["Name → meaning","الاسم ← المعنى"],qNext:["What comes next?","ما الذي يليه؟"],qFill:["Missing word","الكلمة الناقصة"],
+ qType:["Question type","نوع السؤال"],qEv:["Daleel → name","الدليل ← الاسم"],askEv:["Which name is hidden in this daleel?","ما الاسم المخفي في هذا الدليل؟"],qMixed:["Mixed","منوّع"],qM2N:["Meaning → name","المعنى ← الاسم"],qN2M:["Name → meaning","الاسم ← المعنى"],qNext:["What comes next?","ما الذي يليه؟"],qFill:["Missing word","الكلمة الناقصة"],
  qLen:["Length","عدد الأسئلة"],questions:["questions","أسئلة"],startQuiz:["Start","ابدأ"],noLessons:["No lessons match yet. Study a few lessons first, or choose All.","لا توجد دروس بعد. ادرس بعض الدروس أولًا أو اختر الكل."],
  askM2N:["Which name has this meaning?","ما الاسم الذي هذا معناه؟"],askN2M:["What does this name mean?","ما معنى هذا الاسم؟"],askNext:["Which lesson comes next in the book?","أي درس يأتي بعده في الكتاب؟"],askFill:["Which word is missing from the meaning?","ما الكلمة الناقصة من المعنى؟"],
  correct:["Correct","صحيح"],wrongA:["Not quite. The right answer is highlighted.","ليس تمامًا. الإجابة الصحيحة مظللة."],nextQ:["Next","التالي"],endQ:["End","إنهاء"],
@@ -1208,7 +1208,7 @@ const SELF_NAMING=new Set([33]); /* al-Awwal…: its meaning quotes the names, s
 function applySettings(){
   const br=$("#brand");if(br){br.innerHTML=LANG==="en"?`<span lang="en">The Most Beautiful Names of Allah</span>`:`<span lang="ar">أسماء الله الحسنى</span>`;br.classList.toggle("en",LANG==="en")}
   document.title=LANG==="en"?"The Most Beautiful Names of Allah · أسماء الله الحسنى":"أسماء الله الحسنى · The Most Beautiful Names of Allah";
-  document.documentElement.classList.toggle("noev",!LS.get("showEv",true));
+  document.documentElement.classList.toggle("noev",!LS.get("showEv",false));
   document.documentElement.lang=LANG;document.documentElement.dir=LANG==="ar"?"rtl":"ltr";
   const th=LS.get("theme","system");if(th==="system")document.documentElement.removeAttribute("data-theme");else document.documentElement.dataset.theme=th;
   try{$('meta[name="theme-color"]').content=getComputedStyle(document.documentElement).getPropertyValue("--bg").trim()||"#ffffff"}catch(e){}
@@ -1252,11 +1252,11 @@ const ICON={pause:'<path d="M9 5v14M15 5v14" stroke-width="2.8"/>',stopsq:'<rect
 };
 const ic=(k,st="")=>`<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ${st}>${ICON[k]}</svg>`;
 const PERSON='<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg>';
-const evSw=()=>`<button class="chip evsw ${LS.get("showEv",true)?"on":""}" aria-pressed="${LS.get("showEv",true)}">${ic("book")}${t(LS.get("showEv",true)?"evOn":"evOff")}</button>`;
+const evSw=()=>`<button class="chip evsw ${LS.get("showEv",false)?"on":""}" aria-pressed="${LS.get("showEv",false)}">${ic("book")}${t(LS.get("showEv",false)?"evOn":"evOff")}</button>`;
 /* One daleel switch for the whole site. It only hides/shows elements marked .evx, so a game or quiz in progress is never restarted. */
 function setEv(v,quiet){LS.set("showEv",v);document.documentElement.classList.toggle("noev",!v);if(Mem.live&&VIEW==="memorize")Mem.hook();
   $$(".evsw").forEach(b=>{b.classList.toggle("on",v);b.setAttribute("aria-pressed",v);b.innerHTML=ic("book")+t(v?"evOn":"evOff")});const c=$("#sEv");if(c)c.checked=v;if(!quiet)toast(t(v?"evOnT":"evOffT"))}
-document.addEventListener("click",e=>{const b=e.target.closest(".evsw");if(b)setEv(!LS.get("showEv",true))});
+document.addEventListener("click",e=>{const b=e.target.closest(".evsw");if(b)setEv(!LS.get("showEv",false))});
 function bindEvSw(){}
 const hue=k=>"hue"+(((k%6)+6)%6+1);
 const VIEWS=["home","names","memorize","practice","quiz","progress"];
@@ -1995,13 +1995,22 @@ const PLAY={
 /* ---------- quiz ---------- */
 const Q={scope:"all",kind:"mixed",n:10,qs:null,at:0,right:0,miss:[],done:false};
 function qPool(){if(Q.scope[0]==="L")return[+Q.scope.slice(1)];if(Q.scope==="all")return DATA.map((_,i)=>i);if(Q.scope==="started")return DATA.map((_,i)=>i).filter(i=>status(i)!=="new");if(Q.scope==="review")return DATA.map((_,i)=>i).filter(i=>status(i)==="review");return setRange(+Q.scope.slice(3))}
-function buildQs(){const pool=qPool();if(!pool.length)return[];const order=shuffle([...pool]),kinds=Q.kind==="mixed"?["m2n","n2m","fill","next"]:[Q.kind],qs=[];
+function buildQs(){const pool=qPool();if(!pool.length)return[];const order=shuffle([...pool]),kinds=Q.kind==="mixed"?["m2n","n2m","fill","next",...(LS.get("showEv",false)?["ev"]:[])]:[Q.kind],qs=[];
   const others=(i,c)=>{const near=shuffle(c.filter(x=>x!==i)),far=shuffle(DATA.map((_,x)=>x).filter(x=>x!==i&&!near.includes(x)));return[...near,...far]};
   for(let n=0;n<Q.n;n++){const i=order[n%order.length];let k=kinds[n%kinds.length];if(k==="next"&&i===DATA.length-1)k="n2m";if(k==="m2n"&&SELF_NAMING.has(i))k="n2m";
     if(k==="fill"){const f=fillQ(i);if(f){qs.push(f);continue}k="n2m"}
+    if(k==="ev"){const f=evQ(i);if(f){qs.push({...f,opts:shuffle([i,...others(i,pool).slice(0,3)])});continue}k="n2m"}
     if(k==="next"){const a=i+1;qs.push({k,i,a,opts:shuffle([a,...others(a,[a-2,a+1,a+2,i-1].filter(x=>x>=0&&x<DATA.length&&x!==i)).slice(0,3)])})}
     else qs.push({k,i,a:i,opts:shuffle([i,...others(i,pool).filter(x=>!(k==="m2n"&&SELF_NAMING.has(x))).slice(0,3)])})}
   return shuffle(qs)}
+/* Daleel (optional, only when the daleel is turned on): the verse or hadith with the name hidden; pick the name. */
+function evQ(i){const L=DATA[i];if(!L.ev||!L.ev.length)return null;
+  const cl=x=>norm(x.replace(/[^؀-ۿ]/g,"")).replace(/[ؐ-ؚۖ-ۭ]/g,"");
+  const keys=new Set(L.names.flatMap(n=>{const x=cl(n);return x==="الله"?[x]:[x,x.replace(/^ال/,"")]}).filter(x=>x.length>=2));
+  const hit=y=>{const a=[y,y.replace(/^[وفبلك]/,"")];for(const z of [...a])a.push(z.replace(/^ال/,""));for(const z of [...a])for(const sf of ["ين","ون","كم","ها","ا","ي","ه","ك"])if(z.endsWith(sf)&&z.length-sf.length>=2)a.push(z.slice(0,-sf.length));return a.some(z=>keys.has(z))};
+  const ev=L.ev[Math.floor(Math.random()*L.ev.length)],txt=ev[0],c=txt.indexOf(":"),head=c>=0?txt.slice(0,c+1):"",body=c>=0?txt.slice(c+1):txt;let hid=0;
+  const out=body.split(/(\s+)/).map(x=>{if(/^\s+$/.test(x)||!x)return x;const y=cl(x);if(y.length>=2&&hit(y)){hid++;const pre=(x.match(/^[﴿«(]+/)||[""])[0],post=(x.match(/[،.؛:»)﴾!؟]+$/)||[""])[0];return pre+"____"+post}return x}).join("");
+  if(!hid)return null;return{k:"ev",i,a:i,ev:head+out,ref:ev[1]}}
 /* Missing word: one word of the book's meaning is hidden; the other choices are words from other names' meanings, so all text is the book's. */
 const qw=w=>w.replace(/[،.؛:«»()]/g,"");
 function fillQ(i){const w=meaningOf(i).split(/\s+/),cand=w.map((_,k)=>k).filter(k=>norm(qw(w[k])).length>=4);if(!cand.length)return null;
@@ -2013,7 +2022,7 @@ V.quiz=el=>{
   if(!Q.qs){
     const scopes=[["all",t("all")],["started",t("qStarted")],["review",t("qReview")],...Array.from({length:SETS},(_,k)=>["set"+k,setLabel(k)])];
     qb.innerHTML=`<div class="stack"><div><h3 style="margin-bottom:8px">${t("qLessons")}</h3><div class="chips">${scopes.map(([v,l])=>`<button class="chip ${Q.scope===v?"on":""}" data-s="${v}">${l}</button>`).join("")}</div></div>
-      <div><h3 style="margin-bottom:8px">${t("qType")}</h3><div class="seg">${[["mixed","qMixed"],["m2n","qM2N"],["n2m","qN2M"],["fill","qFill"],["next","qNext"]].map(([v,l])=>`<button class="${Q.kind===v?"on":""}" data-k="${v}">${t(l)}</button>`).join("")}</div></div>
+      <div><h3 style="margin-bottom:8px">${t("qType")}</h3><div class="seg">${[["mixed","qMixed"],["m2n","qM2N"],["n2m","qN2M"],["fill","qFill"],["next","qNext"],...(LS.get("showEv",false)?[["ev","qEv"]]:[])].map(([v,l])=>`<button class="${Q.kind===v?"on":""}" data-k="${v}">${t(l)}</button>`).join("")}</div></div>
       <div><h3 style="margin-bottom:8px">${t("qLen")}</h3><div class="chips">${[5,10,20].map(n=>`<button class="chip ${Q.n===n?"on":""}" data-n="${n}">${N(n)} ${t("questions")}</button>`).join("")}</div></div>
       <div class="row"><button class="btn pri" id="qs">${ic("play")}${t("startQuiz")}</button><span class="note" id="qe"></span></div></div>`;
     $$("[data-s]",qb).forEach(b=>b.onclick=()=>{Q.scope=b.dataset.s;render()});$$("[data-k]",qb).forEach(b=>b.onclick=()=>{Q.kind=b.dataset.k;render()});$$("[data-n]",qb).forEach(b=>b.onclick=()=>{Q.n=+b.dataset.n;render()});
@@ -2029,7 +2038,8 @@ V.quiz=el=>{
     if(!Q.xpDone){Q.xpDone=true;if(pct===1)LS.set("qfull."+PID,1);if(Q.right)addXP(Q.right*5);else HON.soon()}return}
   Q.xpDone=false;
   const q=Q.qs[Q.at];let ask,prompt,opt;
-  if(q.k==="m2n"){ask=t("askM2N");prompt=`<p>${esc(meaningOf(q.i))}</p>`;opt=i=>`<button class="nmc" data-o="${i}">${esc(nm(i))}</button>`}
+  if(q.k==="ev"){ask=t("askEv");prompt=`<p lang="ar" class="evq">${esc(q.ev)}</p><p class="note">${esc(q.ref||"")}</p>`;opt=i=>`<button class="nmc" data-o="${i}">${esc(nm(i))}</button>`}
+  else if(q.k==="m2n"){ask=t("askM2N");prompt=`<p>${esc(meaningOf(q.i))}</p>`;opt=i=>`<button class="nmc" data-o="${i}">${esc(nm(i))}</button>`}
   else if(q.k==="n2m"){ask=t("askN2M");prompt=`<div class="nm">${esc(nm(q.i))}</div>`;opt=i=>`<button data-o="${i}">${esc(meaningOf(i))}</button>`}
   else if(q.k==="fill"){ask=t("askFill");prompt=`<div class="nm">${esc(nm(q.i))}</div><p>${q.w.map((x,k)=>k===q.b?`<span class="gapw" id="gapw">?</span>${esc((x.match(/[،.؛:»)]+$/)||[""])[0])}`:esc(x)).join(" ")}</p>`;opt=k=>`<button data-o="${k}">${esc(q.ws[k])}</button>`}
   else{ask=t("askNext");prompt=`<div class="nm">${esc(nm(q.i))}</div><p style="font-weight:400">… ثُمَّ؟</p>`;opt=i=>`<button class="nmc" data-o="${i}">${esc(nm(i))}</button>`}
@@ -2352,7 +2362,7 @@ V.settings=el=>{
       <div class="setrow"><b>${t("language")}</b><div class="seg"><button data-l="ar" class="${LANG==="ar"?"on":""}">العربية</button><button data-l="en" class="${LANG==="en"?"on":""}">English</button></div></div>
       <div class="setrow"><b>${t("theme")}</b><div class="seg">${["system","light","dark"].map(x=>`<button data-th="${x}" class="${th===x?"on":""}">${t(x)}</button>`).join("")}</div></div>
       <div class="setrow"><label for="fs"><b>${t("size")}</b></label><input id="fs" type="range" min="0.85" max="1.45" step="0.05" value="${LS.get("fs",1)}" style="accent-color:var(--acc)"></div>
-      <div class="setrow"><div><b>${t("showEv")}</b><div class="note">${t("showEvD")}</div></div><label class="tog"><input type="checkbox" id="sEv" ${LS.get("showEv",true)?"checked":""}></label></div>
+      <div class="setrow"><div><b>${t("showEv")}</b><div class="note">${t("showEvD")}</div></div><label class="tog"><input type="checkbox" id="sEv" ${LS.get("showEv",false)?"checked":""}></label></div>
       <div class="setrow"><div><b>${t("wkGoal")}</b><div class="note">${t("wkGoalD")}</div></div><div class="chips">${[["set1","gSet1"],["set2","gSet2"],["day","gDay"],["custom","gCustom"]].map(([v,k])=>`<button class="chip ${LS.get("goal","set1")===v?"on":""}" data-goal="${v}">${t(k)}</button>`).join("")}${LS.get("goal","set1")==="custom"?`<input id="goalN" type="number" min="1" max="70" inputmode="numeric" value="${goalN()}" aria-label="${esc(t("wkGoal"))}" style="width:80px">`:""}</div></div>
       <div class="setrow"><b>${t("target")}</b><div class="chips">${[3,5,7,10,20].map(n=>`<button class="chip ${LS.get("target",5)===n?"on":""}" data-tg="${n}">${N(n)}</button>`).join("")}</div></div>
     </div>
