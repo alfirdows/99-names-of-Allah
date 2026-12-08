@@ -1083,7 +1083,7 @@ const TX={
  chooseSet:["Choose a week","اختر أسبوعًا"],lessons:["lessons","دروس"],
  lv0:["Words shown","الكلمات ظاهرة"],lv1:["Hide some","أخفِ بعضها"],lv2:["Hide most","أخفِ أكثرها"],lv3:["First letters","أوائل الحروف"],lv4:["Words hidden","الكلمات مخفية"],
  trl:["AI translation · please check with your teacher","ترجمة آلية · راجعها مع معلمك"],
- pdfB:["Download the book (PDF)","حمّل الكتاب (PDF)"],pdfD:["The original book متن الأسماء, free to download, print and share.","الكتاب الأصلي «متن الأسماء»، مجاني للتحميل والطباعة والنشر."],
+ pdfB:["Download the book (PDF)","حمّل الكتاب (PDF)"],planPdfB:["Memorization plan (PDF)","خطة الحفظ (PDF)"],planPdfD:["The weekly plan: what to memorize and review each day, and the Saturday سرد.","الخطة الأسبوعية: نصاب الحفظ والمراجعة لكل يوم، ويوم السرد."],pdfD:["The original book متن الأسماء, free to download, print and share.","الكتاب الأصلي «متن الأسماء»، مجاني للتحميل والطباعة والنشر."],
  hideEv:["Hide the evidence (tap to reveal)","أخفِ الدليل (اضغط لإظهاره)"],showEv:["Show the evidence (daleel)","إظهار الدليل"],showEvD:["Optional, off at first. Turn it on to memorize the daleel too and to get daleel questions in the Quiz.","اختياري ومطفأ في البداية. شغّله لتحفظ الدليل أيضًا، وتظهر لك أسئلة على الدليل في الاختبار."],evOnT:["The daleel is now shown","تم إظهار الدليل"],evOffT:["The daleel is now hidden","تم إخفاء الدليل"],evOn:["Daleel shown","الدليل ظاهر"],evOff:["Daleel hidden","الدليل مخفي"],hideNm:["Hide the name","أخفِ الاسم"],
  nextWord:["Show next word","أظهر الكلمة التالية"],peekB:["Peek","لمحة"],showAll:["Show all","أظهر الكل"],listen:["Listen","استمع"],stop:["Stop","إيقاف"],
  noVoice:["This device has no Arabic voice installed, so Listen is not available here.","لا يوجد صوت عربي على هذا الجهاز، لذلك لا يعمل الاستماع هنا."],
@@ -1326,6 +1326,7 @@ V.home=el=>{setTimeout(fitHadith,0);document.fonts&&document.fonts.ready.then(fi
   <section class="sec"><div class="wrap narrow"><div class="head"><h2>${t("about")}</h2></div>
     <div class="prose"><p>${esc(t("aboutP"))}</p></div>
     <div class="panel pdfp hue6"><div><b>${ic("book")}${t("pdfB")}</b><p class="note">${t("pdfD")}</p></div><a class="btn pri" href="matn-al-asma.pdf" download="متن-الأسماء.pdf" data-pdfask>${ic("save")}${t("pdfB")}</a></div>
+    <div class="panel pdfp hue3"><div><b>${ic("book")}${t("planPdfB")}</b><p class="note">${t("planPdfD")}</p></div><a class="btn pri" href="memorization-plan.pdf" download="خطة-حفظ-أسماء-الله-الحسنى.pdf">${ic("save")}${t("planPdfB")}</a></div>
     <h3 style="margin:8px 0">${t("sources")}</h3>
     <ul class="refs" lang="ar" dir="rtl"><li>تفسير أسماء الله الحسنى، عبد الرحمن بن ناصر السعدي (ت ١٣٧٦هـ)</li><li>فقه الأسماء الحسنى، الشيخ عبد الرزاق بن عبد المحسن البدر، الطبعة الأولى ١٤٢٩هـ</li><li>شروحات الشيخ ابن عثيمين رحمه الله</li><li>مختصر ولله الأسماء الحسنى، عبد العزيز ناصر الجليل</li></ul>
   </div></section>`;
