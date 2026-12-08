@@ -15,6 +15,12 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
 const get=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(_){return null}};
 const put=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(_){}};
 const UI=()=>window.ASMAX_UI||{sheet:(t,h,m)=>{alert(t)},close(){},toast:m=>{}};
+let GOOGLE=false;fetch(SB+'/auth/v1/settings',{headers:{apikey:KEY}}).then(r=>r.json()).then(j=>{GOOGLE=!!(j&&j.external&&j.external.google)}).catch(()=>{});
+const LS1=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(_){}};
+/* back from Google: the sign-in comes back in the address (#access_token=…); keep it and clean the address */
+(function(){const h=location.hash;if(!/access_token=/.test(h)&&!/error_description=/.test(h))return;const p=new URLSearchParams(h.slice(1));history.replaceState(null,'',location.pathname+location.search+'#home');
+ if(!p.get('access_token')){setTimeout(()=>UI().toast(X('Google sign-in was not completed.','لم يكتمل الدخول بحساب Google.')),1500);return}
+ window.__acctG={access_token:p.get('access_token'),refresh_token:p.get('refresh_token'),expires_in:+p.get('expires_in')||3600}})();
 const synced=k=>k.startsWith('asma1.')&&!k.startsWith('asma1.teacher.');
 
 /* ---------- local progress ---------- */
@@ -77,6 +83,7 @@ const CSS=`.ac-p{margin:0;color:var(--muted,#5b6470);font-size:.92rem;line-heigh
 .ac-opt{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:start;padding:14px 16px;border:1px solid var(--line,#e4e7eb);border-radius:16px;background:var(--surface,#fff);color:inherit;font:inherit;cursor:pointer}.ac-opt small{color:var(--muted,#5b6470)}.ac-opt:active{transform:scale(.985)}
 .ac-card{padding:14px 16px;border-radius:16px;background:var(--surface-2,#f4f5f7);border:1px solid var(--line,#e4e7eb);display:flex;flex-direction:column;gap:4px}.ac-card b{direction:ltr;text-align:start;overflow-wrap:anywhere}.ac-card small{color:var(--muted,#5b6470)}
 .ac-ok{display:inline-flex;align-items:center;gap:6px;color:#2f6b45;font-weight:650;font-size:.85rem}.ac-ok i{width:8px;height:8px;border-radius:50%;background:#2f6b45;display:inline-block}
+.ac-g{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border:1px solid var(--line,#e4e7eb);border-radius:999px;background:var(--surface,#fff);color:var(--ink,#111418);font:inherit;font-weight:650;font-size:1rem;cursor:pointer}.ac-or{text-align:center;font-size:.82rem;color:var(--muted,#5b6470)}
 .ac-link{background:none;border:0;padding:6px 0;font:inherit;font-size:.85rem;color:var(--muted,#5b6470);text-decoration:underline;cursor:pointer;align-self:flex-start}`;
 function css(){if(document.getElementById('acCss'))return;const s=document.createElement('style');s.id='acCss';s.textContent=CSS;document.head.appendChild(s)}
 function open(mode){css();const a=get(AK);if(a)return signedIn(a);
@@ -84,6 +91,7 @@ function open(mode){css();const a=get(AK);if(a)return signedIn(a);
  UI().sheet(X('Your progress on every phone','تقدّمك على كل أجهزتك'),`
  <p class="ac-p">${X('Optional. With an account, your study progress follows you to another phone. Recordings stay on this phone only. Without an account, everything keeps working on this phone.','اختياري. مع الحساب ينتقل تقدّمك في الحفظ معك إلى جهاز آخر. التسجيلات الصوتية تبقى على هذا الجهاز فقط. وبدون حساب يعمل كل شيء على هذا الجهاز كما هو.')}</p>
  <div class="ac-seg" role="group"><button type="button" data-m="up" aria-pressed="${mode==='up'}">${X('Create account','إنشاء حساب')}</button><button type="button" data-m="in" aria-pressed="${mode==='in'}">${X('Sign in','تسجيل الدخول')}</button></div>
+ ${GOOGLE?`<button type="button" class="ac-g" id="acG"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.7Z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24Z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6h-4a12 12 0 0 0 0 10.8l4-3.1Z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9Z"/></svg>${X('Continue with Google','المتابعة بحساب Google')}</button><div class="ac-or">${X('or with email','أو بالبريد')}</div>`:''}
  <form class="ac-f" id="acF" novalidate>
   <label for="acE">${X('Email','البريد الإلكتروني')}</label><input class="ac-in" id="acE" type="email" dir="ltr" autocomplete="email" inputmode="email" required>
   <label for="acP">${X('Password (8 or more characters)','كلمة المرور (٨ أحرف أو أكثر)')}</label><input class="ac-in" id="acP" type="password" dir="ltr" autocomplete="${mode==='up'?'new-password':'current-password'}" minlength="8" required>
@@ -93,6 +101,7 @@ function open(mode){css();const a=get(AK);if(a)return signedIn(a);
   <button class="ax-send" type="submit">${mode==='up'?X('Create account','إنشاء الحساب'):X('Sign in','دخول')}</button>
  </form>`,sh=>{
   sh.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const e=sh.querySelector('#acE').value;open(b.dataset.m);const n=document.getElementById('acE');if(n)n.value=e});
+  const g=sh.querySelector('#acG');if(g)g.onclick=()=>{LS1('asmaAcctG','1');location.href=SB+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(location.origin+location.pathname)};
   const f=sh.querySelector('#acF'),err=sh.querySelector('#acErr');
   f.onsubmit=async ev=>{ev.preventDefault();err.textContent='';const em=sh.querySelector('#acE').value.trim().toLowerCase(),pw=sh.querySelector('#acP').value;
    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){err.textContent=X('Please check the email address.','تحقّق من كتابة البريد الإلكتروني.');return}
@@ -119,5 +128,6 @@ function signedIn(a){const m=get(MK);
 function label(){const b=document.getElementById('axAcc');const a=get(AK);if(b){b.classList.toggle('ac-in-acct',!!a);const s=b.querySelector('span');if(s&&a)s.textContent=X('Account','حسابي')}}
 new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 window.ASMA_ACCT={open,signedIn:()=>!!get(AK),email:()=>(get(AK)||{}).email||'',sync};
-setTimeout(()=>{label();if(get(AK))sync(false)},2500);
+setTimeout(async()=>{const g=window.__acctG;if(g){delete window.__acctG;try{const r=await fetch(SB+'/auth/v1/user',{headers:{apikey:KEY,Authorization:'Bearer '+g.access_token}});const u=await r.json();if(!u||!u.id)throw 0;keep({...g,user:u},u.email);put(MK,null);label();UI().toast(X('Signed in with Google. Your progress will follow you.','تم الدخول بحساب Google. سيتبعك تقدّمك.'));setTimeout(()=>sync(true),400)}catch(_){UI().toast(X('Google sign-in was not completed.','لم يكتمل الدخول بحساب Google.'))}}
+ label();if(get(AK))sync(false)},1200);
 })();
