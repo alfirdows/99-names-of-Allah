@@ -477,7 +477,7 @@ body:not(.mdocked):not(.reading) .mv{bottom:calc(14px + env(safe-area-inset-bott
 .picking [data-pick].picked{border-color:#c0392b}.picking [data-pick].picked::before{border-color:#c0392b;background:#c0392b;box-shadow:inset 0 0 0 4px var(--surface)}
 .picking .sess:not([open])>.mis{display:none}
 /* meaning of each name (tap a name) */
-.nsay{border:0;background:none;color:var(--acc);padding:4px 6px;margin-inline-start:4px;vertical-align:middle;border-radius:999px;cursor:pointer}.nsay .i{width:18px;height:18px}.nsay.on{background:var(--h1s)}
+.nsay{border:0;background:none;color:var(--acc);padding:4px 6px;margin-inline-start:4px;vertical-align:middle;border-radius:999px;cursor:pointer}.nsay .i{width:18px;height:18px}.nsay.on{background:var(--h1s)}.qsay{display:flex;width:fit-content;align-self:flex-start;align-items:center;gap:6px;margin:0 0 8px;padding:6px 12px;border:1px solid var(--line);font:inherit;font-size:.9rem;min-height:40px}
 .hw{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;border-bottom:2px dotted color-mix(in srgb,var(--acc) 60%,transparent);border-radius:2px}
 .hw.on{background:color-mix(in srgb,var(--acc) 16%,transparent)}
 .hwc{display:grid;gap:12px}
@@ -1106,7 +1106,7 @@ const TX={
  qLessons:["Lessons","الدروس"],qStarted:["Lessons I started","الدروس التي بدأتها"],qReview:["My review list","قائمة المراجعة"],
  qType:["Question type","نوع السؤال"],qTF:["True or false","صح أم خطأ"],askTF:["Is this the meaning of this name?","هل هذا معنى هذا الاسم؟"],tfYes:["True","صح"],tfNo:["False","خطأ"],qMulti:["Pick all that fit","اختر كل ما يناسب"],askMulti:["Which names share this meaning? Pick all of them.","أي الأسماء لها هذا المعنى؟ اختر كلّها."],checkL:["Check","تحقّق"],tfSwipe:["Swipe right for true, left for false","اسحب يمينًا لـ«صح»، ويسارًا لـ«خطأ»"],qEv:["Daleel → name","الدليل ← الاسم"],askEv:["Which name is hidden in this daleel?","ما الاسم المخفي في هذا الدليل؟"],qMixed:["Mixed","منوّع"],qM2N:["Meaning → name","المعنى ← الاسم"],qN2M:["Name → meaning","الاسم ← المعنى"],qNext:["What comes next?","ما الذي يليه؟"],qFill:["Missing word","الكلمة الناقصة"],
  qLen:["Length","عدد الأسئلة"],questions:["questions","أسئلة"],startQuiz:["Start","ابدأ"],noLessons:["No lessons match yet. Study a few lessons first, or choose All.","لا توجد دروس بعد. ادرس بعض الدروس أولًا أو اختر الكل."],
- askM2N:["Which name has this meaning?","ما الاسم الذي هذا معناه؟"],askN2M:["What does this name mean?","ما معنى هذا الاسم؟"],askNext:["Which lesson comes next in the book?","أي درس يأتي بعده في الكتاب؟"],askFill:["Which word is missing from the meaning?","ما الكلمة الناقصة من المعنى؟"],
+ hearM:["Hear the meaning","استمع للمعنى"],askM2N:["Which name has this meaning?","ما الاسم الذي هذا معناه؟"],askN2M:["What does this name mean?","ما معنى هذا الاسم؟"],askNext:["Which lesson comes next in the book?","أي درس يأتي بعده في الكتاب؟"],askFill:["Which word is missing from the meaning?","ما الكلمة الناقصة من المعنى؟"],
  correct:["Correct","صحيح"],wrongA:["Not quite. The right answer is highlighted.","ليس تمامًا. الإجابة الصحيحة مظللة."],nextQ:["Next","التالي"],endQ:["End","إنهاء"],
  result:["Result","النتيجة"],r100:["Every answer correct. Mā shāʾ Allāh!","كل الإجابات صحيحة. ما شاء الله!"],r70:["Good work. Go over the ones you missed.","ممتاز. راجع الأخطاء."],rLow:["Keep going. Study the missed lessons, then try again.","استمر. ادرس الدروس التي أخطأت فيها ثم أعد المحاولة."],
  addedRev:["Added to your review list","أُضيفت إلى قائمة المراجعة"],study:["Study","ادرس"],change:["Change settings","غيّر الإعدادات"],
@@ -1152,7 +1152,7 @@ const TX={
  toRev:["to review","للمراجعة"],lessonsL:["Lessons","الدروس"],noMic:["The microphone is not available. Allow microphone access for this site and try again.","الميكروفون غير متاح. اسمح للموقع باستخدام الميكروفون ثم حاول مرة أخرى."],
  saveFile:["Save to device","احفظ على الجهاز"],sure:["Tap again to delete","اضغط مرة أخرى للحذف"],delAll:["Delete all my recordings","احذف كل تسجيلاتي"],deleted:["Deleted","تم الحذف"],
  listenSet:["Listen","استمع"],yourTurn:["Your turn","دورك"],loopSet:["Loop week","كرّر الأسبوع"],nmOnly:["Names only","الأسماء فقط"],sayIt:["Your turn… say it","دورك… قلها"],
- voiceCr:["Listen uses a computer voice made with the free Chatterbox model (MIT license), in a reading style learned from the ClArTTS recordings by MBZUAI (CC BY 4.0).","الاستماع بصوت حاسوبي صُنع بنموذج Chatterbox المجاني (رخصة MIT)، بأسلوب قراءة مأخوذ من تسجيلات ClArTTS من جامعة محمد بن زايد (CC BY 4.0)."],
+ voiceCr:["Listen uses a computer voice made with the free Chatterbox model (MIT license), in a reading style learned from the ClArTTS recordings by MBZUAI (CC BY 4.0). The quiz “Hear the meaning” voice is also made with Chatterbox, from a voice made with the Arabic F5-TTS model (NightPrince, CC0; base F5-TTS under CC BY-NC, free use only).","الاستماع بصوت حاسوبي صُنع بنموذج Chatterbox المجاني (رخصة MIT)، بأسلوب قراءة مأخوذ من تسجيلات ClArTTS من جامعة محمد بن زايد (CC BY 4.0). وصوت «استمع للمعنى» في الاختبار صُنع بـChatterbox أيضًا، بصوت مأخوذ من نموذج F5-TTS العربي (NightPrince، CC0؛ أصل F5-TTS برخصة CC BY-NC، للاستخدام المجاني فقط)."],
  storage:["Your data","بياناتك"],
  storageD:["Everything here is free, with no limits and no expiry. Progress and recordings are saved on this device and stay until you delete them. To move them to another device, or to be safe if the browser data is cleared, save a backup file.","كل شيء هنا مجاني بلا حدود ولا مدة. يُحفظ التقدّم والتسجيلات على هذا الجهاز ويبقى حتى تحذفه. لنقلها إلى جهاز آخر، أو للاحتياط إن مُسحت بيانات المتصفح، احفظ نسخة احتياطية."],
  persistOn:["This browser has agreed to keep the data permanently.","وافق المتصفح على الاحتفاظ بالبيانات بشكل دائم."],
@@ -1406,9 +1406,11 @@ document.addEventListener("click",e=>{const a=e.target.closest("[data-pdfask]");
 /* Tap the speaker by a name to hear just that name (audio/n/LL-K.mp3; lesson 3 is one file for both names). */
 let SayA=null;
 function stopSay(){if(SayA){try{SayA.pause()}catch(e){}SayA=null}$$(".nsay.on").forEach(x=>x.classList.remove("on"))}
+/* Quiz: hear the meaning read aloud (audio/m/LL.mp3, the متن text of the whole lesson) */
+const mSay=i=>`<button class="nsay qsay" data-say="m:${i}" aria-label="${esc(t("hearM"))}" title="${esc(t("hearM"))}">${ic("sound")}<span>${t("hearM")}</span></button>`;
 document.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(!b)return;e.stopPropagation();const [i,k]=b.dataset.say.split(":").map(Number);
   const again=b.classList.contains("on");Player.stop();stopSpeech();stopSay();if(again)return;
-  const src=i===2?AUDIO[2]:`audio/n/${String(i+1).padStart(2,"0")}-${k+1}.mp3`,a=new Audio();SayA=a;b.classList.add("on");
+  const src=b.dataset.say.startsWith("m:")?`audio/m/${String(k+1).padStart(2,"0")}.mp3`:i===2?AUDIO[2]:`audio/n/${String(i+1).padStart(2,"0")}-${k+1}.mp3`,a=new Audio();SayA=a;b.classList.add("on");
   a.onended=a.onerror=()=>b.classList.remove("on");
   fetch(src).then(r=>r.ok?r.blob():Promise.reject()).then(bl=>{if(SayA!==a)return;a.src=URL.createObjectURL(bl);return a.play()}).catch(()=>b.classList.remove("on"))});
 
@@ -2042,10 +2044,10 @@ V.quiz=el=>{
     $$("[data-st]",qb).forEach(b=>b.onclick=()=>Mem.open(+b.dataset.st));
     $("#qa").onclick=()=>{if(Q.qcI!=null)return startQC(Q.qcI);Object.assign(Q,{qs:buildQs(),at:0,right:0,miss:[],done:false});render()};$("#qc").onclick=()=>{Q.qs=null;Q.qcI=null;render()};
     if(!Q.xpDone){Q.xpDone=true;if(pct===1)LS.set("qfull."+PID,1);if(Q.right)addXP(Q.right*5);else HON.soon()}return}
-  Q.xpDone=false;
+  Q.xpDone=false;stopSay();
   const q=Q.qs[Q.at];let ask,prompt,opt;
   if(q.k==="multi"){ask=t("askMulti");const sel=new Set();
-    qb.innerHTML=`<div class="ghead"><b>${ask}</b><span class="sc">${N(Q.at+1)} / ${N(Q.qs.length)}</span></div><div class="prompt" lang="ar"><p>${esc(meaningOf(q.i))}</p></div><div class="opts mopts" lang="ar">${q.ws.map((w,k)=>`<button class="nmc" data-m="${k}" aria-pressed="false">${esc(w)}</button>`).join("")}</div><div id="qdl"></div>
+    qb.innerHTML=`<div class="ghead"><b>${ask}</b><span class="sc">${N(Q.at+1)} / ${N(Q.qs.length)}</span></div>${mSay(q.i)}<div class="prompt" lang="ar"><p>${esc(meaningOf(q.i))}</p></div><div class="opts mopts" lang="ar">${q.ws.map((w,k)=>`<button class="nmc" data-m="${k}" aria-pressed="false">${esc(w)}</button>`).join("")}</div><div id="qdl"></div>
     <div class="row"><button class="btn pri" id="qk" disabled>${t("checkL")}</button><button class="btn pri" id="qn" hidden>${t("nextQ")}</button><button class="btn sm" id="qx">${t("endQ")}</button><span class="note" id="qf"></span></div>`;
     $$("[data-m]",qb).forEach(b=>b.onclick=()=>{if(Q.done)return;const k=+b.dataset.m;sel.has(k)?sel.delete(k):sel.add(k);b.setAttribute("aria-pressed",sel.has(k));$("#qk").disabled=!sel.size});
     $("#qk").onclick=()=>{if(Q.done)return;Q.done=true;const want=new Set(q.ws.map((w,k)=>q.a.includes(w)?k:-1).filter(k=>k>=0));const ok=sel.size===want.size&&[...sel].every(k=>want.has(k));if(ok)Q.right++;else Q.miss.push(q.i);
@@ -2057,7 +2059,8 @@ V.quiz=el=>{
   else if(q.k==="n2m"){ask=t("askN2M");prompt=`<div class="nm">${esc(nm(q.i))}</div>`;opt=i=>`<button data-o="${i}">${esc(meaningOf(i))}</button>`}
   else if(q.k==="fill"){ask=t("askFill");prompt=`<div class="nm">${esc(nm(q.i))}</div><p>${q.w.map((x,k)=>k===q.b?`<span class="gapw" id="gapw">?</span>${esc((x.match(/[،.؛:»)]+$/)||[""])[0])}`:esc(x)).join(" ")}</p>`;opt=k=>`<button data-o="${k}">${esc(q.ws[k])}</button>`}
   else{ask=t("askNext");prompt=`<div class="nm">${esc(nm(q.i))}</div><p style="font-weight:400">… ثُمَّ؟</p>`;opt=i=>`<button class="nmc" data-o="${i}">${esc(nm(i))}</button>`}
-  qb.innerHTML=`<div class="ghead"><b>${ask}</b><span class="sc">${N(Q.at+1)} / ${N(Q.qs.length)}</span></div><div class="prompt" lang="ar">${prompt}</div><div class="opts" lang="ar">${q.opts.map(opt).join("")}</div><div id="qdl"></div>
+  const sayI=q.k==="m2n"?q.i:q.k==="tf"?q.m:null;
+  qb.innerHTML=`<div class="ghead"><b>${ask}</b><span class="sc">${N(Q.at+1)} / ${N(Q.qs.length)}</span></div>${sayI!=null?mSay(sayI):""}<div class="prompt" lang="ar">${prompt}</div><div class="opts" lang="ar">${q.opts.map(opt).join("")}</div><div id="qdl"></div>
     <div class="row"><button class="btn pri" id="qn" hidden>${t("nextQ")}</button><button class="btn sm" id="qx">${t("endQ")}</button><span class="note" id="qf"></span></div>`;
   $$("[data-o]",qb).forEach(b=>b.onclick=()=>{if(Q.done)return;Q.done=true;const ok=+b.dataset.o===q.a;if(ok)Q.right++;else Q.miss.push(q.k==="next"?q.a:q.i);
     $$("[data-o]",qb).forEach(x=>{if(+x.dataset.o===q.a)x.classList.add("right")});if(!ok)b.classList.add("wrong");$("#qf").textContent=ok?t("correct"):t("wrongA");$("#qn").hidden=false;if(q.k==="fill"){const g=$("#gapw");g.textContent=q.ws[q.a];g.classList.add("right")}$("#qdl").innerHTML=dlx(q.k==="fill"?q.i:q.a);$("#qn").focus()});
