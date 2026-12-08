@@ -1,6 +1,6 @@
 /* Offline support: pages are fetched fresh when online (so updates reach everyone), and saved for offline use. */
-const CACHE="asma-v93";
-const CORE=["./","index.html","run.js","manifest.webmanifest","icon-180.png","icon-192.png","icon-512.png","fonts/Amiri-Bold.woff","fonts/ScheherazadeNew-Regular.woff","fonts/ScheherazadeNew-Bold.woff","fonts/IBMPlexSansArabic-Regular.woff","fonts/IBMPlexSansArabic-SemiBold.woff","fonts/IBMPlexSansArabic-Bold.woff"];
+const CACHE="asma-v94";
+const CORE=["./","index.html","run.js","account.js","privacy.html","manifest.webmanifest","icon-180.png","icon-192.png","icon-512.png","fonts/Amiri-Bold.woff","fonts/ScheherazadeNew-Regular.woff","fonts/ScheherazadeNew-Bold.woff","fonts/IBMPlexSansArabic-Regular.woff","fonts/IBMPlexSansArabic-SemiBold.woff","fonts/IBMPlexSansArabic-Bold.woff"];
 /* Listen audio (one file per lesson) is saved too, so it works offline; a failed audio file never blocks the update. */
 const AUDIO=Array.from({length:70},(_,i)=>`audio/${String(i+1).padStart(2,"0")}.mp3`);
 const NAMES_N=[1,1,2,2,2,2,1,4,2,1,2,1,1,1,1,1,2,3,2,2,1,1,1,1,1,3,1,1,1,1,1,1,1,4,1,1,2,2,2,1,1,1,1,1,1,1,1,2,2,1,3,1,1,1,1,2,1,1,1,2,1,1,1,2,1,1,2,1,1,1];
@@ -13,6 +13,7 @@ self.addEventListener("fetch",e=>{const req=e.request;if(req.method!=="GET")retu
  if(url.origin!==location.origin)return;
  /* The teacher portal is online-only (live class records); never cache it or mix it with the main page. */
  if(url.pathname.includes("/teacher/")||url.pathname.includes("/vendor/"))return;
- if(req.mode==="navigate"||url.pathname.endsWith("/index.html")||url.pathname.endsWith("/")){
+ /* Other pages (privacy.html) are saved under their own name, never as the main page. */
+ if((req.mode==="navigate"&&!/\.html$/.test(url.pathname))||url.pathname.endsWith("/index.html")||url.pathname.endsWith("/")){
   e.respondWith(fetch(req,{cache:"no-cache"}).then(r=>{const cp=r.clone();caches.open(CACHE).then(c=>c.put("index.html",cp));return r}).catch(()=>caches.match("index.html")));return}
  e.respondWith(caches.match(req).then(hit=>{const net=fetch(req).then(r=>{if(r&&r.ok){const cp=r.clone();caches.open(CACHE).then(c=>c.put(req,cp))}return r}).catch(()=>hit);return hit||net}))});
