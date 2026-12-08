@@ -259,13 +259,17 @@ html[lang="ar"] .names .gl{display:none}
 .w.fl .rest{color:transparent;background:var(--mask);border-radius:0 6px 6px 0}
 .w.cur,.w.cur .rest{background:var(--cur)!important;box-shadow:0 0 0 2px var(--acc)}
 /* hands-free recite: read = said while visible, mem = said from memory, miss = skipped */
-.w.rd{color:var(--h3);transition:color .2s}
+/* Results colours (Tasnim 2026-12-08): green = correct, orange = small slip (an added word / second try), red = wrong word,
+   grey dashed = left out. Each also has its own line shape so colour is never the only sign. */
+:root{--r-g:#2e7d4f;--r-gs:#e6f3eb;--r-o:#b4610e;--r-os:#fdefdc;--r-r:#c0392b;--r-rs:#fbe3e0;--r-m:#6b7280;--r-ms:#f2f3f5}
+html[data-theme=dark]{--r-g:#7cc196;--r-gs:#1c2a21;--r-o:#f0a35a;--r-os:#2d2114;--r-r:#ff9b8f;--r-rs:#3a1f1c;--r-m:#a3aab3;--r-ms:#22262b}
+@media (prefers-color-scheme:dark){html:not([data-theme=light]){--r-g:#7cc196;--r-gs:#1c2a21;--r-o:#f0a35a;--r-os:#2d2114;--r-r:#ff9b8f;--r-rs:#3a1f1c;--r-m:#a3aab3;--r-ms:#22262b}}
+.w.rd{color:var(--r-g);transition:color .2s}
 .w.pk{color:var(--h3);text-decoration:underline dotted;text-underline-offset:6px}
 .w.wm{color:var(--acc);background:var(--h1s);border-radius:6px;box-shadow:inset 0 -2px 0 var(--acc);transition:background .2s}
-.w.miss{color:#c0392b;background:#fbe3e0;border-radius:6px}
-html[data-theme=dark] .w.miss{color:#ff9b8f;background:#3a1f1c}
-@media (prefers-color-scheme:dark){html:not([data-theme=light]) .w.miss{color:#ff9b8f;background:#3a1f1c}}
-html[data-theme=dark] .w.miss{color:#ff9b8f;background:#3a1f1c}
+.w.miss{color:var(--r-m);background:transparent;border-radius:6px;outline:1.5px dashed var(--r-m);outline-offset:1px}
+.w.tr{color:var(--r-o);background:var(--r-os);border-radius:6px;text-decoration:underline wavy var(--r-o);text-decoration-thickness:1.5px;text-underline-offset:7px;text-decoration-skip-ink:none}
+.w.wr{color:var(--r-r);background:var(--r-rs);border-radius:6px;text-decoration:underline double var(--r-r);text-underline-offset:6px;text-decoration-skip-ink:none}
 .livebar{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
 .btn.live{font-size:1.05rem;padding:12px 26px;border-radius:999px}
 .btn.live.on{background:#c0392b;border-color:#c0392b;color:#fff;animation:pulse 1.6s ease-in-out infinite}
@@ -273,7 +277,8 @@ html[data-theme=dark] .w.miss{color:#ff9b8f;background:#3a1f1c}
 @media (prefers-reduced-motion:reduce){.btn.live.on{animation:none}}
 .legend{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;font-size:.86rem;color:var(--muted)}
 .legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:12px;height:12px;border-radius:4px;display:inline-block}
-.legend .k-mem{background:var(--h1s);box-shadow:inset 0 -2px 0 var(--acc)}.legend .k-rd{background:var(--h3)}.legend .k-miss{background:#e8a59d}
+.legend .k-mem{background:var(--h1s);box-shadow:inset 0 -2px 0 var(--acc)}.legend .k-rd{background:var(--r-g)}.legend .k-miss{background:transparent;outline:1.5px dashed var(--r-m);outline-offset:-1.5px}
+.legend .k-tr{background:var(--r-os);box-shadow:inset 0 -2px 0 var(--r-o)}.legend .k-wr{background:var(--r-rs);box-shadow:inset 0 -2px 0 var(--r-r),inset 0 -5px 0 var(--r-rs),inset 0 -6px 0 var(--r-r)}
 /* mistakes list (Tarteel style): expected vs recited */
 .mis{display:grid;gap:12px}
 .misc{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--surface);display:grid;gap:8px}
@@ -290,6 +295,40 @@ html[data-theme=dark] .mline .tx .r{color:#ff9b8f}
 @media (prefers-color-scheme:dark){html:not([data-theme=light]) .mline .tx .r{color:#ff9b8f}}
 html[data-theme=dark] .mline .tx .r{color:#ff9b8f}
 .mline.one{grid-template-columns:1fr}
+/* recitation results: what went well first */
+.rsum{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--surface);display:grid;gap:12px;margin:8px 0 12px}
+.rsum .rtop{display:flex;align-items:center;gap:14px}
+.rsum .rpct{display:grid;justify-items:center;min-width:84px}
+.rsum .rpct b{font-size:2.2rem;line-height:1.05;font-weight:800;color:var(--r-g);font-variant-numeric:tabular-nums}
+.rsum .rpct span{font-size:.78rem;color:var(--muted);font-weight:700}
+.rsum .rof{display:grid;gap:2px;font-weight:700}.rsum .rof small{color:var(--muted);font-weight:600;font-size:.8rem}
+.rsbar{display:flex;gap:3px;height:14px;border-radius:999px;overflow:hidden;background:var(--empty)}
+.rsbar i{display:block;height:100%;animation:rGrow 1s cubic-bezier(.2,.7,.2,1) both}
+html[dir=rtl] .rsbar i{transform-origin:right}html[dir=ltr] .rsbar i{transform-origin:left}
+.rsbar .g{background:var(--r-g)}.rsbar .o{background:var(--r-o)}.rsbar .r{background:var(--r-r)}.rsbar .m{background:repeating-linear-gradient(135deg,var(--r-m) 0 3px,var(--r-ms) 3px 6px)}
+@keyframes rGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.rsum.full .rpct b{animation:rGlow 1.6s ease-out 1}
+@keyframes rGlow{0%{transform:scale(.7);opacity:0}55%{transform:scale(1.12);opacity:1;text-shadow:0 0 18px color-mix(in srgb,var(--r-g) 55%,transparent)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.rsbar i,.rsum.full .rpct b{animation:none}}
+.rleg{display:flex;flex-wrap:wrap;gap:8px}
+.rleg span{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 11px 3px 8px;font-size:.82rem;font-weight:700}
+.rleg svg{width:16px;height:16px;flex:none}.rleg b{font-variant-numeric:tabular-nums}
+.rleg .g{background:var(--r-gs);color:var(--r-g)}.rleg .o{background:var(--r-os);color:var(--r-o)}.rleg .r{background:var(--r-rs);color:var(--r-r)}.rleg .m{color:var(--r-m);outline:1.5px dashed var(--r-m);outline-offset:-1.5px}
+.rleg .z{opacity:.45}
+.rsum .racts{display:flex;gap:8px;flex-wrap:wrap}
+.rwhole{margin-top:4px}.rwhole>summary{cursor:pointer;font-weight:700;color:var(--acc);list-style:none;display:inline-flex;gap:6px;align-items:center;min-height:40px}
+.rwhole>summary::-webkit-details-marker{display:none}
+.rtext{display:grid;gap:10px;margin-top:6px}.rtext .lesson{pointer-events:none;margin:0}.rtext .w:not(.wm):not(.rd):not(.tr):not(.wr):not(.miss){color:var(--muted)}
+.rtext .gl,.rtext .nsay,.rtext .lhead .pill{display:none}
+/* printable results page */
+#print .rp{font-family:var(--text);color:#111;max-width:180mm;margin:0 auto}
+#print .rp h1{font-size:20pt;margin:0 0 2mm}#print .rp .meta{color:#555;font-size:10pt;margin-bottom:5mm}
+#print .rp .rsum{border-color:#ddd;break-inside:avoid}#print .rp .rsbar i{animation:none}#print .rp .rpct b{animation:none}
+#print .rp .rl{margin:5mm 0}#print .rp .rl h3{font-size:12pt;margin:0 0 2mm;color:#333}
+#print .rp .lesson{box-shadow:none;border:1px solid #e5e5e5;break-inside:avoid;margin-bottom:4mm}
+#print .rp .misc{break-inside:avoid}#print .rp .misc .del,#print .rp .misc .pl{display:none}
+#print .rp .foot{color:#777;font-size:9pt;margin-top:6mm;text-align:center}
+@media print{#print,#print *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .mday{font-weight:700;color:var(--muted);margin:10px 0 0;font-size:.9rem}
 .ordsw{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
 .ordsw button{border:0;background:transparent;padding:7px 14px;font:inherit;font-weight:700;color:var(--muted);cursor:pointer;display:inline-flex;gap:6px;align-items:center}
@@ -1156,13 +1195,17 @@ const TX={
  recHint:["Record yourself reciting, then listen back. Recordings stay on this device until you delete them.","سجّل تسميعك ثم استمع إليه. تبقى التسجيلات على هذا الجهاز حتى تحذفها."],
  noRecs:["No recordings yet.","لا توجد تسجيلات بعد."],recSaved:["Recording saved","تم حفظ التسجيل"],
  live:["Start reciting","ابدأ التسميع"],liveStop:["Stop all","إيقاف الكل"],tryN:["Try again · {a} of {b}","حاول مرة أخرى · {a} من {b}"],pausedS:["Paused","متوقف مؤقتًا"],wBack:["Word back","كلمة للخلف"],wSkip:["Skip word","تخطَّ الكلمة"],wAgain:["This part again","أعد هذا الجزء"],wAgainT:["Again from the start of this part","من بداية هذا الجزء"],autoPaused:["Paused while you were away. Tap Continue when ready.","توقف مؤقتًا لأنك خرجت. اضغط متابعة عند الاستعداد."],wrongOn:["Marked wrong, moving on","سُجّلت خطأً، ننتقل إلى ما بعدها"],liveHint:["Tap Start and recite. The words follow your voice, and it moves on by itself until you tap Stop.","اضغط ابدأ وسمّع. تتبع الكلماتُ صوتك، وينتقل وحده حتى تضغط إيقاف."],
- liveOn:["Listening… recite now","أستمع… سمّع الآن"],kMem:["From memory","من الحفظ"],kRd:["Read","قراءة"],kMiss:["Mistake","خطأ"],
+ liveOn:["Listening… recite now","أستمع… سمّع الآن"],kMem:["Correct, from memory","صحيح من الحفظ"],kRd:["Correct, read","صحيح قراءةً"],kMiss:["Left out","سقط"],kTr:["Small slip","هفوة يسيرة"],kWr:["Wrong word","خطأ"],
+ rsT:["Recitation results","نتيجة التسميع"],rsCorrect:["correct","صحيح"],rsOf:["{a} of {b} words correct","{a} من {b} كلمة صحيحة"],rsAll:["Every word correct. Excellent!","كل الكلمات صحيحة. ممتاز!"],
+ rsMost:["What went well comes first. The rest is below to review.","ما أُحسِن أولًا، وما يحتاج مراجعة تحته."],rsWhole:["Show the whole recitation in colour","اعرض التسميع كاملًا بالألوان"],
+ rsPrint:["Save or print results","احفظ النتيجة أو اطبعها"],rsSee:["See results","اعرض النتيجة"],rsToRev:["To review","للمراجعة"],rsNone:["No mistakes in this recitation.","لا أخطاء في هذا التسميع."],
+ rsLeg:["Green = correct · Orange = small slip · Red = wrong word · Dashed = left out","الأخضر صحيح · البرتقالي هفوة يسيرة · الأحمر خطأ · المتقطّع سقط"],
  repN:["Repetition {a} of {b}. Again!","التكرار {a} من {b}. مرة أخرى!"],memNext:["Memorized! Next lesson","ممتاز، تمّ حفظه! الدرس التالي"],
  noSR:["This browser can't listen. On iPhone use Safari, and turn on Siri or Dictation in Settings.","هذا المتصفح لا يستطيع الاستماع. على الآيفون استخدم سفاري، وفعّل سيري أو الإملاء من الإعدادات."],
  recite:["Recite","سمّع"],ordIn:["In order","بالترتيب"],ordRnd:["Random","عشوائي"],allLessons:["All names","كل الأسماء"],allL:["All lessons","كل الدروس"],orderH:["Order","الترتيب"],
  misWrong:["Wrong word","خطأ"],misMissed:["Left out","سقط"],misExtra:["Added word","زيادة"],
  expected:["Correct","الصواب"],recitedL:["You said","ما قلتَه"],misHere:["Review for this lesson","مراجعة هذا الدرس"],pastMis:["Recitation review","مراجعة التسميع"],
- mistakes:["Recitation review","مراجعة التسميع"],misSub:["Each mistake shows what was expected and what was heard. If the website misheard you, tap the bin to delete it.","يظهر كل خطأ المطلوبَ وما سُمع. إن أخطأ الموقع في سماعك فاضغط سلة المهملات لحذفه."],
+ mistakes:["Recitation review","مراجعة التسميع"],misSub:["First how much was recited correctly, then the words to review. If the website misheard you, tap the bin to delete it.","يظهر أولًا ما سُمِّع صحيحًا، ثم الكلمات التي تحتاج مراجعة. إن أخطأ الموقع في سماعك فاضغط سلة المهملات لحذفه."],
  noMis:["No mistakes saved yet.","لا توجد أخطاء محفوظة بعد."],clearMis:["Delete all mistakes","احذف كل الأخطاء"],clearMisQ:["Delete all saved mistakes for this learner?","هل تريد حذف كل الأخطاء المحفوظة لهذا المتعلّم؟"],
  misDel:["Delete this mistake (misheard)","احذف هذا الخطأ (سماع خاطئ)"],misDone:["Mistake deleted","حُذف الخطأ"],practiceL:["Practice this lesson","تدرّب على هذا الدرس"],
  hideWords:["Hide words","إخفاء الكلمات"],misBtn:["Review","مراجعة"],playMine:["Play my recitation here","استمع لتسميعك هنا"],noRecHere:["No recording was saved for this one.","لم يُحفظ تسجيل لهذا."],
@@ -1523,6 +1566,41 @@ V.names=el=>{
 /* ---------- memorize ---------- */
 /* Mistakes log (per learner, newest first). Each entry keeps a short window of words:
    e = expected word, s = what was heard, b = this word is part of the mistake. */
+/* Recitation results (Tasnim 2026-12-08): every recited word keeps its colour, so the review shows what went well
+   first (green), not only the mistakes. Kept on this device, per learner, newest first. */
+const RES={all(){return LS.get("res."+PID,[])},save(a){LS.set("res."+PID,a.slice(0,150))},
+  put(e){const a=this.all().filter(x=>!(x.sid===e.sid&&x.i===e.i));a.unshift(e);this.save(a)},
+  of(sid){return this.all().filter(x=>x.sid===sid).sort((a,b)=>a.i-b.i)},
+  /* g correct (from memory or read), o small slip, r wrong word, m left out */
+  count(list){const c={g:0,o:0,r:0,m:0};for(const e of list)for(const v of Object.values(e.mk))c[v==="wm"||v==="rd"?"g":v==="tr"?"o":v==="wr"?"r":v==="miss"?"m":"g"]++;return c},
+  ICO:{g:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.7 2.7L16.2 9.5"/></svg>',
+    o:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M7.5 12.6c1.5-2.2 3-2.2 4.5 0s3 2.2 4.5 0"/></svg>',
+    r:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="m9.2 9.2 5.6 5.6M14.8 9.2l-5.6 5.6"/></svg>',
+    m:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9" stroke-dasharray="2.6 2.9"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg>'},
+  /* The summary card: percent correct and the green count first, then a bar that is mostly green when most was right. */
+  sumHTML(sid,acts){const c=this.count(this.of(sid)),n=c.g+c.o+c.r+c.m;if(!n)return"";const pct=Math.round(c.g/n*100),K=["g","o","r","m"],L={g:"kRd",o:"kTr",r:"kWr",m:"kMiss"};
+    return`<div class="rsum${pct===100?" full":""}"><div class="rtop"><div class="rpct"><b data-count="${pct}">${PCT(pct)}</b><span>${t("rsCorrect")}</span></div><div class="rof">${t("rsOf",{a:c.g,b:n})}<small>${pct===100?t("rsAll"):t("rsMost")}</small></div></div>
+      <div class="rsbar" role="img" aria-label="${esc(t("rsLeg"))}">${K.filter(k=>c[k]).map(k=>`<i class="${k}" style="flex:${c[k]}"></i>`).join("")}</div>
+      <div class="rleg">${K.map(k=>`<span class="${k}${c[k]?"":" z"}">${this.ICO[k]}<b>${N(c[k])}</b>${k==="g"?t("rsCorrect"):t(L[k])}</span>`).join("")}</div>
+      ${acts?`<details class="rwhole"><summary>${ic("eye")}${t("rsWhole")}</summary><div class="rtext" data-rsid="${sid}"></div></details><div class="racts"><button class="btn sm" type="button" data-rprint="${sid}">${ic("save")}${t("rsPrint")}</button></div>`:""}</div>`},
+  /* Each lesson of the session, its words coloured as they were recited. */
+  textHTML(sid){const d=document.createElement("div");return this.of(sid).map(e=>{d.innerHTML=lessonHTML(e.i,{framed:true,lv:0,hideEv:false,hideNames:false,sp:true});
+      [["n",".names .w"],["e",".ev p .w"],["m",".mn p .w"]].forEach(([p,sel])=>$$(sel,d).forEach((el,k)=>{const v=e.mk[p+k];if(v)el.classList.add(v)}));
+      $$(".blk.ev-b",d).forEach(b=>{if(!$(".w.wm,.w.rd,.w.tr,.w.wr,.w.miss",b))b.remove()});return d.innerHTML}).join("")},
+  bind(root){$$(".rwhole",root).forEach(x=>x.addEventListener("toggle",()=>{const b=$(".rtext",x);if(x.open&&!b.innerHTML)b.innerHTML=this.textHTML(b.dataset.rsid)}));
+    $$("[data-rprint]",root).forEach(b=>b.onclick=()=>this.print(b.dataset.rprint));countUp(root)},
+  /* Save or print: summary first, then each lesson in colour, then what to review. On iPhone: Share > Save to Files keeps a PDF. */
+  print(sid){const es=this.of(sid);if(!es.length)return;const ms=MIS.all().filter(m=>m.sid===sid).sort((a,b)=>a.t-b.t),t0=es.reduce((a,e)=>Math.min(a,e.t),Infinity);
+    $("#print").innerHTML=`<div class="rp" dir="${LANG==="ar"?"rtl":"ltr"}"><h1>${t("rsT")}</h1><div class="meta">${esc(t("siteName")!=="siteName"?t("siteName"):document.title)} · ${esc(fmtD(t0))} · ${es.length>1?`${t("lessonsL")} ${es.map(e=>N(e.i+1)).join("، ")}`:`${t("lessonN")} ${N(es[0].i+1)}`}</div>
+      ${this.sumHTML(sid,false)}<p class="note">${t("rsLeg")}</p><div class="rl rtext">${this.textHTML(sid)}</div>
+      <h3 style="margin-top:6mm">${t("rsToRev")}</h3>${ms.length?`<div class="mis">${ms.map(m=>MIS.card(m)).join("")}</div>`:`<p>${t("rsNone")}</p>`}<div class="foot">${esc(location.host+location.pathname)}</div></div>`;
+    $$("#print .rpct b[data-count]").forEach(b=>b.removeAttribute("data-count"));setTimeout(()=>window.print(),60)},
+  /* When you stop: a short card with how much was correct, and a link to the full results. */
+  done(sid){const c=this.count(this.of(sid)),n=c.g+c.o+c.r+c.m;if(n<3)return;const pct=Math.round(c.g/n*100);
+    setTimeout(()=>noteCard({ic:"check",title:`${t("rsT")}: ${PCT(pct)} ${t("rsCorrect")}`,sub:t("rsOf",{a:c.g,b:n}),go:[t("rsSee"),()=>MIS.openSheet()],ms:9000}),400)}};
+const PCT=n=>LANG==="ar"?N(n)+"٪":n+"%";
+function countUp(root){if(matchMedia("(prefers-reduced-motion: reduce)").matches){$$(".rpct b[data-count]",root).forEach(b=>b.removeAttribute("data-count"));return}
+  $$(".rpct b[data-count]",root).forEach(b=>{const to=+b.dataset.count;b.removeAttribute("data-count");const s0=performance.now();const f=x=>{const k=Math.min(1,(x-s0)/1000);b.textContent=PCT(Math.round(to*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
 const MIS={all(){return LS.get("mis."+PID,[])},save(a){LS.set("mis."+PID,a.slice(0,300))},
   add(m){const a=this.all();a.unshift(m);this.save(a)},del(id){this.save(this.all().filter(m=>m.id!==id))},
   title(m){return t(m.type==="wrong"?"misWrong":m.type==="missed"?"misMissed":"misExtra")},
@@ -1535,16 +1613,20 @@ const MIS={all(){return LS.get("mis."+PID,[])},save(a){LS.set("mis."+PID,a.slice
   bind(root,redraw){$$("[data-mdel]",root).forEach(b=>b.onclick=()=>{const k=BIN.mis(b.dataset.mdel);redraw();BIN.pop([k],1,redraw)});
     $$("[data-mopen]",root).forEach(b=>b.onclick=()=>{this.closeSheet();Mem.stopLive();Mem.open(+b.dataset.mopen)});
     $$("[data-mplay]",root).forEach(b=>b.onclick=()=>this.play(b.dataset.mplay,b));
-    $$("[data-mrec]",root).forEach(b=>b.onclick=()=>this.reciteAll())},
+    $$("[data-mrec]",root).forEach(b=>b.onclick=()=>this.reciteAll());RES.bind(root)},
   /* سمّع أخطاءك: a hands-free session over only the lessons that have mistakes, in book order. */
   reciteAll(){const list=[...new Set(this.all().map(m=>m.i))].sort((a,b)=>a-b);if(!list.length)return;this.closeSheet();
     LS.set("mq."+PID,{k:-2,rnd:false,list});Mem.stopLive();Mem.mode="mem";Mem.open(list[0])},
   /* Grouped by recitation session (newest first), like a history: time, lessons covered, then each mistake in order. */
   sessionsHTML(){const g=new Map();for(const m of this.all()){const k=m.sid||"d"+fmtD(m.t);if(!g.has(k))g.set(k,[]);g.get(k).push(m)}
-    if(!g.size)return`<p class="note">${t("noMis")}</p>`;let n=0,h=`<button class="btn pri" data-mrec style="width:100%;justify-content:center">${ic("mic")}${t("reciteMis")}</button><p class="note" style="text-align:center;margin:4px 0 8px">${t("reciteMisD")}</p>`;
-    for(const ms of g.values()){ms.sort((a,b)=>a.t-b.t);const a=ms[0].i,b=ms[ms.length-1].i,t0=ms[0].t;
+    /* sessions with results come in too, even with no mistakes at all (all green) */
+    const R=RES.all(),rs=new Map();for(const e of R){if(!rs.has(e.sid))rs.set(e.sid,e)}for(const [sid,e] of rs)if(!g.has(sid))g.set(sid,[]);
+    const when=(k,ms)=>ms.length?Math.min(...ms.map(m=>m.t)):Math.min(...R.filter(e=>e.sid===k).map(e=>e.t));
+    const G=new Map([...g.entries()].sort((a,b)=>when(b[0],b[1])-when(a[0],a[1])));
+    if(!G.size)return`<p class="note">${t("noMis")}</p>`;let n=0,h=this.all().length?`<button class="btn pri" data-mrec style="width:100%;justify-content:center">${ic("mic")}${t("reciteMis")}</button><p class="note" style="text-align:center;margin:4px 0 8px">${t("reciteMisD")}</p>`:"";
+    for(const [sk,ms] of G){ms.sort((a,b)=>a.t-b.t);const re=RES.of(sk),ls=[...new Set(ms.map(m=>m.i).concat(re.map(e=>e.i)))].sort((x,y)=>x-y),a=ls[0],b=ls[ls.length-1],t0=when(sk,ms);
       const tm=new Date(t0).toLocaleTimeString(LANG==="ar"?"ar":"en",{hour:"numeric",minute:"2-digit"});
-      h+=`<details class="sess" ${n++<2?"open":""}><summary>${ic("history")}<span>${a!==b?`${t("lessonsL")} ${N(a+1)}–${N(b+1)}`:`${t("lessonN")} ${N(a+1)}`}<span class="tm">${esc(fmtD(t0))} · ${esc(tm)} · ${N(ms.length)} ${t("toRev")}</span></span><span class="chev">${ic("chev")}</span></summary><div class="mis">${ms.map(m=>this.card(m)).join("")}</div></details>`}
+      h+=`<details class="sess" ${n++<2?"open":""}><summary>${ic("history")}<span>${a!==b?`${t("lessonsL")} ${N(a+1)}–${N(b+1)}`:`${t("lessonN")} ${N(a+1)}`}<span class="tm">${esc(fmtD(t0))} · ${esc(tm)}${(()=>{const c=RES.count(re),n=c.g+c.o+c.r+c.m;return n?` · ${PCT(Math.round(c.g/n*100))} ${t("rsCorrect")}`:""})()}${ms.length?` · ${N(ms.length)} ${t("toRev")}`:""}</span></span><span class="chev">${ic("chev")}</span></summary>${RES.sumHTML(sk,true)}${ms.length?`<div class="mis">${ms.map(m=>this.card(m)).join("")}</div>`:re.length?`<p class="note">${t("rsNone")}</p>`:""}</details>`}
     return h},
   /* Play your own recording from a few seconds before the mistake. */
   audio:null,async play(id,btn){if(this.audio){this.audio.pause();const was=this.audio._id;this.audio=null;$$(".misc .pl.on").forEach(x=>x.classList.remove("on"));if(was===id)return}
@@ -1615,12 +1697,14 @@ const Mem={run:false,live:false,paused:false,L:null,W:[],at:0,lock:false,mode:"m
   startLive(){if(!SR){toast(t("noSR"));return false}unlockAudio();
     if(!this.L){this.L=new Listener((ws,rev)=>this.heard(ws,rev),st=>{if(st==="denied"){this.stopLive();toast(t("noMic"));hearHelp();if(VIEW==="memorize")render()}});this.L.onPeek=w=>this.peek(w);this.L.onRevise=()=>{this.pend=[]}}this.L.onHear=(x,q)=>heardLine($("#rqH"),x,q);
     this.live=true;this.paused=false;this.sid=Date.now().toString(36);this.L.start();try{navigator.wakeLock&&navigator.wakeLock.request("screen").then(l=>this.wl=l).catch(()=>{})}catch(e){}return true},
-  stopLive(){if(this.choose!=null){this.choose=null;const nc=$("#nxc");if(nc)nc.remove()}const was=this.live;this.live=false;this.paused=false;this.retUI();if(was&&this.mode==="read"){this.mode="mem";$$(".w.cur").forEach(w=>w.classList.remove("cur"));if(VIEW==="names")setTimeout(render,0)}if(this.L)this.L.stop();if(was&&Rec.mr)Rec.stop().then(()=>{const l=$("#recList");if(l&&l.refresh)l.refresh()});try{this.wl&&this.wl.release()}catch(e){}this.wl=null},
+  stopLive(){if(this.choose!=null){this.choose=null;const nc=$("#nxc");if(nc)nc.remove()}const was=this.live;if(was){this.saveRes();RES.done(this.sid)}this.live=false;this.paused=false;this.retUI();if(was&&this.mode==="read"){this.mode="mem";$$(".w.cur").forEach(w=>w.classList.remove("cur"));if(VIEW==="names")setTimeout(render,0)}if(this.L)this.L.stop();if(was&&Rec.mr)Rec.stop().then(()=>{const l=$("#recList");if(l&&l.refresh)l.refresh()});try{this.wl&&this.wl.release()}catch(e){}this.wl=null},
   /* While reciting hands-free, your voice is also recorded: one recording per lesson, saved to My recitation. */
   /* On iPhone, recording your voice at the same time stops the phone from hearing you, so there it only listens. */
   async recLesson(i){if(!this.live||(Rec.mr&&Rec.lesson===i)||(IOS&&SR))return;if(Rec.mr)await Rec.stop();if(this.live&&await Rec.start(i)){const b=$("#recBtn");if(b){b.className="btn recon";b.textContent="■ "+t("recStop")}}},
   /* Collect the words to recite, in reading order: names, then the daleel (if shown), then the meaning. */
-  hook(){const ev=!document.documentElement.classList.contains("noev"),root=this.root();if(!root){this.W=[];return}
+  /* Keep this lesson's word colours for the results page (per session and lesson; replaced as you go on). */
+  saveRes(){const i=this.resI;if(!this.live||i==null||!this.sid||!this.mk||!Object.keys(this.mk).length)return;RES.put({sid:this.sid,i,t:Date.now(),mk:Object.assign({},this.mk)})},
+  hook(){this.saveRes();const ev=!document.documentElement.classList.contains("noev"),root=this.root();if(!root){this.W=[];return}this.resI=this.lesson();
     /* Each word gets a fixed id (section + position) so your place survives showing/hiding the daleel, names or words. */
     this.W=[];[["n",".names .w"],["e",".ev p .w"],["m",".mn p .w"]].forEach(([p,sel])=>$$(sel,root).forEach((el,k)=>{const n=snorm(el.textContent);if(n&&(p!=="e"||ev))this.W.push({el,n,id:p+k})}));
     this.at=0;this.lock=false;this.pend=[];this.trail=[];this.stuck=0;this.ret=null;this.retUI();this.mk={};
@@ -1636,8 +1720,8 @@ const Mem={run:false,live:false,paused:false,L:null,W:[],at:0,lock:false,mode:"m
     /* move gently and keep the word lower down, so what you just said stays in view above it */
     if(r.top<top||r.bottom>lim)slowBy(r.top-Math.max(top,top+(lim-top)*.62-r.height))},
   mark(j,kind){const x=this.W[j];if(!x)return;const el=x.el,hid=el.hasAttribute("data-h")||!!el.closest(".names.hid,.names.hint");
-    x.wh=hid;const c=kind==="miss"?"miss":hid?"wm":"rd";el.classList.remove("h","fl","cur","wm","rd","miss","pk");el.removeAttribute("data-h");el.classList.add(c);this.mk[x.id]=c},
-  step(n,kind){this.stuck=0;this.trail=[];setTimeout(()=>this.tryUI(),0);for(let k=0;k<n;k++){this.mark(this.at,k<n-1||kind==="miss"?kind:"ok");this.at++}
+    x.wh=hid;const c=kind==="miss"?"miss":kind==="wrong"?"wr":kind==="slip"?"tr":hid?"wm":"rd";el.classList.remove("h","fl","cur","wm","rd","miss","pk","tr","wr");el.removeAttribute("data-h");el.classList.add(c);this.mk[x.id]=c},
+  step(n,kind,slip){this.stuck=0;this.trail=[];setTimeout(()=>this.tryUI(),0);for(let k=0;k<n;k++){this.mark(this.at,k===0&&slip?"slip":k<n-1||kind==="miss"?kind:"ok");this.at++}
     if(this.ret!=null&&this.retDir>0&&this.at>=this.ret){this.ret=null;this.retUI()}
     const rt=this.root(),nm=rt&&$(".names.hid,.names.hint",rt);if(nm&&!nm.querySelector(".w:not(.wm):not(.rd):not(.miss)"))nm.classList.remove("hid","hint");
     if(this.at>=this.W.length){delete this.saved[this.key()];this.finish()}else{this.saved[this.key()]={cur:this.W[this.at].id,mk:Object.assign({},this.mk)};this.cur()}},
@@ -1712,7 +1796,7 @@ const Mem={run:false,live:false,paused:false,L:null,W:[],at:0,lock:false,mode:"m
     /* A wrong word: a beep, the word shakes, and we stay on it. On the third wrong try it is marked wrong and we move on. */
     /* no beep for the first word that does not fit: you may simply be reading on (see catchUp) */
     this.pend.push(raw);if(this.pend.length>=2)beep();
-    if(this.pend.length>=3){const p=this.pend;this.pend=[];this.log([{k:i,s:p.join(" ")}],[],[],i,1);this.mark(i,"miss");this.at++;this.step(0)}
+    if(this.pend.length>=3){const p=this.pend;this.pend=[];this.log([{k:i,s:p.join(" ")}],[],[],i,1);this.mark(i,"wrong");this.at++;this.step(0)}
     else{const el=W[i].el;el.classList.remove("wring");void el.offsetWidth;el.classList.add("wring");setTimeout(()=>el.classList.remove("wring"),700);this.tryUI()}}},
   /* The slim row above the buttons: what is happening now, and three helpers (one word back, skip a word, start again). */
   rqHTML(){return`<div class="rq" id="rq"><span class="rqtop"><span class="rs" id="rqS"></span><span class="hrd" id="rqH"></span></span><button type="button" data-rq="back" aria-label="${t("wBack")}" title="${t("wBack")}">${ic("wback")}${t("wBack")}</button><button type="button" data-rq="skip" aria-label="${t("wSkip")}" title="${t("wSkip")}">${ic("wskip")}${t("wSkip")}</button><button type="button" data-rq="again" aria-label="${t("wAgain")}" title="${t("wAgain")}">${ic("wagain")}${t("wAgain")}</button></div>`},
@@ -1722,7 +1806,7 @@ const Mem={run:false,live:false,paused:false,L:null,W:[],at:0,lock:false,mode:"m
     s.innerHTML=n?`<i></i>${t("tryN",{a:n+1,b:3})}`:`<i></i>${this.paused?t("pausedS"):t("listenL")}`},
   /* One word back: the last word is open again, as it was (hidden if it was hidden), so you can say it again. */
   wordBack(){if(this.lock||this.at<=0)return;this.pend=[];this.trail=[];this.at--;const x=this.W[this.at];delete this.mk[x.id];
-    x.el.classList.remove("wm","rd","miss","pk");if(x.wh&&!x.el.closest(".names.hid,.names.hint")){x.el.classList.add("h");x.el.setAttribute("data-h","")}
+    x.el.classList.remove("wm","rd","miss","pk","tr","wr");if(x.wh&&!x.el.closest(".names.hid,.names.hint")){x.el.classList.add("h");x.el.setAttribute("data-h","")}
     this.saved[this.key()]={cur:x.id,mk:Object.assign({},this.mk)};this.cur();this.tryUI()},
   /* Skip a word the phone cannot hear: it counts as read (blue), not as a mistake. */
   skip(){if(this.lock||!this.W[this.at])return;this.pend=[];const x=this.W[this.at];x.el.removeAttribute("data-h");x.el.classList.remove("h","fl");this.step(1,"ok")},
@@ -1731,7 +1815,7 @@ const Mem={run:false,live:false,paused:false,L:null,W:[],at:0,lock:false,mode:"m
     or the meaning); at the very start of a part, the part before. Listening carries on. */
  again2(){if(this.lock||!this.W.length)return;const W=this.W;let i=Math.min(this.at,W.length-1);const sec=x=>x.id[0];
   let a=i;while(a>0&&sec(W[a-1])===sec(W[i]))a--;if(a===i&&!this.mk[W[i].id]&&a>0){a--;while(a>0&&sec(W[a-1])===sec(W[i-1]))a--}
-  for(let k=a;k<W.length&&k<=Math.max(i,this.at);k++){const x=W[k];x.el.classList.remove("wm","rd","miss","pk");delete this.mk[x.id];if(x.wh){x.el.setAttribute("data-h","");x.el.classList.add("h")}}
+  for(let k=a;k<W.length&&k<=Math.max(i,this.at);k++){const x=W[k];x.el.classList.remove("wm","rd","miss","pk","tr","wr");delete this.mk[x.id];if(x.wh){x.el.setAttribute("data-h","");x.el.classList.add("h")}}
   this.at=a;this.pend=[];this.trail=[];this.stuck=0;this.frag=null;this.saved[this.key()]={cur:W[a].id,mk:Object.assign({},this.mk)};this.cur();this.tryUI();toast(t("wAgainT"))},
   /* Follow the reader to another place. A long way back or ahead keeps a button to return to where you were. */
   jump(f){const i=this.at,to=f.k+f.len;if(to===i){this.trail=[];return}
@@ -1744,10 +1828,11 @@ const Mem={run:false,live:false,paused:false,L:null,W:[],at:0,lock:false,mode:"m
     $(".go",c).onclick=()=>{const k=this.ret;this.ret=null;this.pend=[];this.at=k;this.step(0);this.retUI();toast(t("retDone"))};$(".x",c).onclick=()=>{this.ret=null;this.retUI()}},
   /* The next d expected words were not matched, then n words were. Words heard in between replaced them (incorrect), or were extra. */
   resolve(d,n){const i=this.at,P=this.pend||[];this.pend=[];const pr=Math.min(d,P.length);
-    const wrong=[],missed=[];for(let k=0;k<d;k++){if(k<pr)wrong.push({k:i+k,s:P[k]});else missed.push(i+k);this.mark(i+k,"miss")}
+    const wrong=[],missed=[];for(let k=0;k<d;k++){if(k<pr){wrong.push({k:i+k,s:P[k]});this.mark(i+k,"wrong")}else{missed.push(i+k);this.mark(i+k,"miss")}}
     const extra=d===0||P.length>d?P.slice(pr):[];
     if(wrong.length||missed.length||extra.length)this.log(wrong,missed,extra,i,d);
-    this.at=i+d;this.step(n,"ok")},
+    /* an added word before this one: the word itself was right, so it is a small slip (orange), not a mistake */
+    this.at=i+d;this.step(n,"ok",d===0&&extra.length>0)},
   log(wrong,missed,extra,i,d){const W=this.W,a=Math.max(0,i-3),z=Math.min(W.length-1,i+d+1),ctx=[];
     for(let k=a;k<=z;k++){if(k===i+d)extra.forEach(x=>ctx.push({e:null,s:x,b:1}));const w=wrong.find(x=>x.k===k),txt=W[k].el.textContent;
       ctx.push(w?{e:txt,s:w.s,b:1}:missed.includes(k)?{e:txt,s:null,b:1}:{e:txt,s:txt})}
@@ -1769,7 +1854,7 @@ const Mem={run:false,live:false,paused:false,L:null,W:[],at:0,lock:false,mode:"m
     if(!nx||!nx.dataset.i){this.stopLive();toast(t("readDone"));return}
     setTimeout(()=>{if(!this.live||this.mode!=="read")return;this.li=+nx.dataset.i;LS.set("cur."+PID,this.li);this.recLesson(this.li);this.hook();this.bar()},500)},
   /* One full recitation = one repetition. When the target is reached, the lesson is memorized and the next one opens. */
-  finish(){this.lock=true;this.pend=[];if(this.mode==="read")return this.nextRead();const i=LS.get("cur."+PID,0),p=P(i),target=LS.get("target",5);
+  finish(){this.lock=true;this.pend=[];this.saveRes();if(this.mode==="read")return this.nextRead();const i=LS.get("cur."+PID,0),p=P(i),target=LS.get("target",5);
     /* Only words said while hidden count as memorized. A recitation counts toward "memorized" when most of it was from memory;
        reading it with the words shown (or peeking a lot) counts as reading. */
     const W=this.W,fromMem=W.length?W.filter(x=>this.mk[x.id]==="wm").length/W.length:0;
@@ -1862,7 +1947,7 @@ V.memorize=el=>{
   const reveal=w=>{w.classList.remove("h","fl","cur");w.removeAttribute("data-h");markCur()};
   $$(".w[data-h]").forEach(w=>w.onclick=()=>{if(!live)return reveal(w);w.classList.remove("h","fl");w.removeAttribute("data-h")});if(live)Mem.hook();else markCur();
   /* Tap a red word to see that slip. */
-  $(".lesson").addEventListener("click",e=>{if(e.target.closest(".w.miss")){const ms=MIS.all().filter(m=>m.i===i);if(ms.length)MV.open(ms,0)}});
+  $(".lesson").addEventListener("click",e=>{if(e.target.closest(".w.miss,.w.wr,.w.tr")){const ms=MIS.all().filter(m=>m.i===i);if(ms.length)MV.open(ms,0)}});
   $(".names").onclick=e=>{if(hideNm)e.currentTarget.classList.toggle("hid");else if(hintNm)e.currentTarget.classList.toggle("hint")};
   const trb=$(".mn-en .trshow");if(trb)trb.onclick=()=>trb.parentNode.classList.remove("trh");
   bindEvSw(el);
@@ -1876,7 +1961,7 @@ V.memorize=el=>{
         <div class="row">${lv?`<button class="chip" id="oNw">${t("nextWord")}</button><button class="chip" id="oSa">${t("showAll")}</button>`:""}${AUDIO[i]?`<button class="chip" id="listen">${ic("sound")}<span>${t("listen")}</span></button><button class="chip" id="listenStop" hidden>${ic("stopsq")}<span>${t("auStop")}</span></button>`:""}</div></div>
       <div class="og"><h4>${t("thisLesson")}</h4><div class="row"><span class="note" style="flex:1">${t("reps")} · ${N(p.reps)}/${N(target)}</span><button class="chip" id="tap">${ic("star")}${t("recited")}</button><button class="chip" id="rr">${ic("refresh")}${t("reset")}</button></div>
         <div class="row"><button class="btn pri sm" id="mm">${ic("check")}${t("markMem")}</button><button class="btn warn sm" id="rv">${p.rev?t("unRev"):t("needRev")}</button><button class="btn out sm" id="qcB">${ic("quiz")}${t("qc")}</button></div></div>
-      <div class="og"><h4>${t("colorsL")}</h4><span class="legend"><span><i class="k-mem"></i>${t("kMem")}</span><span><i class="k-rd"></i>${t("kRd")}</span><span><i class="k-miss"></i>${t("kMiss")}</span></span></div>
+      <div class="og"><h4>${t("colorsL")}</h4><span class="legend"><span><i class="k-mem"></i>${t("kMem")}</span><span><i class="k-rd"></i>${t("kRd")}</span><span><i class="k-tr"></i>${t("kTr")}</span><span><i class="k-wr"></i>${t("kWr")}</span><span><i class="k-miss"></i>${t("kMiss")}</span></span></div>
       <div class="og"><div class="row" style="justify-content:space-between"><h4>${t("myRec")}</h4><button class="btn sm ${Rec.mr?"recon":"out"}" id="recBtn">${Rec.mr?"■ "+t("recStop"):"● "+t("rec")}</button></div><div id="recWrap2"><div class="selbar"></div><div class="recs" id="recList"></div></div></div>
       <a class="btn out" href="#mistakes" style="width:100%">${ic("history")}${t("pastMis")}</a></div>`;
     $("#misSheet").hidden=false;const close=()=>MIS.closeSheet();
