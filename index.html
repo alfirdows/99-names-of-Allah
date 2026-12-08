@@ -2482,7 +2482,7 @@ const dark=()=>{const d=document.documentElement.dataset.theme;return d?d==="dar
 const langs=()=>[...document.querySelectorAll("#langSw button[data-lg]")];
 function draw(){const t=TX[L()];
  ov.innerHTML=`<div class="hdscrim" data-x></div><div class="hdpanel" role="dialog" aria-modal="true" aria-label="${t.menu}">
- <div class="hdhead"><img src="icon-180.png" alt=""><b>${S.title?S.title(L()):""}</b><button type="button" class="hdx" data-x aria-label="${t.close}">${IC.x}</button></div>
+ <div class="hdhead"><img src="icon-180.png?v=2" alt=""><b>${S.title?S.title(L()):""}</b><button type="button" class="hdx" data-x aria-label="${t.close}">${IC.x}</button></div>
  <div class="hdsec">${t.lang}</div><div class="hdlang" role="group" aria-label="${t.lang}">${langs().map(b=>`<button type="button" data-lg="${b.dataset.lg}" lang="${b.dataset.lg}" class="${b.dataset.lg===L()?"on":""}" aria-pressed="${b.dataset.lg===L()}">${b.textContent.trim()}</button>`).join("")}</div>
  <div class="hdsec">${t.more}</div>
  <a class="hdi" href="#settings" data-x>${IC.set}<span>${t.set}</span></a>
