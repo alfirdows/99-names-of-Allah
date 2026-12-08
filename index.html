@@ -1268,7 +1268,7 @@ function renderTop(){
   const pf=PROFILES.find(p=>p.id===PID);
   $("#pfBtn").innerHTML=`${avatar(pf)}<span class="lbl">${esc(pf.name||t("learner"))}</span>`;
   $$("#langSw button").forEach(b=>{const on=b.dataset.lg===LANG;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});$("#setBtn").setAttribute("aria-label",t("settings"));
-  $("#foot").innerHTML=`<div class="row note" style="justify-content:center"><span>${t("since")}</span><a href="matn-al-asma.pdf" download="متن-الأسماء.pdf" data-pdfask>${t("pdfB")}</a></div><p class="note" style="max-width:640px">${esc(t("footNote"))}</p><a href="https://alfirdows.github.io/tuhfa/">${esc(t("sibling"))}</a>`;
+  $("#foot").innerHTML=`<div class="row note" style="justify-content:center"><span>${t("since")}</span><a href="matn-al-asma.pdf" download="متن-الأسماء.pdf" data-pdfask>${t("pdfB")}</a></div><p class="note" style="max-width:640px">${esc(t("footNote"))}</p><a href="https://alfirdows.github.io/tuhfa/" target="_blank" rel="noopener noreferrer">${esc(t("sibling"))}</a>`;
 }
 $$("#langSw button").forEach(b=>b.onclick=()=>{if(LANG===b.dataset.lg)return;LANG=b.dataset.lg;LS.set("lang",LANG);applySettings();render();toast(LANG==="ar"?"تم التبديل إلى العربية":"Switched to English")});
 $("#xpChip").onclick=()=>location.hash="#progress";
@@ -1389,7 +1389,7 @@ function hwSheet(n,i){const h=HW[n],b=HWB[h[3]],L=DATA[i],ar=LANG==="ar",pg=Stri
   $("#shB").innerHTML=`<div class="hwc"><div class="wcard"><span class="aw" lang="ar">${esc(h[0])}</span>${ar?"":`<span class="em">${esc(h[7])}</span>`}
     <blockquote lang="ar">${/^«/.test(h[2])?esc(h[2]):"«"+esc(h[2])+"»"}</blockquote>
     <cite dir="${ar?"rtl":"ltr"}">${ar?esc(b[2]+"، "+b[0]+"، "+t("wmP")+" "+pg):esc(b[3]+", "+b[1]+" "+t("hwAr")+", "+t("wmP")+" "+h[4])}${h[8]?`<br>${ar?esc(h[8]):esc(t("hwNoteEn"))}`:""}
-    · <a href="https://shamela.ws/book/${h[3]}/${h[5]}" target="_blank" rel="noopener">${t("hwOpen")}</a></cite>
+    · <a href="https://shamela.ws/book/${h[3]}/${h[5]}" target="_blank" rel="noopener noreferrer">${t("hwOpen")}</a></cite>
     ${ar?"":`<p class="wmen" lang="en"><span class="trl">${t("trl")}</span>${esc(h[6])}</p>`}</div>
     <div class="acts"><button class="btn sm pri" type="button" id="hwL">${ic("sound")}${t("listen")}</button><button class="btn sm out" type="button" id="hwM">${ic("memorize")}${t("memThis")}</button></div>
     ${hwList(i).length>1?`<div class="note" style="font-weight:700">${t("hwIn")}</div><div class="hwl">${hwList(i).map(x=>`<button type="button" class="${x===n?"on":""}" data-hwo="${x}"><span class="gw" lang="ar">${esc(HW[x][0])}</span>${ar?"":`<span class="ge" lang="en">${esc(HW[x][7])}</span>`}</button>`).join("")}</div>`:""}</div>`;
@@ -2392,7 +2392,7 @@ V.settings=el=>{
       <div class="row"><button class="btn out sm" id="persist" hidden>${t("persistBtn")}</button><button class="btn pri sm" id="bk">${ic("save")}${t("backup")}</button><button class="btn out sm" id="rsBtn">${ic("upload")}${t("restore")}</button><input type="file" id="rsFile" accept="application/json,.json" hidden><button class="btn out sm" id="binS">${ic("trash")}${t("binTitle")}</button></div><div id="rcf"></div></div>
     ${LS.get("owner",false)?`<div class="panel"><h3 class="hue4">${ic("progress")}${t("ownV")}</h3><p class="note">${t("ownVD")}</p><div class="stats" id="ownv"><p class="note">…</p></div><div class="row"><button class="btn out sm" id="ownR">${ic("refresh")}${t("ownR")}</button><button class="btn sm" id="ownH">${t("ownH")}</button></div></div>`:""}
     <div class="panel"><div class="row"><button class="btn warn" id="rst">${t("resetP")}</button></div><div id="cf"></div></div>
-    <p class="note">${t("voiceCr")} <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a></p>
+    <p class="note">${t("voiceCr")} <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p>
   </div></section>`;
   const showP=async()=>{const on=await persisted();const el=$("#pst");if(!el)return;el.textContent=on?t("persistOn"):t("persistOff")+" "+t("persistWhat");$("#persist").hidden=on};showP();
   if($("#ownv")){const load=async()=>{const box=$("#ownv");box.innerHTML=`<p class="note">…</p>`;
