@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' https://pvxhnyioqiiaaysgfpix.supabase.co wss://pvxhnyioqiiaaysgfpix.supabase.co; form-action 'none'; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; frame-src https://accounts.google.com/gsi/; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' https://pvxhnyioqiiaaysgfpix.supabase.co wss://pvxhnyioqiiaaysgfpix.supabase.co https://accounts.google.com/gsi/; form-action 'none'; base-uri 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex,nofollow">
 <title>بوابة المعلّم · Teacher portal</title>
@@ -68,6 +68,7 @@ main{max-width:880px;margin:auto;padding:16px 20px calc(48px + env(safe-area-ins
 .inp:focus{outline:2px solid color-mix(in srgb,var(--acc) 45%,transparent);border-color:var(--acc)}
 .link{border:0;background:none;color:var(--acc);font-weight:600;padding:6px 2px;min-height:36px}
 .msg{border-radius:12px;padding:10px 12px;font-size:.88rem;margin-bottom:12px}.msg.ok{background:var(--ok-soft);color:var(--ok)}.msg.bad{background:var(--bad-soft);color:var(--bad)}.msg.warn{background:var(--warn-soft);color:var(--warn)}
+.gbtn{display:flex;justify-content:center;min-height:44px;color-scheme:normal}.gbtn iframe{margin:0 auto!important}
 .or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.8rem;margin:14px 0}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
 .chips{display:flex;gap:6px;flex-wrap:wrap}.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 13px;font-size:.84rem;font-weight:600;min-height:36px}
 .chip[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
@@ -211,7 +212,7 @@ let LANG=LS.get("lang",null)||((navigator.language||"").slice(0,2)==="ar"?"ar":"
 
 /* ---------- text (every word lives here, per language) ---------- */
 const TX={
-ar:{portal:"بوابة المعلّم",site:"أسماء الله الحسنى",tagline:"سجلّات الحلقة، خاصّة بك وحدك",email:"البريد الإلكتروني",password:"كلمة المرور",password2:"أعد كتابة كلمة المرور",signin:"تسجيل الدخول",signup:"إنشاء حساب",google:"المتابعة بحساب Google",forgot:"نسيت كلمة المرور؟",noAcc:"ليس لديك حساب؟",haveAcc:"لديك حساب؟",or:"أو",
+ar:{portal:"بوابة المعلّم",site:"أسماء الله الحسنى",tagline:"سجلّات الحلقة، خاصّة بك وحدك",email:"البريد الإلكتروني",password:"كلمة المرور",password2:"أعد كتابة كلمة المرور",signin:"تسجيل الدخول",signup:"إنشاء حساب",google:"المتابعة بحساب Google",orEmail:"أو بالبريد الإلكتروني",forgot:"نسيت كلمة المرور؟",noAcc:"ليس لديك حساب؟",haveAcc:"لديك حساب؟",or:"أو",
  privNote:"لا يرى سجلّات طلابك أحدٌ غيرك. لا نشارك أيّ بيانات ولا نبيعها، ويمكنك تنزيل كل شيء أو حذفه في أي وقت.",privacy:"الخصوصية",
  sendReset:"أرسل رابط إعادة التعيين",resetTitle:"إعادة تعيين كلمة المرور",resetSent:"إن كان هذا البريد مسجّلًا فستصلك رسالة فيها رابط. افتح الرابط من هذا الهاتف.",newPass:"كلمة المرور الجديدة",savePass:"حفظ كلمة المرور",passSaved:"تم حفظ كلمة المرور الجديدة.",
  checkEmail:"أرسلنا رسالة تأكيد إلى بريدك. افتح الرابط فيها، ثم ارجع وسجّل الدخول.",passShort:"كلمة المرور ٨ أحرف على الأقل.",passMismatch:"كلمتا المرور غير متطابقتين.",
@@ -252,7 +253,7 @@ ar:{portal:"بوابة المعلّم",site:"أسماء الله الحسنى",t
  repOrder:"الترتيب كما أُدخلت الأسماء. الغياب أكثر من أسبوع بلا عذر ينقل الاسم إلى آخر القائمة في التقرير فقط.",longAbs:"غياب أكثر من أسبوع",total:"المجموع",no:"م",name:"الاسم",status:"الحالة",week:"الأسبوع",generated:"أُنشئ",
  moveUp:"تحريك للأعلى",moveDown:"تحريك للأسفل",order:"ترتيب الأسماء",orderNote:"رتّب الأسماء كما وصلت في مجموعة المحادثة. التقارير تتبع هذا الترتيب.",
  storage:"التخزين",storageTxt:"تُحفظ السجلّات في حسابك على خادم آمن مجاني، لا في الموقع. سجلّات الحضور صغيرة جدًا: حلقة من ٣٠ اسمًا لعشر سنوات تستهلك أقل من ٥٪ من المساحة المجانية.\nللأمان: احفظ نسخة احتياطية على هاتفك كل أسبوع (زر «نسخة كاملة»).",lastBackup:d=>`آخر نسخة احتياطية: ${d}`,noBackup:"لم تحفظ نسخة احتياطية بعد.",backupDue:"مرّ أسبوع على آخر نسخة احتياطية. حفظ نسخة الآن؟",saveBackup:"حفظ نسخة احتياطية"},
-en:{portal:"Teacher portal",site:"The Most Beautiful Names of Allah",tagline:"Class records, private to you",email:"Email",password:"Password",password2:"Type the password again",signin:"Sign in",signup:"Create account",google:"Continue with Google",forgot:"Forgot password?",noAcc:"No account yet?",haveAcc:"Already have an account?",or:"or",
+en:{portal:"Teacher portal",site:"The Most Beautiful Names of Allah",tagline:"Class records, private to you",email:"Email",password:"Password",password2:"Type the password again",signin:"Sign in",signup:"Create account",google:"Continue with Google",orEmail:"or use email",forgot:"Forgot password?",noAcc:"No account yet?",haveAcc:"Already have an account?",or:"or",
  privNote:"Only you can see your students’ records. Nothing is shared or sold, and you can download or delete everything at any time.",privacy:"Privacy",
  sendReset:"Send reset link",resetTitle:"Reset password",resetSent:"If this email is registered, you’ll get a message with a link. Open the link on this phone.",newPass:"New password",savePass:"Save password",passSaved:"Your new password is saved.",
  checkEmail:"We sent a confirmation email. Open the link in it, then come back and sign in.",passShort:"Use at least 8 characters.",passMismatch:"The two passwords don’t match.",
@@ -351,7 +352,7 @@ function errText(e){const m=(e&&(e.message||e.error_description||e.msg))||"";if(
 function sheet(html,onMount){const ov=document.createElement("div");ov.className="ov";ov.innerHTML=`<div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>${html}</div>`;ov.addEventListener("click",e=>{if(e.target===ov)ov.remove()});document.body.append(ov);onMount&&onMount(ov.querySelector(".sheet"),()=>ov.remove());return ov}
 
 /* ---------- header + tabs ---------- */
-const portalName=()=>(S.user&&S.profile?S.profile.role==="student":S.door==="student")?t("stuPortal"):t("portal");
+const portalName=()=>(S.user&&S.profile?(S.profile.role==="student"&&!(S.door==="teacher"&&!(S.myReqs||[]).length)):S.door==="student")?t("stuPortal"):t("portal");
 function header(title,sub,back){const nav=S.user&&!S.pendingDel;
  return `<header class="hd"><div class="in"><a class="brand" href="./"><span class="bm">الله</span><span class="bt">${portalName()}<small>${t("site")}</small></span></a><a class="homeb" href="../" aria-label="${t("mainSite")}">${ic("home")}<span>${t("mainSite")}</span></a><div class="lsw" role="group" aria-label="${t("lang")}"><button data-lang="ar" aria-pressed="${LANG==="ar"}">ع</button><button data-lang="en" aria-pressed="${LANG==="en"}">EN</button></div></div>
  ${nav?`<nav class="tn" aria-label="${t("portal")}"><div class="in">${(S.profile?.role==="student"?[["mine","home"],["settings","gear"]]:[["today","cal"],["plan","book"],["students","users"],["history","hist"],["settings","gear"]]).map(([v,i])=>`<button data-view="${v}" ${S.view===v||(v==="mine"&&S.view!=="settings"&&S.profile?.role==="student")||(v==="students"&&S.view==="student")||(v==="today"&&S.view==="report")?'aria-current="page"':""}>${ic(i)}<span>${t(v==="mine"?"myPage":v)}</span></button>`).join("")}</div></nav>`:""}</header>
@@ -360,6 +361,35 @@ function tabbar(){return ""}
 
 /* ---------- auth screens ---------- */
 function rerenderAuthKeep(info){const ids=["cc","nm","em","pw","pw2","ic"];const keep={};ids.forEach(i=>{const e=$("#"+i);if(e)keep[i]=e.value});renderAuth(info);ids.forEach(i=>{const e=$("#"+i);if(e&&keep[i]!=null)e.value=keep[i]});const cc=$("#cc");if(cc&&cc.value)cc.oninput&&cc.oninput()}
+/* ---------- Google sign-in (Google Identity Services button -> Supabase ID-token sign-in; no password, no redirect) ---------- */
+const GID="716687039886-47r7rqvreoeb3rfjehna5esl75bfjpgg.apps.googleusercontent.com"; /* public client ID: safe in the page */
+const PEND="asma1.teacher.pending";
+let gLoad=null;
+function loadGsi(){return gLoad??=new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://accounts.google.com/gsi/client";s.async=true;s.onload=()=>ok();s.onerror=()=>{gLoad=null;no(new Error("gsi"))};document.head.appendChild(s)})}
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");
+async function mountGoogle(){const box=$("#gbtn");if(!box)return;
+ try{await loadGsi();if(!box.isConnected||!window.google?.accounts?.id)throw 0;
+  const raw=hex(crypto.getRandomValues(new Uint8Array(24)));const hashed=hex(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(raw)));
+  if(!box.isConnected)return;
+  const th=document.documentElement.dataset.theme;const dark=th==="dark"||(th!=="light"&&matchMedia("(prefers-color-scheme:dark)").matches);
+  google.accounts.id.initialize({client_id:GID,nonce:hashed,ux_mode:"popup",auto_select:false,itp_support:true,callback:r=>googleDone(r,raw)});
+  box.innerHTML="";
+  google.accounts.id.renderButton(box,{type:"standard",theme:dark?"filled_black":"outline",size:"large",shape:"pill",text:S.authMode==="up"?"signup_with":"continue_with",logo_alignment:"center",locale:LANG,width:Math.min(400,Math.max(220,Math.floor(box.clientWidth||320)))});
+ }catch(_){box.nextElementSibling?.remove();box.remove()}}
+/* Keep what was typed on a sign-up form (class code + name, or invite code) so it is finished right after Google sign-in. */
+function stashPending(){try{if(S.authMode!=="up")return;let p=null;
+ if(S.door==="student"){const c=normDigits($("#cc")?.value||"").replace(/\D/g,""),n=($("#nm")?.value||"").trim();if(/^\d{4}$/.test(c)&&n&&$("#ag")?.checked)p={k:"join",c,n,par:!!S.parent}}
+ else{const c=($("#ic")?.value||"").trim();if(c&&S.gAuth)p={k:"tea",c,g:S.gAuth}}
+ if(p)sessionStorage.setItem(PEND,JSON.stringify(p));else sessionStorage.removeItem(PEND)}catch(_){}}
+async function googleDone(resp,raw){stashPending();app.innerHTML=`<div class="spin"></div>`;
+ const{error}=await sb.auth.signInWithIdToken({provider:"google",token:resp.credential,nonce:raw});
+ if(error){try{sessionStorage.removeItem(PEND)}catch(_){}renderAuth(["bad",errText(error)])}}
+async function finishPending(){let p=null;try{p=JSON.parse(sessionStorage.getItem(PEND));sessionStorage.removeItem(PEND)}catch(_){}
+ if(!p||S.profile?.role!=="student"||(S.myReqs||[]).length&&p.k==="tea")return null;
+ try{const{data,error}=p.k==="join"?await sb.rpc("join_class_p",{p_code:p.c,p_name:p.n,p_parent:p.par}):await sb.rpc("claim_teacher",{p_code:p.c,p_gender:p.g});if(error)throw error;
+  if(data==="ok"||data==="already"){await loadAll();if(p.k==="join"){const last=S.myReqs?.[S.myReqs.length-1];if(last){LS.set("teacher.mycls",last.class_id);await loadMine()}return data==="already"?t("alreadyIn"):t("joinedWait")}return null}
+  return t({bad_code:p.k==="join"?"errClass":"errCode",bad_name:"errName"}[data]||"errGeneric")}catch(e){return errText(e)}}
+
 function renderAuth(info){
  const m=S.authMode;
  let body="";
@@ -369,7 +399,7 @@ function renderAuth(info){
   body=`<h2 style="font-size:1.05rem;margin:0 0 12px">${t("resetTitle")}</h2><form id="fReset"><div class="fld"><label for="em">${t("email")}</label><input class="inp" id="em" type="email" autocomplete="email" required></div><button class="btn pri blk">${t("sendReset")}</button></form><div style="text-align:center;margin-top:10px"><button class="link" data-mode="in">${t("signin")}</button></div>`;
  }else{
   S.signRole=S.door==="student"?"student":"teacher";const up=m==="up";const stu=up&&S.door==="student";
-  body=`<form id="fAuth">${up?`<h2 style="font-size:1.05rem;margin:0 0 12px">${stu?t("joinTitle"):t("teaSignup")}</h2>`:""}
+  body=`${S.google?`<div id="gbtn" class="gbtn"></div><div class="or">${t("orEmail")}</div>`:""}<form id="fAuth">${up?`<h2 style="font-size:1.05rem;margin:0 0 12px">${stu?t("joinTitle"):t("teaSignup")}</h2>`:""}
   ${stu?`<div class="fld"><label for="cc">${t("classCode")}</label><input class="inp code" id="cc" inputmode="numeric" autocomplete="off" maxlength="9" placeholder="0000" required><span class="mut sm">${t("classCodeHelp")}</span><div id="ccp" class="sm" style="margin-top:6px;font-weight:600" aria-live="polite"></div></div>
   <div class="fld"><div class="seg g2" role="radiogroup"><button type="button" data-age="self" aria-pressed="${!S.parent}">${t("ageSelf")}</button><button type="button" data-age="parent" aria-pressed="${!!S.parent}">${t("ageParent")}</button></div></div>
   <div class="fld"><label for="nm">${S.parent?t("pChildName"):t("yourName")}</label><input class="inp" id="nm" maxlength="80" autocomplete="${S.parent?"off":"name"}" required></div>`:""}
@@ -379,7 +409,6 @@ function renderAuth(info){
   ${up?`<div class="fld"><label for="pw2">${t("password2")}</label><input class="inp" id="pw2" type="password" autocomplete="new-password" minlength="8" required></div>
   ${stu?(S.parent?`<label class="chk"><input type="checkbox" id="ag" required><span><b>${t("pAgree")}</b><br><span class="mut sm">${t("pAgreeNote")}</span></span></label>`:`<label class="chk"><input type="checkbox" id="ag" required><span><b>${t("age13")}</b><br><span class="mut sm">${t("age13Help")}</span></span></label>`):`<div class="fld"><label for="ic">${t("inviteCode")}</label><input class="inp" id="ic" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="8 / ٨" maxlength="10" required><span class="mut sm">${t("inviteHelp")}</span></div>`}`:""}
   <button class="btn pri blk">${up?(stu?t("joinBtn"):t("teaSignup")):t("signin")}</button></form>
-  ${S.google?`<div class="or">${t("or")}</div><button class="btn blk" data-act="google">${ic("g")}${t("google")}</button>`:""}
   <div style="text-align:center;margin-top:12px">${up?"":`<button class="link" data-mode="reset">${t("forgot")}</button><br>`}<span class="mut">${up?(S.door==="student"?t("joinedBefore"):t("haveAcc")):(S.door==="student"?t("newToClass"):t("newTeacher"))}</span> <button class="link" data-mode="${up?"in":"up"}">${up?t("signin"):(S.door==="student"?t("joinTitle"):t("teaSignup"))}</button></div>`;
  }
  app.innerHTML=`${header("")}<main><div class="auth"><div class="ttl"><div class="emb">الله</div><b>${portalName()}</b><span class="mut">${S.door==="student"?t("stuTag"):t("tagline")}</span></div>
@@ -388,6 +417,7 @@ function renderAuth(info){
  <div style="text-align:center;margin-top:16px"><span class="mut">${S.door==="student"?t("areTeacher"):t("areStudent")}</span> <button class="link" data-door="${S.door==="student"?"teacher":"student"}">${S.door==="student"?t("portal"):t("stuPortal")}</button><br><a class="link" href="../">${t("backToSite")}</a></div></div></main>`;
  const cc=$("#cc");if(cc){let tm;cc.oninput=()=>{clearTimeout(tm);const v=normDigits(cc.value).replace(/\D/g,"");const out=$("#ccp");if(v.length!==4){out.textContent="";return}
   tm=setTimeout(async()=>{try{const{data}=await sb.rpc("class_preview",{p_code:v});const g=data?.gender||null;if(g!==(S.gAuth||null)&&S.door==="student"){S.gAuth=g;rerenderAuthKeep();return}out.style.color=data?"var(--acc)":"var(--bad)";out.textContent=data?t("joiningT",data.name,gTxt(data.gender)):t("noClassFound")}catch(_){out.textContent=""}},250)}}
+ mountGoogle();
  const f=$("#fAuth");if(f)f.onsubmit=async e=>{e.preventDefault();const em=$("#em").value.trim(),pw=$("#pw").value;const btn=f.querySelector("button");btn.disabled=true;
   try{if(m==="up"){if(pw.length<8)throw{message:"at least"};if(pw!==$("#pw2").value){renderAuth(["bad",t("passMismatch")]);return}
     const stu=S.signRole!=="teacher";
@@ -492,16 +522,32 @@ function renderMine(){
   <div class="card"><h2>${t("myAtt")}</h2>${calHtml(me.id)}</div>
   ${S.cls?.plan_start?`<details class="card"><summary style="font-weight:700;cursor:pointer">${t("fullPlan")}</summary><div style="margin-top:10px">${hifzTab(me)}</div></details>${reviewTab(me)}`:""}`}
  else if(r&&r.status==="declined")body=`<div class="card soon"><div class="ic">${ic("flag")}</div><b>${t("declinedT")}</b><p class="mut">${t("declinedD")}</p></div>`;
- else if(!(S.myReqs||[]).length)body=`<div class="card soon"><div class="ic">${ic("users")}</div><b>${t("newHereT")}</b><p class="mut">${t("newHereD")}</p></div>
-  <details class="card"><summary style="font-weight:700;cursor:pointer">${t("areTeacher")} ${t("haveInvite")}</summary><form id="fct" style="margin-top:10px"><div class="fld"><label>${t("teaGender")}</label>${gChips(null,"data-ctg")}</div><div class="fld"><label for="ctc">${t("inviteCode")}</label><input class="inp" id="ctc" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="10" required></div><button class="btn pri">${t("becomeTeacher")}</button></form></details>`;
+ else if(!(S.myReqs||[]).length){const gn=S.parent?"":((S.user?.user_metadata?.full_name||S.user?.user_metadata?.name||"").trim().split(/\s+/)[0]||"");
+  const tea=`<details class="card"${S.door==="teacher"?" open":""}><summary style="font-weight:700;cursor:pointer">${t("areTeacher")} ${t("haveInvite")}</summary><form id="fct" style="margin-top:10px"><div class="fld"><label>${t("teaGender")}</label>${gChips(null,"data-ctg")}</div><div class="fld"><label for="ctc">${t("inviteCode")}</label><input class="inp" id="ctc" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="10" required></div><button class="btn pri">${t("becomeTeacher")}</button></form></details>`;
+  const join=`<div class="card"><h2>${t("newHereT")}</h2><p class="mut sm" style="margin-top:0">${t("newHereD")}</p><form id="fnj">
+   <div class="fld"><label for="njc">${t("classCode")}</label><input class="inp code" id="njc" inputmode="numeric" autocomplete="off" maxlength="9" placeholder="0000" required><div id="njp" class="sm" style="margin-top:6px;font-weight:600" aria-live="polite"></div></div>
+   <div class="fld"><div class="seg g2" role="radiogroup"><button type="button" data-nage="self" aria-pressed="${!S.parent}">${t("ageSelf")}</button><button type="button" data-nage="parent" aria-pressed="${!!S.parent}">${t("ageParent")}</button></div></div>
+   <div class="fld"><label for="njn" id="njl">${S.parent?t("pChildName"):t("yourName")}</label><input class="inp" id="njn" maxlength="80" autocomplete="off" value="${esc(gn)}" required></div>
+   <label class="chk"><input type="checkbox" id="njag" required><span id="njt"><b>${S.parent?t("pAgree"):t("age13")}</b><br><span class="mut sm">${S.parent?t("pAgreeNote"):t("age13Help")}</span></span></label>
+   <button class="btn pri blk">${t("joinBtn")}</button></form></div>`;
+  body=S.door==="teacher"?tea+join:join+tea}
  else body=`<div class="card soon"><div class="ic">${ic("hist")}</div><b>${t("waitingT")}</b><p class="mut">${t("waitingD")}</p><button class="btn sm" data-act="refreshMine">↻</button></div>`;
  const tabs=vis.length>1?`<div class="tabs" role="tablist">${vis.map(x=>`<button role="tab" data-mycls="${x.class_id}" aria-selected="${x.class_id===r?.class_id}">${esc(cname(x.class_id))}</button>`).join("")}</div>`:"";
- const more=`<div class="card"><h2>${t("joinAnother")}</h2><p class="mut sm" style="margin-top:0">${t("joinAnotherD")}</p><form id="fjc" class="row2"><input class="inp code" id="jcc" inputmode="numeric" maxlength="9" required style="flex:1"><button class="btn pri">${t("send")}</button></form><div id="jcp" class="sm" style="margin-top:6px;font-weight:600" aria-live="polite"></div>
+ const more=!(S.myReqs||[]).length?"":`<div class="card"><h2>${t("joinAnother")}</h2><p class="mut sm" style="margin-top:0">${t("joinAnotherD")}</p><form id="fjc" class="row2"><input class="inp code" id="jcc" inputmode="numeric" maxlength="9" required style="flex:1"><button class="btn pri">${t("send")}</button></form><div id="jcp" class="sm" style="margin-top:6px;font-weight:600" aria-live="polite"></div>
   ${vis.length>1&&r?`<button class="link sm" data-act="hideMyCls" style="margin-top:10px">${t("hideClass")}</button>`:""}
   ${hid.length?`<div class="mut sm" style="margin-top:12px">${t("hiddenClasses")}</div>${hid.map(x=>`<div class="li"><div class="tx">${esc(cname(x.class_id))}</div><button class="btn sm" data-showcls="${x.class_id}">${t("showClass")}</button></div>`).join("")}`:""}</div>`;
  app.innerHTML=`${header(me?.name||r?.name||t("myPage"),S.cls?clsLabel(S.cls):"")}<main>${tabs}${body}${more}</main>`;
  const jc=$("#jcc");if(jc){let tm;jc.oninput=()=>{clearTimeout(tm);const v=normDigits(jc.value).replace(/\D/g,"");const out=$("#jcp");if(v.length!==4){out.textContent="";return}
   tm=setTimeout(async()=>{try{const{data}=await sb.rpc("class_preview",{p_code:v});out.style.color=data?"var(--acc)":"var(--bad)";out.textContent=data?t("joiningT",data.name,gTxt(data.gender)):t("noClassFound")}catch(_){out.textContent=""}},250)}}
+ const nj=$("#fnj");if(nj){const cc=$("#njc");let tm;cc.oninput=()=>{clearTimeout(tm);const v=normDigits(cc.value).replace(/\D/g,"");const out=$("#njp");if(v.length!==4){out.textContent="";return}
+  tm=setTimeout(async()=>{try{const{data}=await sb.rpc("class_preview",{p_code:v});out.style.color=data?"var(--acc)":"var(--bad)";out.textContent=data?t("joiningT",data.name,gTxt(data.gender)):t("noClassFound")}catch(_){out.textContent=""}},250)};
+  nj.querySelectorAll("[data-nage]").forEach(b=>b.onclick=e=>{e.preventDefault();S.parent=b.dataset.nage==="parent";nj.querySelectorAll("[data-nage]").forEach(x=>x.setAttribute("aria-pressed",x===b));
+   $("#njl").textContent=S.parent?t("pChildName"):t("yourName");$("#njt").innerHTML=`<b>${esc(S.parent?t("pAgree"):t("age13"))}</b><br><span class="mut sm">${esc(S.parent?t("pAgreeNote"):t("age13Help"))}</span>`;$("#njag").checked=false;if(S.parent)$("#njn").value=""});
+  nj.onsubmit=async e=>{e.preventDefault();const v=normDigits(cc.value).replace(/\D/g,"");if(!/^\d{4}$/.test(v)){toast(t("code4"));return}const btn=nj.querySelector(".btn.pri");btn.disabled=true;
+   try{const{data:res,error}=await sb.rpc("join_class_p",{p_code:v,p_name:$("#njn").value,p_parent:!!S.parent});if(error)throw error;
+    if(res==="bad_code"){toast(t("errClass"));return}if(res==="bad_name"){toast(t("errName"));return}if(res!=="ok"&&res!=="already")throw new Error(res);
+    await loadMine();const last=S.myReqs[S.myReqs.length-1];if(last){LS.set("teacher.mycls",last.class_id);await loadMine()}renderMine();toast(res==="already"?t("alreadyIn"):t("joinedWait"))}
+   catch(err){toast(errText(err))}finally{btn.disabled=false}}}
  const ct=$("#fct");if(ct){let g=null;ct.querySelectorAll("[data-ctg]").forEach(b=>b.onclick=e=>{e.preventDefault();g=b.dataset.ctg;ct.querySelectorAll("[data-ctg]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
   ct.onsubmit=async e=>{e.preventDefault();if(!g){toast(t("clsTypeQ"));return}try{const{data,error}=await sb.rpc("claim_teacher",{p_code:$("#ctc").value,p_gender:g});if(error)throw error;if(data==="bad_code"){toast(t("errCode"));return}if(data!=="ok")throw new Error(data);location.reload()}catch(err){toast(errText(err))}}}
  const f=$("#fjc");if(f)f.onsubmit=async e=>{e.preventDefault();const v=normDigits($("#jcc").value).replace(/\D/g,"");if(!/^\d{4}$/.test(v)){toast(t("code4"));return}
@@ -866,10 +912,11 @@ async function boot(){if(booting)return;booting=true;
   if(!S.user||S.recovery){render();return}
   app.innerHTML=`<div class="spin"></div>`;
   await loadAll();
+  const pendMsg=await finishPending();
   S.pendingDel=S.profile.delete_requested_at||null;
   try{const a=await sb.rpc("is_admin");S.isAdmin=a.data===true;const o=S.isAdmin?await sb.rpc("is_owner"):{data:false};S.isOwner=o.data===true;S.teachers=S.isOwner?((await sb.rpc("list_teachers")).data||[]):null}catch(_){S.isAdmin=S.isOwner=false;S.teachers=null}
   try{const inv=await q(sb.from("teacher_invites").select("*").eq("active",true).order("created_at",{ascending:false}).limit(1));S.invite=inv[0]||null}catch(_){S.invite=null}
-  render();if(!S.pendingDel&&S.profile.role!=="student")maybeTour();
+  render();if(pendMsg)toast(pendMsg);if(!S.pendingDel&&S.profile.role!=="student")maybeTour();
  }catch(e){app.innerHTML=`${header(t("portal"),"")}<main><div class="msg bad">${esc(errText(e))}</div><button class="btn" onclick="location.reload()">↻</button></main>`}
  finally{booting=false}}
 addEventListener("hashchange",()=>{if(S.user)return;const h=location.hash;const d=/^#(join|student)/.test(h)?"student":/^#(teacher|signin|signup)/.test(h)?"teacher":null;if(!d)return;S.door=d;LS.set("teacher.door",d);S.authMode=h==="#join"?"up":"in";document.title=`${portalName()} · ${t("site")}`;renderAuth()});
