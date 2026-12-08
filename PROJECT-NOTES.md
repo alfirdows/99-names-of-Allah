@@ -5,7 +5,7 @@ Written 2026-12-02 from the shared project's memory, its finished threads, and t
 
 - Site: https://alfirdows.github.io/99-names-of-Allah/  ·  Teacher/student portal: https://alfirdows.github.io/99-names-of-Allah/teacher/
 - Repo: https://github.com/alfirdows/99-names-of-Allah (old name `fastaqim/99-names-of-allah` still redirects for git; old `fastaqim.github.io` Pages links do NOT redirect)
-- Sister site (built the same way, own project now): Tuhfat al-Atfal, repo `alfirdows/tuhfa-` (being renamed to `tuhfa`, address /tuhfa/). It has its own PROJECT-NOTES.md.
+- Sister site (built the same way, own project now): Tuhfat al-Atfal, repo `alfirdows/tuhfa` (renamed from `tuhfa-` on 2026-12-08), site https://alfirdows.github.io/tuhfa/. It has its own PROJECT-NOTES.md.
 - Git history before 2026-10-29 was squashed; older details come from project memory.
 
 ---
@@ -42,7 +42,7 @@ Written 2026-12-02 from the shared project's memory, its finished threads, and t
 
 - **Shared-features rule:** every feature, fix or style change goes to BOTH Tuhfa and 99 Names (and every future site), in every language, without being asked twice. All text lives in the translation tables; new languages = add a block + a `data-lg` button. (Each site now lives in its own project: when a change should also go to Tuhfa, tell the owner so the Tuhfa project can do it.)
 - **Tidy, don't remove:** reorganize buttons; never remove a button or feature unless the owner explicitly asks.
-- **Bump the offline cache on every change:** `sw.js` `CACHE` (now `asma-v89`), and `run.js?v=N` in index.html whenever run.js changes. sw.js fetches navigations with `cache:"no-cache"` so phones update quickly. Tell the owner to fully close and reopen the site.
+- **Bump the offline cache on every change:** `sw.js` `CACHE` (now `asma-v93`), and `run.js?v=N` in index.html whenever run.js changes. sw.js fetches navigations with `cache:"no-cache"` so phones update quickly. Tell the owner to fully close and reopen the site.
 - Deploy: GitHub Pages from `main`, root. `.nojekyll` present. Previous threads pushed to `main` directly (rebase first). From the cloud: push via the `fastaqim/99-names-of-allah` remote URL (the `alfirdows/*` URL is refused by the proxy); github.io itself is not reachable from the cloud, so ask the owner to check on the iPhone.
 - **Visitor count:** GoatCounter (account set in `GOAT` in index.html), private, nothing shown to visitors. Automated visits never count (`navigator.webdriver`, headless/playwright/bot user agents, localhost/file). Private Visits panel in Settings, unlocked per device by an owner hash link (see code). Needs "Allow adding visitor counts" ticked in GoatCounter.
 - **LICENSE:** all rights reserved (commit `8521e54`), shared publicly only so the site runs.
@@ -112,6 +112,5 @@ Accounts are allowed ONLY here (and the optional personal account); the study pa
 2. Voice: still searching for a natural Arab male voice the owner likes.
 3. 20 names without al-Sa'di meanings need another scholar's quote (al-Badr / al-Jalil / Ibn Uthaymeen).
 4. Portal: Supabase Auth Site URL/redirect to the teacher URL (else emails point to localhost); Google sign-in; owner-approved clean-up of 2 test users; stage 3 marking.
-5. Update the Tuhfa link here when Tuhfa's address changes to /tuhfa/.
 
 Suggested (owner has NOT asked; label as suggested and wait for a yes): same personal account and backup on Tuhfa; replace AI English with a published sourced translation when one exists.
