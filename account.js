@@ -16,6 +16,8 @@ const get=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(_){re
 const put=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(_){}};
 const UI=()=>window.ASMAX_UI||{sheet:(t,h,m)=>{alert(t)},close(){},toast:m=>{}};
 let GOOGLE=false;fetch(SB+'/auth/v1/settings',{headers:{apikey:KEY}}).then(r=>r.json()).then(j=>{GOOGLE=!!(j&&j.external&&j.external.google)}).catch(()=>{});
+/* "Delete my account" shows once the server has it (404 = not set up yet; signed-out visitors can never run it) */
+let CANDEL=false;fetch(SB+'/rest/v1/rpc/delete_personal_account',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:'{}'}).then(r=>{CANDEL=r.status!==404}).catch(()=>{});
 const LS1=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(_){}};
 /* back from Google: the sign-in comes back in the address (#access_token=…); keep it and clean the address */
 (function(){const h=location.hash;if(!/access_token=/.test(h)&&!/error_description=/.test(h))return;const p=new URLSearchParams(h.slice(1));history.replaceState(null,'',location.pathname+location.search+'#home');
@@ -122,9 +124,9 @@ function signedIn(a){const m=get(MK);
  <p class="ac-p">${X('Sign in the same way on another phone and your progress comes with you. Recordings stay on each phone.','ادخل بالطريقة نفسها على جهاز آخر وينتقل تقدّمك معك. التسجيلات تبقى على كل جهاز.')}</p>
  <span class="ax-row"><button type="button" class="ax-btn" data-a="sync">${X('Sync now','مزامنة الآن')}</button><button type="button" class="ax-btn" data-a="out">${X('Sign out','تسجيل الخروج')}</button></span>
  <button type="button" class="ac-link" data-a="wipe">${X('Remove my saved copy from the account','حذف النسخة المحفوظة من الحساب')}</button>
- <button type="button" class="ac-link" data-a="del" style="color:#b3261e">${X('Delete my account','حذف حسابي')}</button>
+ ${CANDEL?`<button type="button" class="ac-link" data-a="del" style="color:#b3261e">${X('Delete my account','حذف حسابي')}</button>`:''}
  <p class="ac-p" style="font-size:.82rem">${privacyLink()}</p>`,sh=>{
-  sh.querySelector('[data-a=del]').onclick=()=>UI().sheet(X('Delete your account?','حذف حسابك؟'),`<p class="ac-p">${X('Your email and every saved copy (on this site and on Tuhfat al-Atfal) are erased for good. This can’t be undone. Your progress on this phone stays.','يُمحى بريدك وكل نسخة محفوظة (في هذا الموقع وفي موقع تحفة الأطفال) نهائيًا، ولا يمكن التراجع. تقدّمك على هذا الجهاز يبقى.')}</p><button class="ax-send" type="button" id="acD" style="background:#b3261e">${X('Delete my account','حذف حسابي')}</button>`,s2=>{
+  const dl=sh.querySelector('[data-a=del]');if(dl)dl.onclick=()=>UI().sheet(X('Delete your account?','حذف حسابك؟'),`<p class="ac-p">${X('Your email and every saved copy (on this site and on Tuhfat al-Atfal) are erased for good. This can’t be undone. Your progress on this phone stays.','يُمحى بريدك وكل نسخة محفوظة (في هذا الموقع وفي موقع تحفة الأطفال) نهائيًا، ولا يمكن التراجع. تقدّمك على هذا الجهاز يبقى.')}</p><button class="ax-send" type="button" id="acD" style="background:#b3261e">${X('Delete my account','حذف حسابي')}</button>`,s2=>{
    s2.querySelector('#acD').onclick=async e=>{e.target.disabled=true;try{const v=await api('rpc/delete_personal_account',{method:'POST',body:'{}'});
     if(v==='portal'){UI().close();UI().toast(X('This account is also used in the teachers’ portal, so it can’t be deleted here. Please ask through the portal.','هذا الحساب مستخدم أيضًا في بوابة المعلّمين، فلا يمكن حذفه من هنا. اطلب ذلك من البوابة.'));return}
     if(v!=='ok')throw 0;put(AK,null);put(MK,null);label();UI().close();UI().toast(X('Your account is deleted. Your progress is still on this phone.','حُذف حسابك. تقدّمك ما زال على هذا الجهاز.'))}
