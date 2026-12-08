@@ -13,9 +13,9 @@
 <meta property="og:title" content="أسماء الله الحسنى · The Most Beautiful Names of Allah">
 <meta property="og:description" content="احفظ أسماء الله الحسنى مع الدليل والمعنى. Memorize the Most Beautiful Names of Allah with evidence and meaning.">
 <meta property="og:image" content="https://alfirdows.github.io/99-names-of-Allah/icon-512.png">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png?v=2">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="أسماء الله الحسنى">
-<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="icon" href="icon-192.png?v=2" type="image/png">
 <link rel="preload" href="fonts/ScheherazadeNew-Regular.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="fonts/IBMPlexSansArabic-Regular.woff" as="font" type="font/woff" crossorigin>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"أسماء الله الحسنى · The Most Beautiful Names of Allah","url":"https://alfirdows.github.io/99-names-of-Allah/","inLanguage":["ar","en"],"about":{"@type":"Thing","name":"أسماء الله الحسنى","alternateName":["Asma ul Husna","99 Names of Allah","Al-Asma al-Husna"]}}</script>
 <script>try{var th=JSON.parse(localStorage.getItem("asma1.theme"));if(th==="light"||th==="dark")document.documentElement.dataset.theme=th}catch(e){}</script>
@@ -861,6 +861,28 @@ html[lang="ar"] .hero .kicker,.hero .kicker[lang="ar"]{font-family:"Name","Amiri
 /* Arabic letters always join: no letter spacing on Arabic text anywhere (Safari pulls joined letters apart). */
 html[lang="ar"] body,html[lang="ar"] body *,[lang="ar"],[lang="ar"] *{letter-spacing:0!important}
 @media (max-width:360px){.wrap{padding-left:max(18px,env(safe-area-inset-left,0px))!important;padding-right:max(18px,env(safe-area-inset-right,0px))!important}.hero .frame{padding:46px 18px 38px!important}}
+
+/* Home polish (8 Dec 2026): calmer hero. Noto Naskh Arabic (OFL) for the title, kicker and hadith: its vowel marks sit
+   close and even, so no floating harakat and no tall gaps. One spacing scale (8/16/24/32), tighter frame top,
+   readable line heights, and the four facts as one neat 2x2 grid with equal columns. */
+@font-face{font-family:"Home Naskh";src:url(fonts/NotoNaskhArabic-var.woff2) format("woff2");font-weight:400 700;font-display:swap}
+.hero .frame{padding:36px 24px 32px!important}
+.hero .orn{margin:0 0 14px!important}
+.hero .kicker{margin:0 auto 6px!important}
+html[lang="ar"] .hero .kicker,.hero .kicker[lang="ar"]{font-family:"Home Naskh","Plex Arabic",serif!important;font-weight:600!important;font-size:clamp(1rem,4.2vw,1.18rem)!important;line-height:1.9!important}
+.hero h1{font-family:"Home Naskh",var(--name)!important;font-weight:700!important;font-size:clamp(2.1rem,9.6vw,3.2rem)!important;line-height:1.75!important;margin:0 0 8px!important;letter-spacing:0!important;text-wrap:balance}
+.hero .en1{font-size:1rem!important;line-height:1.6!important;max-width:30ch;margin:0 auto!important;text-wrap:balance}
+html[lang="ar"] .hero .en1{max-width:none;font-size:1.02rem!important;line-height:1.9!important}
+.hero .hadith{font-family:"Home Naskh",var(--text)!important;font-weight:500;font-size:calc(1.16rem*var(--fs))!important;line-height:2.15!important;margin:24px auto 0!important;padding:16px 0 0!important;border-top:1px solid var(--line)}
+.hero .hadith small{margin-top:6px!important;font-size:.82rem!important;line-height:1.6!important;font-weight:400!important}
+html[lang="en"] .hero .hadith small{max-width:34ch;margin-inline:auto!important}
+.hero .lead{margin:24px auto 0!important;max-width:34ch;font-size:1rem!important;line-height:1.65!important;text-wrap:balance}
+html[lang="ar"] .hero .lead{max-width:30ch;line-height:1.95!important}
+.hero .cta{margin-top:24px!important;display:flex;justify-content:center;flex-wrap:wrap;gap:12px!important}
+.hero .facts{display:grid!important;grid-template-columns:1fr 1fr!important;max-width:320px;margin:28px auto 0!important;padding:14px 0 0!important;border-top:1px solid var(--line);column-gap:0!important;row-gap:10px!important}
+.hero .facts li{border:0!important;padding:0 8px!important;text-align:center!important}
+.hero .facts li:nth-child(odd){border-inline-end:1px solid var(--line)!important}
+@media (max-width:360px){.hero .frame{padding:30px 16px 26px!important}}
 </style>
 </head>
 <body>
@@ -2480,8 +2502,8 @@ addEventListener("keydown",e=>{if(e.key==="Escape")close()});addEventListener("h
 const lab=()=>btn.setAttribute("aria-label",TX[L()].menu);lab();try{new MutationObserver(lab).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]})}catch(_){}
 })();
 </script>
-<link rel="stylesheet" href="extra.css?v=3">
-<script src="extra.js?v=4" data-mode="site" defer></script>
+<link rel="stylesheet" href="extra.css?v=4">
+<script src="extra.js?v=5" data-mode="site" defer></script>
 <script src="account.js?v=2" defer></script>
 </body>
 </html>
