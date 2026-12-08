@@ -23,6 +23,7 @@ const IC={
  board:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20l4-4 4 4"/></svg>',
  down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
  up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V9M7 14l5-5 5 5M5 4h14"/></svg>',
+ pen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16 5l3 3L8 19Z"/><path d="M14 7l3 3"/></svg>',
  cam:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4Z"/><circle cx="12" cy="13" r="3.5"/></svg>',
  go:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>'};
 /* ---------- a sheet with an always-visible ✕ ---------- */
@@ -79,7 +80,9 @@ async function report(){if(open&&open.classList.contains('ax-rp'))return;vib([12
   <label class="ax-chk"><input type="checkbox" id="axI" checked><span>${X('Include phone type and screen size','أرفق نوع الجهاز وحجم الشاشة')}</span></label>
   <button type="button" class="ax-send" id="axS">${X('Send','إرسال')}</button><p class="ax-m" id="axM"></p>`);
  ov.classList.add('ax-rp');const sh=ov.querySelector('.ax-sh');
- const draw=()=>{const b=sh.querySelector('#axShot');if(!b)return;b.innerHTML=shot?`<img src="${shot}" alt=""><span><b>${X('Picture of the screen added','أُضيفت صورة الشاشة')}</b><button type="button" id="axRm">${X('Remove','إزالة')}</button></span>`:`<span class="ax-wait">${X('No picture this time. Your words are enough.','لا صورة هذه المرة، وكلماتك تكفي.')}</span>`;const rm=sh.querySelector('#axRm');if(rm)rm.onclick=()=>{shot=null;draw()}};
+ const draw=()=>{const b=sh.querySelector('#axShot');if(!b)return;b.innerHTML=shot?`<img src="${shot}" alt="" id="axImg"><span><b>${X('Picture of the screen added','أُضيفت صورة الشاشة')}</b><span class="ax-row"><button type="button" id="axMk" class="ax-mk">${IC.pen}${X('Mark the problem','حدِّد المشكلة')}</button><button type="button" id="axRm">${X('Remove','إزالة')}</button></span></span>`:`<span class="ax-wait">${X('No picture this time. Your words are enough.','لا صورة هذه المرة، وكلماتك تكفي.')}</span>`;const rm=sh.querySelector('#axRm');if(rm)rm.onclick=()=>{shot=null;draw()};
+  const mk=()=>markup(shot).then(d=>{if(d){shot=d;draw()}});const m=sh.querySelector('#axMk');if(m)m.onclick=mk;const im=sh.querySelector('#axImg');if(im)im.onclick=mk};
+ if(needAsk&&!lsG('asma1.shakeOk')&&!shk.got){const n=sh.querySelector('#axM');const a=document.createElement('button');a.type='button';a.className='ax-shk';a.textContent=X('Turn on shake to report','تشغيل الهزّ للإبلاغ');a.onclick=()=>{let p;try{p=DeviceMotionEvent.requestPermission()}catch(e){return}Promise.resolve(p).then(r=>{if(grant(r)){a.remove();toast(X('Shake to report is on.','تم تشغيل الهزّ للإبلاغ.'))}}).catch(()=>{})};n.insertAdjacentElement('afterend',a)}
  pic.then(s=>{shot=s;draw();if(s){const f=document.createElement('div');f.className='ax-flash';document.body.appendChild(f);setTimeout(()=>f.remove(),450)}});
  setTimeout(()=>{const t=sh.querySelector('#axT');if(t)t.focus({preventScroll:true})},350);
  sh.querySelector('#axS').onclick=async()=>{const body=sh.querySelector('#axT').value.trim(),M=sh.querySelector('#axM'),btn=sh.querySelector('#axS');if(body.length<3&&!shot){M.textContent=X('Please write a few words first.','اكتب بضع كلمات أولًا.');return}
@@ -88,6 +91,21 @@ async function report(){if(open&&open.classList.contains('ax-rp'))return;vib([12
   const row={name:'visitor',kind:'problem',body:txt.slice(0,2000),lang:ar()?'ar':'en',area:'99names'};if(shot)row.shot=shot;
   try{await post(row);close();vib([10,30,10]);toast(X('Sent. Thank you!','أُرسل. شكرًا لك!'))}
   catch(e){obSet(obGet().concat([row]));close();vib([10,30,10]);toast(X('Saved on your phone. It will send by itself when the internet is back.','حُفظ على جهازك، وسيُرسل تلقائيًا عند عودة الإنترنت.'))}}}
+/* 8 Dec: draw on the picture with a finger to circle the problem. Undo, Clear, Done; the marked picture replaces the plain one. */
+function markup(src){return new Promise(done=>{const ov=document.createElement('div');ov.className='ax-mko';
+ ov.innerHTML=`<div class="ax-mkbar"><button type="button" data-a="x" aria-label="${X('Cancel','إلغاء')}">${IC.x}</button><b>${X('Draw on the problem','ارسم على المشكلة')}</b><button type="button" data-a="u">${X('Undo','تراجع')}</button><button type="button" data-a="d" class="ax-mkok">${X('Done','تم')}</button></div><div class="ax-mkst"><canvas></canvas></div>`;
+ document.body.appendChild(ov);const cv=ov.querySelector('canvas'),cx=cv.getContext('2d'),img=new Image();const strokes=[];let cur=null;
+ const paint=()=>{cx.drawImage(img,0,0,cv.width,cv.height);cx.lineCap='round';cx.lineJoin='round';cx.strokeStyle='#E0245E';cx.lineWidth=Math.max(4,cv.width/90);
+  for(const s of strokes){cx.beginPath();s.forEach((p,i)=>i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]));if(s.length===1)cx.lineTo(s[0][0]+.1,s[0][1]);cx.stroke()}};
+ img.onload=()=>{cv.width=img.naturalWidth;cv.height=img.naturalHeight;paint()};img.src=src;
+ const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]};
+ cv.addEventListener('pointerdown',e=>{e.preventDefault();cv.setPointerCapture(e.pointerId);cur=[pt(e)];strokes.push(cur);paint()});
+ cv.addEventListener('pointermove',e=>{if(!cur)return;e.preventDefault();cur.push(pt(e));paint()});
+ const up=()=>{cur=null};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+ const end=v=>{ov.remove();done(v)};
+ ov.querySelector('[data-a=x]').onclick=()=>end(null);
+ ov.querySelector('[data-a=u]').onclick=()=>{strokes.pop();paint()};
+ ov.querySelector('[data-a=d]').onclick=()=>{if(!strokes.length)return end(null);let q=.75,d=cv.toDataURL('image/jpeg',q);while(d.length>320000&&q>.3){q-=.12;d=cv.toDataURL('image/jpeg',q)}end(d)}})}
 function mountFlag(){if(document.getElementById('axRp'))return;const b=document.createElement('button');b.type='button';b.id='axRp';b.className='ax-rpb';b.setAttribute('aria-label',X('Report a problem','الإبلاغ عن مشكلة'));b.title=b.getAttribute('aria-label');b.innerHTML=IC.flag;b.onclick=e=>{e.preventDefault();report()};
  const ctl=document.querySelector(MODE==='site'?'.top .hctl':'header .lsw, .top .lsw');if(ctl&&MODE==='site')ctl.appendChild(b);else if(ctl)ctl.insertAdjacentElement('beforebegin',b);else{b.classList.add('ax-float');document.body.appendChild(b)}}
 /* shake: two quick moves within about a second. iPhone asks permission from the first tap of a visit. */

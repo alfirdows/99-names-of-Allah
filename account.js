@@ -1,5 +1,5 @@
 /* Optional personal account (2 Dec 2026)  (c) alfirdows, all rights reserved.
-   Anyone may (optionally) create an account so their study progress follows them to another phone.
+   Anyone may (optionally) create an account (email or Google; 8 Dec 2026: Delete my account + privacy note) so their study progress follows them to another phone.
    - Only the small progress data (the site's "asma1.*" settings, about 10–30 KB) is copied to the account.
    - Recordings and audio never leave the phone.
    - No account is needed to use the site. Signing out keeps everything on the phone.
@@ -16,11 +16,14 @@ const get=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(_){re
 const put=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(_){}};
 const UI=()=>window.ASMAX_UI||{sheet:(t,h,m)=>{alert(t)},close(){},toast:m=>{}};
 let GOOGLE=false;fetch(SB+'/auth/v1/settings',{headers:{apikey:KEY}}).then(r=>r.json()).then(j=>{GOOGLE=!!(j&&j.external&&j.external.google)}).catch(()=>{});
+/* "Delete my account" shows once the server has it (404 = not set up yet; signed-out visitors can never run it) */
+let CANDEL=false;fetch(SB+'/rest/v1/rpc/delete_personal_account',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:'{}'}).then(r=>{CANDEL=r.status!==404}).catch(()=>{});
 const LS1=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(_){}};
 /* back from Google: the sign-in comes back in the address (#access_token=…); keep it and clean the address */
 (function(){const h=location.hash;if(!/access_token=/.test(h)&&!/error_description=/.test(h))return;const p=new URLSearchParams(h.slice(1));history.replaceState(null,'',location.pathname+location.search+'#home');
  if(!p.get('access_token')){setTimeout(()=>UI().toast(X('Google sign-in was not completed.','لم يكتمل الدخول بحساب Google.')),1500);return}
  window.__acctG={access_token:p.get('access_token'),refresh_token:p.get('refresh_token'),expires_in:+p.get('expires_in')||3600}})();
+const privacyLink=()=>`<a href="privacy.html${ar()?'':'#en'}" target="_blank" rel="noopener">${X('Privacy note','ملاحظة الخصوصية')}</a>`;
 const synced=k=>k.startsWith('asma1.')&&!k.startsWith('asma1.teacher.');
 
 /* ---------- local progress ---------- */
@@ -91,17 +94,17 @@ function open(mode){css();const a=get(AK);if(a)return signedIn(a);
  UI().sheet(X('Your progress on every phone','تقدّمك على كل أجهزتك'),`
  <p class="ac-p">${X('Optional. With an account, your study progress follows you to another phone. Recordings stay on this phone only. Without an account, everything keeps working on this phone.','اختياري. مع الحساب ينتقل تقدّمك في الحفظ معك إلى جهاز آخر. التسجيلات الصوتية تبقى على هذا الجهاز فقط. وبدون حساب يعمل كل شيء على هذا الجهاز كما هو.')}</p>
  <div class="ac-seg" role="group"><button type="button" data-m="up" aria-pressed="${mode==='up'}">${X('Create account','إنشاء حساب')}</button><button type="button" data-m="in" aria-pressed="${mode==='in'}">${X('Sign in','تسجيل الدخول')}</button></div>
- ${GOOGLE?`<button type="button" class="ac-g" id="acG"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.7Z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24Z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6h-4a12 12 0 0 0 0 10.8l4-3.1Z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9Z"/></svg>${X('Continue with Google','المتابعة بحساب Google')}</button><div class="ac-or">${X('or with email','أو بالبريد')}</div>`:''}
+ ${GOOGLE?`<button type="button" class="ac-g" id="acG"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.7Z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24Z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6h-4a12 12 0 0 0 0 10.8l4-3.1Z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9Z"/></svg>${mode==='up'?X('Sign up with Google','إنشاء حساب عبر Google'):X('Sign in with Google','الدخول عبر Google')}</button><div class="ac-or">${X('or with email','أو بالبريد')}</div>`:''}
  <form class="ac-f" id="acF" novalidate>
   <label for="acE">${X('Email','البريد الإلكتروني')}</label><input class="ac-in" id="acE" type="email" dir="ltr" autocomplete="email" inputmode="email" required>
   <label for="acP">${X('Password (8 or more characters)','كلمة المرور (٨ أحرف أو أكثر)')}</label><input class="ac-in" id="acP" type="password" dir="ltr" autocomplete="${mode==='up'?'new-password':'current-password'}" minlength="8" required>
   ${mode==='up'?`<label class="ac-chk"><input type="checkbox" id="acA"><span>${X('I am 13 or older. (Under 13: a parent creates the account.)','عمري ١٣ سنة أو أكثر. (دون ١٣: يُنشئ وليّ الأمر الحساب.)')}</span></label>
-  <p class="ac-p" style="font-size:.8rem">${X('We keep only your email and a small copy of your progress. Never shared or sold. You can remove the copy at any time.','نحفظ بريدك ونسخة صغيرة من تقدّمك فقط. لا نشاركها ولا نبيعها، ويمكنك حذف النسخة في أي وقت.')}</p>`:''}
+  <p class="ac-p" style="font-size:.8rem">${X('We keep only your email and a small copy of your progress. Never shared or sold. You can delete your account at any time.','نحفظ بريدك ونسخة صغيرة من تقدّمك فقط. لا نشاركها ولا نبيعها، ويمكنك حذف حسابك في أي وقت.')} ${privacyLink()}</p>`:''}
   <p class="ac-err" id="acErr" role="alert"></p>
   <button class="ax-send" type="submit">${mode==='up'?X('Create account','إنشاء الحساب'):X('Sign in','دخول')}</button>
  </form>`,sh=>{
   sh.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const e=sh.querySelector('#acE').value;open(b.dataset.m);const n=document.getElementById('acE');if(n)n.value=e});
-  const g=sh.querySelector('#acG');if(g)g.onclick=()=>{LS1('asmaAcctG','1');location.href=SB+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(location.origin+location.pathname)};
+  const g=sh.querySelector('#acG');if(g)g.onclick=()=>{if(mode==='up'){const ok=sh.querySelector('#acA');if(ok&&!ok.checked){sh.querySelector('#acErr').textContent=X('Please tick the age box first.','ضع علامة على مربّع العمر أولًا.');return}}LS1('asmaAcctG','1');location.href=SB+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(location.origin+location.pathname)};
   const f=sh.querySelector('#acF'),err=sh.querySelector('#acErr');
   f.onsubmit=async ev=>{ev.preventDefault();err.textContent='';const em=sh.querySelector('#acE').value.trim().toLowerCase(),pw=sh.querySelector('#acP').value;
    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){err.textContent=X('Please check the email address.','تحقّق من كتابة البريد الإلكتروني.');return}
@@ -114,13 +117,20 @@ function open(mode){css();const a=get(AK);if(a)return signedIn(a);
      if(v!=='ok')throw new Error(v)}
     keep(await auth('token?grant_type=password',{email:em,password:pw}),em);put(MK,null);label();UI().close();
     UI().toast(X('Signed in. Your progress will follow you.','تم الدخول. سيتبعك تقدّمك.'));setTimeout(()=>sync(true),400)}
-   catch(e){err.textContent=e.status===400?X('Email or password is not right.','البريد أو كلمة المرور غير صحيحة.'):X('Couldn’t connect. Please check the internet and try again.','تعذّر الاتصال. تحقّق من الإنترنت وحاول مرة أخرى.');btn.disabled=false}}})}
+   catch(e){err.textContent=e.status===400?X('Email or password is not right. If you made the account with Google, use the Google button.','البريد أو كلمة المرور غير صحيحة. إن أنشأت الحساب بـ Google فاستخدم زر Google.'):X('Couldn’t connect. Please check the internet and try again.','تعذّر الاتصال. تحقّق من الإنترنت وحاول مرة أخرى.');btn.disabled=false}}})}
 function signedIn(a){const m=get(MK);
  UI().sheet(X('Your account','حسابك'),`
  <div class="ac-card"><b>${esc(a.email)}</b>${m&&m.at?`<span class="ac-ok"><i></i>${X('Progress saved','التقدّم محفوظ')} · ${esc(when(m.at))}</span>`:`<small>${X('Not synced yet','لم تتم المزامنة بعد')}</small>`}</div>
- <p class="ac-p">${X('Sign in with the same email on another phone and your progress comes with you. Recordings stay on each phone.','ادخل بالبريد نفسه على جهاز آخر وينتقل تقدّمك معك. التسجيلات تبقى على كل جهاز.')}</p>
+ <p class="ac-p">${X('Sign in the same way on another phone and your progress comes with you. Recordings stay on each phone.','ادخل بالطريقة نفسها على جهاز آخر وينتقل تقدّمك معك. التسجيلات تبقى على كل جهاز.')}</p>
  <span class="ax-row"><button type="button" class="ax-btn" data-a="sync">${X('Sync now','مزامنة الآن')}</button><button type="button" class="ax-btn" data-a="out">${X('Sign out','تسجيل الخروج')}</button></span>
- <button type="button" class="ac-link" data-a="wipe">${X('Remove my saved copy from the account','حذف النسخة المحفوظة من الحساب')}</button>`,sh=>{
+ <button type="button" class="ac-link" data-a="wipe">${X('Remove my saved copy from the account','حذف النسخة المحفوظة من الحساب')}</button>
+ ${CANDEL?`<button type="button" class="ac-link" data-a="del" style="color:#b3261e">${X('Delete my account','حذف حسابي')}</button>`:''}
+ <p class="ac-p" style="font-size:.82rem">${privacyLink()}</p>`,sh=>{
+  const dl=sh.querySelector('[data-a=del]');if(dl)dl.onclick=()=>UI().sheet(X('Delete your account?','حذف حسابك؟'),`<p class="ac-p">${X('Your email and every saved copy (on this site and on Tuhfat al-Atfal) are erased for good. This can’t be undone. Your progress on this phone stays.','يُمحى بريدك وكل نسخة محفوظة (في هذا الموقع وفي موقع تحفة الأطفال) نهائيًا، ولا يمكن التراجع. تقدّمك على هذا الجهاز يبقى.')}</p><button class="ax-send" type="button" id="acD" style="background:#b3261e">${X('Delete my account','حذف حسابي')}</button>`,s2=>{
+   s2.querySelector('#acD').onclick=async e=>{e.target.disabled=true;try{const v=await api('rpc/delete_personal_account',{method:'POST',body:'{}'});
+    if(v==='portal'){UI().close();UI().toast(X('This account is also used in the teachers’ portal, so it can’t be deleted here. Please ask through the portal.','هذا الحساب مستخدم أيضًا في بوابة المعلّمين، فلا يمكن حذفه من هنا. اطلب ذلك من البوابة.'));return}
+    if(v!=='ok')throw 0;put(AK,null);put(MK,null);label();UI().close();UI().toast(X('Your account is deleted. Your progress is still on this phone.','حُذف حسابك. تقدّمك ما زال على هذا الجهاز.'))}
+    catch(_){e.target.disabled=false;UI().toast(X('Couldn’t reach your account. Please try again.','تعذّر الوصول إلى حسابك. حاول مرة أخرى.'))}}});
   sh.querySelector('[data-a=sync]').onclick=async()=>{await sync(true);if(get(AK))signedIn(get(AK))};
   sh.querySelector('[data-a=out]').onclick=()=>{fetch(SB+'/auth/v1/logout',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+a.at}}).catch(()=>{});put(AK,null);put(MK,null);label();UI().close();UI().toast(X('Signed out. Your progress is still on this phone.','تم الخروج. تقدّمك ما زال على هذا الجهاز.'))};
   sh.querySelector('[data-a=wipe]').onclick=()=>UI().sheet(X('Remove the saved copy?','حذف النسخة المحفوظة؟'),`<p class="ac-p">${X('Your progress is removed from the account and you are signed out. Everything on this phone stays.','يُحذف تقدّمك من الحساب ويتم الخروج. كل ما على هذا الجهاز يبقى.')}</p><button class="ax-send" type="button" id="acW">${X('Remove','حذف')}</button>`,s2=>{
