@@ -326,7 +326,7 @@ html[dir=rtl] .rsbar i{transform-origin:right}html[dir=ltr] .rsbar i{transform-o
 #print .rp .rsum{border-color:#ddd;break-inside:avoid}#print .rp .rsbar i{animation:none}#print .rp .rpct b{animation:none}
 #print .rp .rl{margin:5mm 0}#print .rp .rl h3{font-size:12pt;margin:0 0 2mm;color:#333}
 #print .rp .lesson{box-shadow:none;border:1px solid #e5e5e5;break-inside:avoid;margin-bottom:4mm}
-#print .rp .misc{break-inside:avoid}#print .rp .misc .del,#print .rp .misc .pl{display:none}
+#print .rp .misc{break-inside:avoid}#print .rp .misc .del,#print .rp .misc .pl,#print .rp .misc .fx{display:none}
 #print .rp .foot{color:#777;font-size:9pt;margin-top:6mm;text-align:center}
 @media print{#print,#print *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .mday{font-weight:700;color:var(--muted);margin:10px 0 0;font-size:.9rem}
@@ -563,6 +563,8 @@ body:not(.mdocked):not(.reading) .mv{bottom:calc(14px + env(safe-area-inset-bott
 .sess .mis{margin-top:10px}
 .misc .pl{border:0;background:transparent;color:var(--acc);cursor:pointer;padding:6px;border-radius:8px;display:inline-flex}
 .misc .pl.on{color:#c0392b}
+.misc .fx{border:0;background:transparent;color:var(--acc);cursor:pointer;padding:6px;border-radius:8px;display:inline-flex}.misc .fx.on{color:#c0392b}.misc .pl[hidden]{display:none}
+.misios{display:flex;gap:8px;align-items:flex-start;background:var(--soft,#f4f6f5);border-radius:12px;padding:10px 12px;margin:0 0 10px;line-height:1.5}.misios[hidden]{display:none}.misios svg{flex:none;width:18px;height:18px;margin-top:2px}
 .mbar{position:sticky;top:calc(var(--toph,64px) + env(safe-area-inset-top,0px));z-index:20;background:var(--bg);padding:8px 0 6px;display:grid;gap:8px;border-bottom:1px solid var(--line)}
 .mbar .r1{display:flex;align-items:center;gap:8px}
 .mbar .where{flex:1;min-width:0;border:0;background:var(--band);border-radius:999px;padding:8px 12px;font:inherit;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
@@ -1208,7 +1210,7 @@ const TX={
  mistakes:["Recitation review","مراجعة التسميع"],misSub:["First how much was recited correctly, then the words to review. If the website misheard you, tap the bin to delete it.","يظهر أولًا ما سُمِّع صحيحًا، ثم الكلمات التي تحتاج مراجعة. إن أخطأ الموقع في سماعك فاضغط سلة المهملات لحذفه."],
  noMis:["No mistakes saved yet.","لا توجد أخطاء محفوظة بعد."],clearMis:["Delete all mistakes","احذف كل الأخطاء"],clearMisQ:["Delete all saved mistakes for this learner?","هل تريد حذف كل الأخطاء المحفوظة لهذا المتعلّم؟"],
  misDel:["Delete this mistake (misheard)","احذف هذا الخطأ (سماع خاطئ)"],misDone:["Mistake deleted","حُذف الخطأ"],practiceL:["Practice this lesson","تدرّب على هذا الدرس"],
- hideWords:["Hide words","إخفاء الكلمات"],misBtn:["Review","مراجعة"],playMine:["Play my recitation here","استمع لتسميعك هنا"],noRecHere:["No recording was saved for this one.","لم يُحفظ تسجيل لهذا."],
+ hideWords:["Hide words","إخفاء الكلمات"],misBtn:["Review","مراجعة"],playMine:["Play my recitation here","استمع لتسميعك هنا"],noRecHere:["No recording was saved for this one.","لم يُحفظ تسجيل لهذا."],hearFix:["Hear it read correctly","استمع إلى القراءة الصحيحة"],fixOff:["Couldn't load the audio. Check the internet and try again.","تعذّر تحميل الصوت. تحقّق من الاتصال بالإنترنت وحاول مرة أخرى."],iosNoRec:["On iPhone, the site can't record your voice while it is listening to you, so there is no recording of you here. Tap the speaker to hear the correct reading.","على الآيفون لا يستطيع الموقع تسجيل صوتك وهو يستمع إليك، لذلك لا يوجد تسجيل لك هنا. اضغط على السماعة لسماع القراءة الصحيحة."],
  closeL:["Close","إغلاق"],readDone:["You reached the end. Well done!","تمّ الوصول إلى النهاية. ممتاز!"],listenL:["Listening","أستمع"],
  pause:["Pause","إيقاف مؤقت"],resume:["Continue","متابعة"],paused:["Paused. Tap ▶ to carry on from where you stopped.","متوقف مؤقتًا. اضغط ▶ لتكمل من حيث توقفت."],following:["Following you from here","أتابعك من هنا"],
  reciteMis:["Recite your mistakes","سمّع أخطاءك"],reciteMisD:["Goes through only the lessons you slipped in.","يمرّ على الدروس التي أخطأت فيها فقط."],misSet:["Your mistakes","أخطاؤك"],planH:["Today's plan","ورد اليوم"],planD:["Following the hifz table: the day’s portion, its review and, on Saturday, the سرد. Each one starts hands-free.","على جدول خطة الحفظ: نصاب اليوم، ومراجعته، والسرد يوم السبت. كل واحد يبدأ بالتسميع مباشرة."],pHifz:["Hifz","الحفظ"],pRev:["Review","المراجعة"],pSard:["سرد (recite in one go)","السرد"],pRevWeek:["Review week","أسبوع مراجعة"],pRestT:["Rest day","يوم راحة"],pRestD:["No new portion today. Rest, or catch up on anything you missed.","لا نصاب اليوم. استرح، أو استدرك ما فاتك."],pEnd:["The 9-week plan is complete. Keep reviewing to keep it strong.","اكتملت خطة الأسابيع التسعة. واصل المراجعة ليبقى الحفظ ثابتًا."],pStartOn:["Plan started {d}","بدأت الخطة {d}"],pChange:["Change start","تغيير البداية"],pDayOf:["Week {w} · {d}’s portion","الأسبوع {w} · نصاب {d}"],pSetStart:["When did you start? Pick the day of the first portion (Week 1, Sunday’s portion).","متى بدأت؟ اختر يوم أول نصاب (نصاب الأحد في الأسبوع الأول)."],
@@ -1226,7 +1228,7 @@ const TX={
  toRev:["to review","للمراجعة"],lessonsL:["Lessons","الدروس"],noMic:["The microphone is not available. Allow microphone access for this site and try again.","الميكروفون غير متاح. اسمح للموقع باستخدام الميكروفون ثم حاول مرة أخرى."],
  saveFile:["Save to device","احفظ على الجهاز"],sure:["Tap again to delete","اضغط مرة أخرى للحذف"],delAll:["Delete all my recordings","احذف كل تسجيلاتي"],deleted:["Deleted","تم الحذف"],
  listenSet:["Listen","استمع"],yourTurn:["Your turn","دورك"],loopSet:["Loop week","كرّر الأسبوع"],nmOnly:["Names only","الأسماء فقط"],sayIt:["Your turn… say it","دورك… قلها"],
- voiceCr:["Listen uses a computer voice made with the free Chatterbox model (MIT license), in a reading style learned from the ClArTTS recordings by MBZUAI (CC BY 4.0). The quiz “Hear the meaning” voice is also made with Chatterbox, from a voice made with the Arabic F5-TTS model (NightPrince, CC0; base F5-TTS under CC BY-NC, free use only).","الاستماع بصوت حاسوبي صُنع بنموذج Chatterbox المجاني (رخصة MIT)، بأسلوب قراءة مأخوذ من تسجيلات ClArTTS من جامعة محمد بن زايد (CC BY 4.0). وصوت «استمع للمعنى» في الاختبار صُنع بـChatterbox أيضًا، بصوت مأخوذ من نموذج F5-TTS العربي (NightPrince، CC0؛ أصل F5-TTS برخصة CC BY-NC، للاستخدام المجاني فقط)."],
+ voiceCr:["Listen uses a computer voice made with the free Chatterbox model (MIT license), in a reading style learned from the ClArTTS recordings by MBZUAI (CC BY 4.0). The quiz “Hear the meaning” voice is also made with Chatterbox, from a voice made with the Arabic F5-TTS model (NightPrince, CC0; base F5-TTS under CC BY-NC, free use only). Verses in the mistakes review are recited by Sheikh Ibrahim Al-Akhdar (from everyayah.com).","الاستماع بصوت حاسوبي صُنع بنموذج Chatterbox المجاني (رخصة MIT)، بأسلوب قراءة مأخوذ من تسجيلات ClArTTS من جامعة محمد بن زايد (CC BY 4.0). وصوت «استمع للمعنى» في الاختبار صُنع بـChatterbox أيضًا، بصوت مأخوذ من نموذج F5-TTS العربي (NightPrince، CC0؛ أصل F5-TTS برخصة CC BY-NC، للاستخدام المجاني فقط). وتلاوة الآيات في مراجعة الأخطاء بصوت الشيخ إبراهيم الأخضر (من everyayah.com)."],
  storage:["Your data","بياناتك"],
  storageD:["Everything here is free, with no limits and no expiry. Progress and recordings are saved on this device and stay until you delete them. To move them to another device, or to be safe if the browser data is cleared, save a backup file.","كل شيء هنا مجاني بلا حدود ولا مدة. يُحفظ التقدّم والتسجيلات على هذا الجهاز ويبقى حتى تحذفه. لنقلها إلى جهاز آخر، أو للاحتياط إن مُسحت بيانات المتصفح، احفظ نسخة احتياطية."],
  persistOn:["This browser has agreed to keep the data permanently.","وافق المتصفح على الاحتفاظ بالبيانات بشكل دائم."],
@@ -1601,18 +1603,22 @@ const RES={all(){return LS.get("res."+PID,[])},save(a){LS.set("res."+PID,a.slice
 const PCT=n=>LANG==="ar"?N(n)+"٪":n+"%";
 function countUp(root){if(matchMedia("(prefers-reduced-motion: reduce)").matches){$$(".rpct b[data-count]",root).forEach(b=>b.removeAttribute("data-count"));return}
   $$(".rpct b[data-count]",root).forEach(b=>{const to=+b.dataset.count;b.removeAttribute("data-count");const s0=performance.now();const f=x=>{const k=Math.min(1,(x-s0)/1000);b.textContent=PCT(Math.round(to*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
+/* A verse reference such as "الحج: ٧٤" or "البروج: ١٤ - ١٥" -> audio/q/022074.mp3 … (hadith references give none) */
+const SURA={"طه":20,"هود":11,"النمل":27,"القمر":54,"آل عمران":3,"الرعد":13,"الإخلاص":112,"الحشر":59,"الحجر":15,"الذاريات":51,"الحج":22,"التحريم":66,"البقرة":2,"غافر":40,"البروج":85,"لقمان":31,"الأعلى":87,"الشعراء":26,"الأنعام":6,"الروم":30,"الكهف":18,"النساء":4,"الحديد":57,"فاطر":35,"الانفطار":82,"العلق":96,"الطور":52,"الزمر":39,"ص":38,"يوسف":12,"سبأ":34,"النور":24,"الشورى":42,"محمد":47,"الأنبياء":21,"النحل":16};
+function ayahSrc(ref){const m=String(ref||"").match(/^(.+?):\s*([٠-٩0-9]+)(?:\s*-\s*([٠-٩0-9]+))?$/),su=m&&SURA[m[1].trim()];if(!su)return null;
+  const n=x=>+x.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)),out=[];for(let a=n(m[2]);a<=(m[3]?n(m[3]):n(m[2]));a++)out.push(`audio/q/${String(su).padStart(3,"0")}${String(a).padStart(3,"0")}.mp3`);return out}
 const MIS={all(){return LS.get("mis."+PID,[])},save(a){LS.set("mis."+PID,a.slice(0,300))},
   add(m){const a=this.all();a.unshift(m);this.save(a)},del(id){this.save(this.all().filter(m=>m.id!==id))},
   title(m){return t(m.type==="wrong"?"misWrong":m.type==="missed"?"misMissed":"misExtra")},
   line(m,k,cl){return m.ctx.filter(x=>x[k]!=null).map(x=>x.b?`<span class="${cl}">${esc(x[k])}</span>`:esc(x[k])).join(" ")},
   card(m){const both=m.type==="wrong";
     return`<div class="misc" data-mid="${m.id}" data-pick="mis:${m.id}"><div class="mh"><button class="tag" data-mopen="${m.i}" title="${esc(t("practiceL"))}">${t("lessonN")} ${N(m.i+1)}</button><span class="mt">${this.title(m)}</span>
-      <button class="pl" data-mplay="${m.id}" aria-label="${esc(t("playMine"))}" title="${esc(t("playMine"))}">${ic("play2")}</button><button class="del" data-mdel="${m.id}" aria-label="${esc(t("misDel"))}" title="${esc(t("misDel"))}">${ic("trash")}</button></div>
+      ${this.fix(m)?`<button class="fx" data-mfix="${m.id}" aria-label="${esc(t("hearFix"))}" title="${esc(t("hearFix"))}">${ic("sound")}</button>`:""}<button class="pl" data-mplay="${m.id}" aria-label="${esc(t("playMine"))}" title="${esc(t("playMine"))}" hidden>${ic("play2")}</button><button class="del" data-mdel="${m.id}" aria-label="${esc(t("misDel"))}" title="${esc(t("misDel"))}">${ic("trash")}</button></div>
       ${both?`<div class="mline"><small>${t("expected")}</small><span class="tx" lang="ar">${this.line(m,"e","g")}</span><small>${t("recitedL")}</small><span class="tx" lang="ar">${this.line(m,"s","r")}</span></div>`
         :`<div class="mline one"><span class="tx" lang="ar">${m.type==="missed"?this.line(m,"e","r"):this.line(m,"s","r")}</span></div>`}</div>`},
   bind(root,redraw){$$("[data-mdel]",root).forEach(b=>b.onclick=()=>{const k=BIN.mis(b.dataset.mdel);redraw();BIN.pop([k],1,redraw)});
     $$("[data-mopen]",root).forEach(b=>b.onclick=()=>{this.closeSheet();Mem.stopLive();Mem.open(+b.dataset.mopen)});
-    $$("[data-mplay]",root).forEach(b=>b.onclick=()=>this.play(b.dataset.mplay,b));
+    $$("[data-mplay]",root).forEach(b=>b.onclick=()=>this.play(b.dataset.mplay,b));$$("[data-mfix]",root).forEach(b=>b.onclick=()=>this.playFix(b.dataset.mfix,b));this.avail(root);
     $$("[data-mrec]",root).forEach(b=>b.onclick=()=>this.reciteAll());RES.bind(root)},
   /* سمّع أخطاءك: a hands-free session over only the lessons that have mistakes, in book order. */
   reciteAll(){const list=[...new Set(this.all().map(m=>m.i))].sort((a,b)=>a-b);if(!list.length)return;this.closeSheet();
@@ -1623,13 +1629,31 @@ const MIS={all(){return LS.get("mis."+PID,[])},save(a){LS.set("mis."+PID,a.slice
     const R=RES.all(),rs=new Map();for(const e of R){if(!rs.has(e.sid))rs.set(e.sid,e)}for(const [sid,e] of rs)if(!g.has(sid))g.set(sid,[]);
     const when=(k,ms)=>ms.length?Math.min(...ms.map(m=>m.t)):Math.min(...R.filter(e=>e.sid===k).map(e=>e.t));
     const G=new Map([...g.entries()].sort((a,b)=>when(b[0],b[1])-when(a[0],a[1])));
-    if(!G.size)return`<p class="note">${t("noMis")}</p>`;let n=0,h=this.all().length?`<button class="btn pri" data-mrec style="width:100%;justify-content:center">${ic("mic")}${t("reciteMis")}</button><p class="note" style="text-align:center;margin:4px 0 8px">${t("reciteMisD")}</p>`:"";
+    if(!G.size)return`<p class="note">${t("noMis")}</p>`;let n=0,h=this.all().length?`<button class="btn pri" data-mrec style="width:100%;justify-content:center">${ic("mic")}${t("reciteMis")}</button><p class="note" style="text-align:center;margin:4px 0 8px">${t("reciteMisD")}</p>${IOS&&SR?`<p class="note misios">${ic("sound")}<span>${t("iosNoRec")}</span></p>`:""}`:"";
     for(const [sk,ms] of G){ms.sort((a,b)=>a.t-b.t);const re=RES.of(sk),ls=[...new Set(ms.map(m=>m.i).concat(re.map(e=>e.i)))].sort((x,y)=>x-y),a=ls[0],b=ls[ls.length-1],t0=when(sk,ms);
       const tm=new Date(t0).toLocaleTimeString(LANG==="ar"?"ar":"en",{hour:"numeric",minute:"2-digit"});
       h+=`<details class="sess" ${n++<2?"open":""}><summary>${ic("history")}<span>${a!==b?`${t("lessonsL")} ${N(a+1)}–${N(b+1)}`:`${t("lessonN")} ${N(a+1)}`}<span class="tm">${esc(fmtD(t0))} · ${esc(tm)}${(()=>{const c=RES.count(re),n=c.g+c.o+c.r+c.m;return n?` · ${PCT(Math.round(c.g/n*100))} ${t("rsCorrect")}`:""})()}${ms.length?` · ${N(ms.length)} ${t("toRev")}`:""}</span></span><span class="chev">${ic("chev")}</span></summary>${RES.sumHTML(sk,true)}${ms.length?`<div class="mis">${ms.map(m=>this.card(m)).join("")}</div>`:re.length?`<p class="note">${t("rsNone")}</p>`:""}</details>`}
     return h},
   /* Play your own recording from a few seconds before the mistake. */
-  audio:null,async play(id,btn){if(this.audio){this.audio.pause();const was=this.audio._id;this.audio=null;$$(".misc .pl.on").forEach(x=>x.classList.remove("on"));if(was===id)return}
+  /* Which part of the lesson a mistake is in (a name, a verse, the متن), from its words, so the correct reading can be played:
+     names = audio/n, verses = audio/q (Ibrahim Al-Akhdar, one file per verse), متن = audio/m. Hadith have no audio. */
+  fix(m){const D=DATA[m.i];if(!D||!m.ctx)return null;const L=String(m.i+1).padStart(2,"0"),segs=[];
+    D.names.forEach((n,k)=>segs.push({p:"n",tx:n,src:m.i===2?["audio/03.mp3"]:[`audio/n/${L}-${k+1}.mp3`]}));
+    D.ev.forEach((e,k)=>segs.push({p:"e",k,tx:e[0],src:ayahSrc(e[1])}));segs.push({p:"m",tx:D.m.join(" "),src:[`audio/m/${L}.mp3`]});
+    let best=null;if(m.pt)best=segs.find(x=>x.p===m.pt.p&&(x.p!=="e"||x.k===m.pt.k)&&x.p!=="n")||null;
+    if(!best){const ws=m.ctx.filter(x=>x.e!=null).map(x=>({n:snorm(x.e),b:x.b}));let bs=0;
+      for(const g of segs){const set=new Set(g.tx.split(/\s+/).map(snorm).filter(Boolean));let sc=0;ws.forEach(w=>{if(w.n&&set.has(w.n))sc+=w.b?2:1});if(sc>bs){bs=sc;best=g}}}
+    return best&&best.src&&best.src.length?best.src:null},
+  /* Show "play my recitation" only where a recording of you really covers that moment. */
+  async avail(root){const cs=$$(".misc[data-mid] .pl",root);if(!cs.length)return;const all=this.all(),st=r=>r.date-(r.dur||0)*1000;let R=[];try{R=(await DB.all()).filter(r=>r.pid===PID)}catch(e){}
+    cs.forEach(b=>{const m=all.find(x=>x.id===b.dataset.mplay);b.hidden=!(m&&R.some(r=>st(r)-1500<=m.t&&r.date+1500>=m.t))});const n=$(".misios",root);if(n)n.hidden=cs.some(b=>!b.hidden)},
+  stopA(){if(this.audio){this.audio.pause();this.audio=null}$$(".misc .on").forEach(x=>x.classList.remove("on"))},
+  async playFix(id,btn){const was=this.audio&&this.audio._id;this.stopA();if(was===id+"f")return;
+    const m=this.all().find(x=>x.id===id),src=m&&this.fix(m);if(!src)return;Player.stop();stopSpeech();stopSay();unlockAudio();
+    const a=new Audio();a._id=id+"f";this.audio=a;btn.classList.add("on");let k=0;const end=()=>{btn.classList.remove("on");if(this.audio===a)this.audio=null};
+    const next=()=>{if(this.audio!==a)return;if(k>=src.length)return end();fetch(src[k++]).then(r=>r.ok?r.blob():Promise.reject()).then(b=>{if(this.audio!==a)return;a.src=URL.createObjectURL(b);return a.play()}).catch(()=>{if(this.audio===a){end();toast(t("fixOff"))}})};
+    a.onended=next;next()},
+  audio:null,async play(id,btn){if(this.audio){this.audio.pause();const was=this.audio._id;this.audio=null;$$(".misc .on").forEach(x=>x.classList.remove("on"));if(was===id)return}
     const m=this.all().find(x=>x.id===id);if(!m)return;/* A recording is saved when it stops: r.date is its end, so it covers r.date-dur … r.date. */
     const st=r=>r.date-(r.dur||0)*1000,recs=(await DB.all()).filter(r=>r.pid===PID&&st(r)-1500<=m.t&&r.date+1500>=m.t);
     const r=recs.sort((a,b)=>b.date-a.date)[0];if(!r){toast(t("noRecHere"));return}
@@ -1837,7 +1861,8 @@ const Mem={run:false,live:false,paused:false,L:null,W:[],at:0,lock:false,mode:"m
     for(let k=a;k<=z;k++){if(k===i+d)extra.forEach(x=>ctx.push({e:null,s:x,b:1}));const w=wrong.find(x=>x.k===k),txt=W[k].el.textContent;
       ctx.push(w?{e:txt,s:w.s,b:1}:missed.includes(k)?{e:txt,s:null,b:1}:{e:txt,s:txt})}
     if(i+d>z)extra.forEach(x=>ctx.push({e:null,s:x,b:1}));
-    MIS.add({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:Date.now(),sid:this.sid,i:this.lesson(),type:wrong.length?"wrong":missed.length?"missed":"extra",ctx});
+    const hw=W[Math.min(i,W.length-1)],pt=hw?{p:hw.id[0]}:null;if(pt&&pt.p==="e"){const pp=hw.el.closest("p"),ev=hw.el.closest(".ev"),ps=ev?[...ev.querySelectorAll("p")]:[];pt.k=ps.indexOf(pp)}
+    MIS.add({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:Date.now(),sid:this.sid,i:this.lesson(),type:wrong.length?"wrong":missed.length?"missed":"extra",ctx,pt});
     this.bar();this.dockUI()},
   dockUI(){const c=$("#mvOpen .cnt");if(c){const n=MIS.all().filter(m=>m.i===this.lesson()).length;c.textContent=n?N(n):"";c.hidden=!n}},
   /* The bar at the bottom of the reading page while listening. */
@@ -2033,7 +2058,7 @@ const Player={on:false,a:null,timer:null,
 document.addEventListener("solo",e=>{const k=e.detail;
   if(speaking&&speaking!==k){speaking=null;listenUI()}
   if(SayA&&SayA!==k)stopSay();if(Player.on&&Player.a!==k)Player.stop();
-  if(MIS.audio&&MIS.audio!==k){MIS.audio=null;$$(".misc .pl.on").forEach(x=>x.classList.remove("on"))}});
+  if(MIS.audio&&MIS.audio!==k){MIS.audio=null;$$(".misc .on").forEach(x=>x.classList.remove("on"))}});
 /* ---------- practice ---------- */
 /* ---------- Race of the Memorizers: lively running game (run.js is the same file on every site) ---------- */
 const NAMES_FLAT=DATA.flatMap((l,i)=>l.names.map(n=>({n,i})));
