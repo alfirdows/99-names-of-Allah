@@ -34,7 +34,8 @@ Written 2026-12-02 from the shared project's memory, its finished threads, and t
 - **Religious content must be quoted from named scholars, never Claude's own words.** Qur'an with Quran.com links; hadith sahih or hasan only, with sunnah.com links. If a source can't be reached, say so instead of writing it.
 - Game questions and previews must use the poem's exact text, never made-up lines.
 - **Neutral wording (2026-11-01):** no masculine or feminine lines about the learner (use اكتمل… / تمّ… / ممتاز, not أحسنت / أتممت / أكملت). Standard imperatives (اضغط، راجع) are fine. No Bismillah / استعن بالله pop-ups (the matn's own basmala stays).
-- **Originality rule:** take ideas from other apps (Tarteel, Mutoon, Menbr), never their code, labels, name, logo, artwork or distinctive look. Warn the owner whenever a request gets close to copying. Use own Islamic/classical wording (e.g. خطأ / سقط / زيادة, مراجعة التسميع).
+- **Originality rule:** every design, label, icon, name and feature wording is made for these sites. Never copy another app's code, labels, name, logo, artwork or distinctive look. Warn the owner whenever a request gets close to copying. Use own Islamic/classical wording (e.g. خطأ / سقط / زيادة, مراجعة التسميع).
+- **Copyright rule (owner, 2026-12-24, overrides older decisions):** nothing owned by someone else goes on the site unless it is clearly public domain, clearly free-licensed for this use, or there is written permission. No reciter recordings, no scanned/shared PDFs, no quotes from books still in copyright (name the book and page and link to it instead). Every font, library and voice is listed in `CREDITS.txt`; add to it whenever something is added.
 - **Credits:** one quiet line in Settings only, never on study screens.
 - **No accounts and no personal info** on the study pages (exception: the teacher/student portal and the optional personal account, section 6). Progress and recordings stay on the device until the learner deletes them.
 
@@ -42,7 +43,7 @@ Written 2026-12-02 from the shared project's memory, its finished threads, and t
 
 - **Shared-features rule:** every feature, fix or style change goes to BOTH Tuhfa and 99 Names (and every future site), in every language, without being asked twice. All text lives in the translation tables; new languages = add a block + a `data-lg` button. (Each site now lives in its own project: when a change should also go to Tuhfa, tell the owner so the Tuhfa project can do it.)
 - **Tidy, don't remove:** reorganize buttons; never remove a button or feature unless the owner explicitly asks.
-- **Bump the offline cache on every change:** `sw.js` `CACHE` (now `asma-v93`), and `run.js?v=N` in index.html whenever run.js changes. sw.js fetches navigations with `cache:"no-cache"` so phones update quickly. Tell the owner to fully close and reopen the site.
+- **Bump the offline cache on every change:** `sw.js` `CACHE` (now `asma-v103`), and `run.js?v=N` in index.html whenever run.js changes. sw.js fetches navigations with `cache:"no-cache"` so phones update quickly. Tell the owner to fully close and reopen the site.
 - Deploy: GitHub Pages from `main`, root. `.nojekyll` present. Previous threads pushed to `main` directly (rebase first). From the cloud: push via the `fastaqim/99-names-of-allah` remote URL (the `alfirdows/*` URL is refused by the proxy); github.io itself is not reachable from the cloud, so ask the owner to check on the iPhone.
 - **Visitor count:** GoatCounter (account set in `GOAT` in index.html), private, nothing shown to visitors. Automated visits never count (`navigator.webdriver`, headless/playwright/bot user agents, localhost/file). Private Visits panel in Settings, unlocked per device by an owner hash link (see code). Needs "Allow adding visitor counts" ticked in GoatCounter.
 - **LICENSE:** all rights reserved (commit `8521e54`), shared publicly only so the site runs.
@@ -64,10 +65,10 @@ Same as Tuhfa (the reference site): one self-contained `index.html` (data inline
 - **Daleel show/hide:** one site-wide choice; memorizing daleel is optional.
 - **Meanings:** al-Sa'di quotes (Shamela book 10090) for 80 of 100 names; the other 20 (المليك الخلاق الرازق المتعال القادر المقتدر الأكرم القاهر الولي المولى النصير الديان الوارث الكفيل المحسن الطيب الشافي المنان السيد الوتر) are not in his book and need al-Badr / al-Jalil / Ibn Uthaymeen (not on Shamela).
 - **Hard words:** tapping a NAME opens nothing (rely on the PDF meaning). 25 hard words inside meanings are underlined; tap = exact quote + book + page + Shamela link (al-Sa'di 10090; Ibn Uthaymeen: Tafsir Juz Amma 151168, Saba 150304, al-Qawl al-Mufid 7339, Sharh al-Wasitiyya 11250, Sharh Thalathat al-Usul 11257, Sharh al-Saffariniyya 9725). Shamela OCR has typos: quote clean spans only. Add words only with a real quote.
-- **English:** Claude's translations of the scholars' Arabic, every one labelled "AI translation · please check with your teacher" (owner's decision 2026-10-28; no freely usable published English translation exists). English PDF `names-english.pdf` built by `tools/make-english-pdf.js`, labelled on every page. Daleel isn't translated.
+- **English:** Claude's translations of the scholars' Arabic, every one labelled "AI translation · please check with your teacher" (owner's decision 2026-10-28; no freely usable published English translation exists). (The English PDF was removed 2026-12-24.) Daleel isn't translated.
 
 **Listen audio:** `audio/01.mp3 … 70.mp3`, one per lesson, Chatterbox (MIT) with a Classical Arabic reading style from ClArTTS (MBZUAI, CC BY 4.0; credit in Settings + README). Names read in waqf, sun letters assimilated (ar-Rabb, never al-Rabb). Listen starts at the lesson on screen; Pause/Continue + Stop; set player with Your turn, Loop set, "Names only" chip. Only one sound at a time.
-- **Voice search (ongoing, thread resolved):** male only, natural. Tried Chatterbox refs, XTTS-v2 speakers (non-commercial licence), F5-TTS pro voice (CC0). Owner's notes: Voice 3 (PV3) closest but sounds like a non-Arab beginner; liked a calm, slow, fairly deep poem-reader style. Never clone a famous person/reciter (a request to clone a well-known reciter was declined); ElevenLabs audio not used as a clone prompt. Ayahs: real reciter only (Ibrahim Al-Akhdar, Hafs, qurancomplex.gov.sa); don't use Quran.com word-by-word audio.
+- **Voice search (ongoing, thread resolved):** male only, natural. Tried Chatterbox refs, XTTS-v2 speakers (non-commercial licence), F5-TTS pro voice (CC0). Owner's notes: Voice 3 (PV3) closest but sounds like a non-Arab beginner; liked a calm, slow, fairly deep poem-reader style. Never clone a famous person/reciter (a request to clone a well-known reciter was declined); ElevenLabs audio not used as a clone prompt. Ayahs: no recordings hosted (removed 2026-12-24, no licence found); link to the verse on Quran.com. Quiz "Hear the meaning" audio (`audio/m`) removed too: its voice came from a model with a non-commercial licence.
 
 **Memorize / Recite:** same engine as Tuhfa (one mode, peek, hint lamp, mic only on tap, follow after 3 separate reads, recite from any name, kind matching, live heard line, mistakes review خطأ/سقط/زيادة with own recording). 99 Names specifics: a rep counts only if ≥80% from memory; after a shown read-through it repeats hidden; new lessons start shown, practised ones hidden; end of set shows "Continue to next set" or "Done"; Quick check in Tools.
 
@@ -101,8 +102,8 @@ Accounts are allowed ONLY here (and the optional personal account); the study pa
 ## 8. Decisions and declined ideas
 
 - Harakat check: dropped (free recognition has no harakat; Quran models mis-hear non-Quran text). Listen-and-compare declined. No Strict mode. Native app not worth it.
-- Menbr-style flashy look: dropped. Colourful game look: replaced by calm design.
-- Mutoon ideas skipped: leaderboard on the study site, video links, AI explanations.
+- flashy look: dropped. Colourful game look: replaced by calm design.
+- Ideas skipped: leaderboard on the study site, video links, AI explanations.
 - An early no-accounts decision removed an account version (2026-10-26); accounts later came back ONLY for the portal and the optional personal account.
 - Link between 99 Names and Tuhfa: keep it.
 

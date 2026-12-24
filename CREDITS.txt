@@ -1,0 +1,33 @@
+CREDITS AND LICENCES: The Most Beautiful Names of Allah site
+
+TEXT
+- Evidence: the Qur'an and hadith, with the reference beside each.
+- Lessons follow the study text "Matn al-Asma al-Husna".
+- Meaning of each name: short quotations from 'Abd al-Rahman ibn Nasir al-Sa'di (died 1376 AH / 1957 CE), each with book, page and link.
+- Other scholars' books are only named and linked (book, page). Their words are not copied here.
+- English text is an AI translation made for this site.
+
+AUDIO
+- Computer voice made with Chatterbox by Resemble AI (MIT License, https://github.com/resemble-ai/chatterbox),
+  in a reading style learned from the ClArTTS recordings by MBZUAI
+  (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, https://huggingface.co/datasets/MBZUAI/ClArTTS); changed: used as a style reference for new audio.
+- Qur'an recitation is not hosted here; verses link to Quran.com.
+
+FONTS (all SIL Open Font License 1.1, https://openfontlicense.org; full texts are in the fonts/ folder)
+- IBM Plex Sans Arabic. Copyright 2017 IBM Corp. with Reserved Font Name "Plex". Original, unmodified files.
+- Alfirdows Naskh. A renamed, reduced version of a font by SIL Global. Copyright (c) 1994-2026 SIL Global. Not reviewed or endorsed by SIL.
+- Amiri. Copyright 2010-2022 The Amiri Project Authors (https://github.com/aliftype/amiri).
+- Noto Naskh Arabic. Copyright 2022 The Noto Project Authors (https://github.com/notofonts/arabic).
+
+CODE AND PICTURES
+- Page code, icons, patterns and the game were made for this site.
+- html2canvas-pro (MIT License) and supabase-js (MIT License): licence texts are in the vendor/ folder.
+- Visit counter: GoatCounter count.js (ISC License), loaded from its own server.
+- Teacher portal: the Google button is drawn by Google's own sign-in script.
+
+NAMES
+Google, iPhone, Safari, Quran.com and other names belong to their owners. They appear only to say what a button, link or phone setting does.
+This site is not connected to or endorsed by any of them.
+
+SOMETHING OF YOURS HERE?
+Please open an issue on the site's GitHub page and it will be taken down.
