@@ -59,7 +59,7 @@ Same as Tuhfa (the reference site): one self-contained `index.html` (data inline
 
 ## 5. What the study site has
 
-**Content:** source = the owner's PDF «متن الأسماء» (70 lessons, 100 names counting الله; each with daleel/evidence and meaning, refs al-Sa'di, al-Badr, Ibn Uthaymeen, al-Jalil). Downloadable as `matn-al-asma.pdf` (always with daleel). On the English site, Download asks: English PDF or original Arabic.
+**Content:** source = the owner's PDF «متن الأسماء» (70 lessons, 100 names counting الله; each with daleel/evidence and meaning, refs al-Sa'di, al-Badr, Ibn Uthaymeen, al-Jalil). The Arabic PDFs (`matn-al-asma.pdf`, `memorization-plan.pdf`) were taken off the site on 2026-12-24 until their author gives written permission; the lessons themselves also need that permission. The English site offers `names-english.pdf`.
 - **7 sets** following the owner's table rows (lessons 1-9, 10-18, 19-29, 30-37, 38-50, 51-62, 63-70), labelled "Set N" only, **no weekdays/dates/rest days**. The table missed الرازق، الكافي، القريب، المجيب (kept from the PDF); the table's الستار isn't in the PDF (PDF has الستير).
 - **Daleel show/hide:** one site-wide choice; memorizing daleel is optional.
 - **Meanings:** al-Sa'di quotes (Shamela book 10090) for 80 of 100 names; the other 20 (المليك الخلاق الرازق المتعال القادر المقتدر الأكرم القاهر الولي المولى النصير الديان الوارث الكفيل المحسن الطيب الشافي المنان السيد الوتر) are not in his book and need al-Badr / al-Jalil / Ibn Uthaymeen (not on Shamela).
