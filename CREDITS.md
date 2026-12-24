@@ -13,5 +13,9 @@ Each item below keeps its own licence, and its licence file is kept next to it.
 | supabase-js (teacher portal and optional accounts) | `vendor/supabase.js` | MIT · `vendor/supabase-LICENSE` |
 | Listen voice: computer voice made with [Chatterbox](https://github.com/resemble-ai/chatterbox) | `audio/*.mp3`, `audio/n/` | Chatterbox: MIT |
 | Reading style for that voice: [ClArTTS](https://huggingface.co/datasets/MBZUAI/ClArTTS) recordings by MBZUAI | (used to make the voice above) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · credited in Settings |
+| Meaning of each name: short quotations from al-Saʿdi (died 1376 AH / 1957), each with book, page and link | `index.html` | Protection in Saudi Arabia lasts 50 years after the author's death |
+| Other scholars' books | `index.html` | Named and linked only (book and page); their words are not copied |
+
+The lessons follow the study text «متن الأسماء الحسنى». Quran recitation is not hosted here; verses link to Quran.com.
 
 Product names mentioned on the site (for example Google, Excel, Numbers, iPhone) belong to their owners and are only used to describe what works with what. The site is not linked to or approved by them.
