@@ -279,7 +279,7 @@ html[data-theme=dark]{--r-g:#7cc196;--r-gs:#1c2a21;--r-o:#f0a35a;--r-os:#2d2114;
 .legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:12px;height:12px;border-radius:4px;display:inline-block}
 .legend .k-mem{background:var(--h1s);box-shadow:inset 0 -2px 0 var(--acc)}.legend .k-rd{background:var(--r-g)}.legend .k-miss{background:transparent;outline:1.5px dashed var(--r-m);outline-offset:-1.5px}
 .legend .k-tr{background:var(--r-os);box-shadow:inset 0 -2px 0 var(--r-o)}.legend .k-wr{background:var(--r-rs);box-shadow:inset 0 -2px 0 var(--r-r),inset 0 -5px 0 var(--r-rs),inset 0 -6px 0 var(--r-r)}
-/* mistakes list (Tarteel style): expected vs recited */
+/* mistakes list: expected vs recited */
 .mis{display:grid;gap:12px}
 .misc{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--surface);display:grid;gap:8px}
 .misc .mh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -1228,7 +1228,7 @@ const TX={
  toRev:["to review","للمراجعة"],lessonsL:["Lessons","الدروس"],noMic:["The microphone is not available. Allow microphone access for this site and try again.","الميكروفون غير متاح. اسمح للموقع باستخدام الميكروفون ثم حاول مرة أخرى."],
  saveFile:["Save to device","احفظ على الجهاز"],sure:["Tap again to delete","اضغط مرة أخرى للحذف"],delAll:["Delete all my recordings","احذف كل تسجيلاتي"],deleted:["Deleted","تم الحذف"],
  listenSet:["Listen","استمع"],yourTurn:["Your turn","دورك"],loopSet:["Loop week","كرّر الأسبوع"],nmOnly:["Names only","الأسماء فقط"],sayIt:["Your turn… say it","دورك… قلها"],
- voiceCr:["Listen uses a computer voice made with the free Chatterbox model (MIT license), in a reading style learned from the ClArTTS recordings by MBZUAI (CC BY 4.0). The quiz “Hear the meaning” voice is also made with Chatterbox, from a voice made with the Arabic F5-TTS model (NightPrince, CC0; base F5-TTS under CC BY-NC, free use only). Verses in the mistakes review are recited by Sheikh Ibrahim Al-Akhdar (from everyayah.com).","الاستماع بصوت حاسوبي صُنع بنموذج Chatterbox المجاني (رخصة MIT)، بأسلوب قراءة مأخوذ من تسجيلات ClArTTS من جامعة محمد بن زايد (CC BY 4.0). وصوت «استمع للمعنى» في الاختبار صُنع بـChatterbox أيضًا، بصوت مأخوذ من نموذج F5-TTS العربي (NightPrince، CC0؛ أصل F5-TTS برخصة CC BY-NC، للاستخدام المجاني فقط). وتلاوة الآيات في مراجعة الأخطاء بصوت الشيخ إبراهيم الأخضر (من everyayah.com)."],
+ voiceCr:["Listen uses a computer voice made with the free Chatterbox model (MIT license), in a reading style learned from the ClArTTS recordings by MBZUAI (CC BY 4.0).","الاستماع بصوت حاسوبي صُنع بنموذج Chatterbox المجاني (رخصة MIT)، بأسلوب قراءة مأخوذ من تسجيلات ClArTTS من جامعة محمد بن زايد (CC BY 4.0)."],
  storage:["Your data","بياناتك"],
  storageD:["Everything here is free, with no limits and no expiry. Progress and recordings are saved on this device and stay until you delete them. To move them to another device, or to be safe if the browser data is cleared, save a backup file.","كل شيء هنا مجاني بلا حدود ولا مدة. يُحفظ التقدّم والتسجيلات على هذا الجهاز ويبقى حتى تحذفه. لنقلها إلى جهاز آخر، أو للاحتياط إن مُسحت بيانات المتصفح، احفظ نسخة احتياطية."],
  persistOn:["This browser has agreed to keep the data permanently.","وافق المتصفح على الاحتفاظ بالبيانات بشكل دائم."],
@@ -1488,7 +1488,9 @@ document.addEventListener("click",e=>{const a=e.target.closest("[data-pdfask]");
 let SayA=null;
 function stopSay(){if(SayA){try{SayA.pause()}catch(e){}SayA=null}$$(".nsay.on").forEach(x=>x.classList.remove("on"))}
 /* Quiz: hear the meaning read aloud (audio/m/LL.mp3, the متن text of the whole lesson) */
-const mSay=i=>`<button class="nsay qsay" data-say="m:${i}" aria-label="${esc(t("hearM"))}" title="${esc(t("hearM"))}">${ic("sound")}<span>${t("hearM")}</span></button>`;
+/* 24 Dec 2026: the meaning voice was taken off (its voice source could not be proven free to use). Turn back on only with a voice whose licence is proven. */
+const M_AUDIO=false;
+const mSay=i=>!M_AUDIO?"":`<button class="nsay qsay" data-say="m:${i}" aria-label="${esc(t("hearM"))}" title="${esc(t("hearM"))}">${ic("sound")}<span>${t("hearM")}</span></button>`;
 document.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(!b)return;e.stopPropagation();const [i,k]=b.dataset.say.split(":").map(Number);
   const again=b.classList.contains("on");Player.stop();stopSpeech();stopSay();if(again)return;
   const src=b.dataset.say.startsWith("m:")?`audio/m/${String(k+1).padStart(2,"0")}.mp3`:i===2?AUDIO[2]:`audio/n/${String(i+1).padStart(2,"0")}-${k+1}.mp3`,a=new Audio();SayA=a;b.classList.add("on");
@@ -1605,6 +1607,8 @@ function countUp(root){if(matchMedia("(prefers-reduced-motion: reduce)").matches
   $$(".rpct b[data-count]",root).forEach(b=>{const to=+b.dataset.count;b.removeAttribute("data-count");const s0=performance.now();const f=x=>{const k=Math.min(1,(x-s0)/1000);b.textContent=PCT(Math.round(to*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
 /* A verse reference such as "الحج: ٧٤" or "البروج: ١٤ - ١٥" -> audio/q/022074.mp3 … (hadith references give none) */
 const SURA={"طه":20,"هود":11,"النمل":27,"القمر":54,"آل عمران":3,"الرعد":13,"الإخلاص":112,"الحشر":59,"الحجر":15,"الذاريات":51,"الحج":22,"التحريم":66,"البقرة":2,"غافر":40,"البروج":85,"لقمان":31,"الأعلى":87,"الشعراء":26,"الأنعام":6,"الروم":30,"الكهف":18,"النساء":4,"الحديد":57,"فاطر":35,"الانفطار":82,"العلق":96,"الطور":52,"الزمر":39,"ص":38,"يوسف":12,"سبأ":34,"النور":24,"الشورى":42,"محمد":47,"الأنبياء":21,"النحل":16};
+/* 24 Dec 2026: verse audio was taken off (no licence could be found for the recordings). Turn back on only with recordings whose licence is proven. */
+const Q_AUDIO=false;
 function ayahSrc(ref){const m=String(ref||"").match(/^(.+?):\s*([٠-٩0-9]+)(?:\s*-\s*([٠-٩0-9]+))?$/),su=m&&SURA[m[1].trim()];if(!su)return null;
   const n=x=>+x.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)),out=[];for(let a=n(m[2]);a<=(m[3]?n(m[3]):n(m[2]));a++)out.push(`audio/q/${String(su).padStart(3,"0")}${String(a).padStart(3,"0")}.mp3`);return out}
 const MIS={all(){return LS.get("mis."+PID,[])},save(a){LS.set("mis."+PID,a.slice(0,300))},
@@ -1636,10 +1640,10 @@ const MIS={all(){return LS.get("mis."+PID,[])},save(a){LS.set("mis."+PID,a.slice
     return h},
   /* Play your own recording from a few seconds before the mistake. */
   /* Which part of the lesson a mistake is in (a name, a verse, the متن), from its words, so the correct reading can be played:
-     names = audio/n, verses = audio/q (Ibrahim Al-Akhdar, one file per verse), متن = audio/m. Hadith have no audio. */
+     names = audio/n. Verses and the متن have no audio for now (taken off 24 Dec 2026), hadith have none. */
   fix(m){const D=DATA[m.i];if(!D||!m.ctx)return null;const L=String(m.i+1).padStart(2,"0"),segs=[];
     D.names.forEach((n,k)=>segs.push({p:"n",tx:n,src:m.i===2?["audio/03.mp3"]:[`audio/n/${L}-${k+1}.mp3`]}));
-    D.ev.forEach((e,k)=>segs.push({p:"e",k,tx:e[0],src:ayahSrc(e[1])}));segs.push({p:"m",tx:D.m.join(" "),src:[`audio/m/${L}.mp3`]});
+    D.ev.forEach((e,k)=>segs.push({p:"e",k,tx:e[0],src:Q_AUDIO?ayahSrc(e[1]):null}));segs.push({p:"m",tx:D.m.join(" "),src:M_AUDIO?[`audio/m/${L}.mp3`]:null});
     let best=null;if(m.pt)best=segs.find(x=>x.p===m.pt.p&&(x.p!=="e"||x.k===m.pt.k)&&x.p!=="n")||null;
     if(!best){const ws=m.ctx.filter(x=>x.e!=null).map(x=>({n:snorm(x.e),b:x.b}));let bs=0;
       for(const g of segs){const set=new Set(g.tx.split(/\s+/).map(snorm).filter(Boolean));let sc=0;ws.forEach(w=>{if(w.n&&set.has(w.n))sc+=w.b?2:1});if(sc>bs){bs=sc;best=g}}}
@@ -1689,7 +1693,7 @@ const Mem={run:false,live:false,paused:false,L:null,W:[],at:0,lock:false,mode:"m
   key(){return this.mode+":"+this.lesson()},
   lesson(){return this.mode==="read"?this.li:LS.get("cur."+PID,0)},
   root(){return this.mode==="read"?$(`#list .lesson[data-i="${this.li}"]`):$("#main .lesson")},
-  /* Recite on the reading page (like Tarteel): follows you there and moves on to the next lesson by itself. */
+  /* Recite on the reading page: follows you there and moves on to the next lesson by itself. */
   startRead(i,go){this.mode="read";this.li=i;LS.set("cur."+PID,i);if(!this.startLive()){this.mode="mem";return}this.scrollTo=true;
     if(go){NamesSet=-1;NamesQ="";if(location.hash!=="#names"){location.hash="#names";return}}render()},
   q(){const q=LS.get("mq."+PID,null);return q&&Array.isArray(q.list)&&q.list.length?q:{k:-1,rnd:false,list:DATA.map((_,i)=>i)}},
@@ -1889,7 +1893,7 @@ const Mem={run:false,live:false,paused:false,L:null,W:[],at:0,lock:false,mode:"m
       /* Read it once with the words shown, then the same lesson again with the words hidden, from memory. */
       LS.set("lv",LS.get("lvHide",4)||4);toast(t("nowMem"));setTimeout(()=>{if(this.live&&VIEW==="memorize"){render();scrollTo(0,0)}},600);return}
     else toast(t("repRead"));saveST();
-    /* Like Tarteel: as soon as a lesson is finished, the next one opens and listening carries on. */
+    /* As soon as a lesson is finished, the next one opens and listening carries on. */
     const list=this.q().list,pos=list.indexOf(i),nx=list[pos+1];
     /* End of a set (Tasnim): "Continue to the next set" or "Done". Just reading on into the next lesson also continues. */
     if(nx==null&&this.q().k>=0&&!this.q().rnd&&setOf(i)+1<SETS&&this.live){this.askNext(setOf(i)+1);return}

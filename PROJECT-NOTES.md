@@ -34,7 +34,7 @@ Written 2026-12-02 from the shared project's memory, its finished threads, and t
 - **Religious content must be quoted from named scholars, never Claude's own words.** Qur'an with Quran.com links; hadith sahih or hasan only, with sunnah.com links. If a source can't be reached, say so instead of writing it.
 - Game questions and previews must use the poem's exact text, never made-up lines.
 - **Neutral wording (2026-11-01):** no masculine or feminine lines about the learner (use اكتمل… / تمّ… / ممتاز, not أحسنت / أتممت / أكملت). Standard imperatives (اضغط، راجع) are fine. No Bismillah / استعن بالله pop-ups (the matn's own basmala stays).
-- **Originality rule:** take ideas from other apps (Tarteel, Mutoon, Menbr), never their code, labels, name, logo, artwork or distinctive look. Warn the owner whenever a request gets close to copying. Use own Islamic/classical wording (e.g. خطأ / سقط / زيادة, مراجعة التسميع).
+- **Originality rule (strict, 24 Dec 2026):** everything must be the owner's own: never another app's or site's code, labels, wording, name, logo, artwork, layout or distinctive look. Use only files whose licence is proven free (keep the licence file next to them). If a licence can't be proven, leave it out. Use own Islamic/classical wording (e.g. خطأ / سقط / زيادة, مراجعة التسميع).
 - **Credits:** one quiet line in Settings only, never on study screens.
 - **No accounts and no personal info** on the study pages (exception: the teacher/student portal and the optional personal account, section 6). Progress and recordings stay on the device until the learner deletes them.
 
@@ -67,7 +67,7 @@ Same as Tuhfa (the reference site): one self-contained `index.html` (data inline
 - **English:** Claude's translations of the scholars' Arabic, every one labelled "AI translation · please check with your teacher" (owner's decision 2026-10-28; no freely usable published English translation exists). English PDF `names-english.pdf` built by `tools/make-english-pdf.js`, labelled on every page. Daleel isn't translated.
 
 **Listen audio:** `audio/01.mp3 … 70.mp3`, one per lesson, Chatterbox (MIT) with a Classical Arabic reading style from ClArTTS (MBZUAI, CC BY 4.0; credit in Settings + README). Names read in waqf, sun letters assimilated (ar-Rabb, never al-Rabb). Listen starts at the lesson on screen; Pause/Continue + Stop; set player with Your turn, Loop set, "Names only" chip. Only one sound at a time.
-- **Voice search (ongoing, thread resolved):** male only, natural. Tried Chatterbox refs, XTTS-v2 speakers (non-commercial licence), F5-TTS pro voice (CC0). Owner's notes: Voice 3 (PV3) closest but sounds like a non-Arab beginner; liked a calm, slow, fairly deep poem-reader style. Never clone a famous person/reciter (a request to clone a well-known reciter was declined); ElevenLabs audio not used as a clone prompt. Ayahs: real reciter only (Ibrahim Al-Akhdar, Hafs, qurancomplex.gov.sa); don't use Quran.com word-by-word audio.
+- **Voice:** male only, natural. Only voices whose licence is proven may be used (today: Chatterbox, MIT + ClArTTS, CC BY 4.0, credited in Settings). Never clone a real or famous person. **Taken off 24 Dec 2026:** the quiz "Hear the meaning" voice (`audio/m`, its source voice could not be proven free) and the verse recitations in Review (`audio/q`, no licence found). Switches `M_AUDIO` and `Q_AUDIO` in index.html stay `false` until a proven-free source is found.
 
 **Memorize / Recite:** same engine as Tuhfa (one mode, peek, hint lamp, mic only on tap, follow after 3 separate reads, recite from any name, kind matching, live heard line, mistakes review خطأ/سقط/زيادة with own recording). 99 Names specifics: a rep counts only if ≥80% from memory; after a shown read-through it repeats hidden; new lessons start shown, practised ones hidden; end of set shows "Continue to next set" or "Done"; Quick check in Tools.
 
@@ -101,8 +101,8 @@ Accounts are allowed ONLY here (and the optional personal account); the study pa
 ## 8. Decisions and declined ideas
 
 - Harakat check: dropped (free recognition has no harakat; Quran models mis-hear non-Quran text). Listen-and-compare declined. No Strict mode. Native app not worth it.
-- Menbr-style flashy look: dropped. Colourful game look: replaced by calm design.
-- Mutoon ideas skipped: leaderboard on the study site, video links, AI explanations.
+- Flashy look: dropped. Colourful game look: replaced by calm design.
+- Ideas skipped: leaderboard on the study site, video links, AI explanations.
 - An early no-accounts decision removed an account version (2026-10-26); accounts later came back ONLY for the portal and the optional personal account.
 - Link between 99 Names and Tuhfa: keep it.
 

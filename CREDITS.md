@@ -1,0 +1,17 @@
+# Credits and licences
+
+Everything not listed here is the owner's own work (see [LICENSE](LICENSE)).
+Each item below keeps its own licence, and its licence file is kept next to it.
+
+| What | Where | Licence |
+|---|---|---|
+| Amiri font | `fonts/Amiri-*.woff` | SIL Open Font License 1.1 · `fonts/licenses/OFL-Amiri.txt` |
+| IBM Plex Sans Arabic font (official files, unchanged) | `fonts/IBMPlexSansArabic-*.woff` | SIL Open Font License 1.1 · `fonts/licenses/OFL-IBMPlexSansArabic.txt` |
+| Scheherazade New font (official files, unchanged) | `fonts/ScheherazadeNew-*.woff` | SIL Open Font License 1.1 · `fonts/licenses/OFL-ScheherazadeNew.txt` |
+| Noto Naskh Arabic font | `fonts/NotoNaskhArabic-var.woff2` | SIL Open Font License 1.1 · `fonts/licenses/OFL-NotoNaskhArabic.txt` |
+| html2canvas-pro (screenshot for "Report a problem") | `vendor/h2c.min.js` | MIT · `vendor/h2c-LICENSE` |
+| supabase-js (teacher portal and optional accounts) | `vendor/supabase.js` | MIT · `vendor/supabase-LICENSE` |
+| Listen voice: computer voice made with [Chatterbox](https://github.com/resemble-ai/chatterbox) | `audio/*.mp3`, `audio/n/` | Chatterbox: MIT |
+| Reading style for that voice: [ClArTTS](https://huggingface.co/datasets/MBZUAI/ClArTTS) recordings by MBZUAI | (used to make the voice above) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · credited in Settings |
+
+Product names mentioned on the site (for example Google, Excel, Numbers, iPhone) belong to their owners and are only used to describe what works with what. The site is not linked to or approved by them.
