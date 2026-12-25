@@ -1227,6 +1227,7 @@ const TX={
  saveFile:["Save to device","احفظ على الجهاز"],sure:["Tap again to delete","اضغط مرة أخرى للحذف"],delAll:["Delete all my recordings","احذف كل تسجيلاتي"],deleted:["Deleted","تم الحذف"],
  listenSet:["Listen","استمع"],yourTurn:["Your turn","دورك"],loopSet:["Loop week","كرّر الأسبوع"],nmOnly:["Names only","الأسماء فقط"],sayIt:["Your turn… say it","دورك… قلها"],
  credL:["Credits and licences","الشكر والتراخيص"],
+ textCr:["The text of «متن الأسماء» and the memorization plan are by عبدالله الشملاني العنزي, used with his permission.","نصّ «متن الأسماء» وخطة الحفظ من إعداد عبدالله الشملاني العنزي، ويُستخدمان بإذنه."],
  voiceCr:["Listen uses a computer voice made with the free Chatterbox model (MIT license), in a reading style learned from the ClArTTS recordings by MBZUAI (CC BY 4.0).","الاستماع بصوت حاسوبي صُنع بنموذج Chatterbox المجاني (رخصة MIT)، بأسلوب قراءة مأخوذ من تسجيلات ClArTTS من جامعة محمد بن زايد (CC BY 4.0)."],
  storage:["Your data","بياناتك"],
  storageD:["Everything here is free, with no limits and no expiry. Progress and recordings are saved on this device and stay until you delete them. To move them to another device, or to be safe if the browser data is cleared, save a backup file.","كل شيء هنا مجاني بلا حدود ولا مدة. يُحفظ التقدّم والتسجيلات على هذا الجهاز ويبقى حتى تحذفه. لنقلها إلى جهاز آخر، أو للاحتياط إن مُسحت بيانات المتصفح، احفظ نسخة احتياطية."],
@@ -2542,6 +2543,7 @@ V.settings=el=>{
     ${LS.get("owner",false)?`<div class="panel"><h3 class="hue4">${ic("progress")}${t("ownV")}</h3><p class="note">${t("ownVD")}</p><div class="stats" id="ownv"><p class="note">…</p></div><div class="row"><button class="btn out sm" id="ownR">${ic("refresh")}${t("ownR")}</button><button class="btn sm" id="ownH">${t("ownH")}</button></div></div>`:""}
     <div class="panel"><div class="row"><button class="btn warn" id="rst">${t("resetP")}</button></div><div id="cf"></div></div>
     <p class="note">${t("voiceCr")} <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · <a href="https://github.com/alfirdows/99-names-of-Allah/blob/main/CREDITS.md" target="_blank" rel="noopener noreferrer">${t("credL")}</a></p>
+    <p class="note">${t("textCr")}</p>
   </div></section>`;
   const showP=async()=>{const on=await persisted();const el=$("#pst");if(!el)return;el.textContent=on?t("persistOn"):t("persistOff")+" "+t("persistWhat");$("#persist").hidden=on};showP();
   if($("#ownv")){const load=async()=>{const box=$("#ownv");box.innerHTML=`<p class="note">…</p>`;

@@ -1,6 +1,9 @@
 # Credits and licences
 
 Everything not listed here is the owner's own work (see [LICENSE](LICENSE)).
+
+The text of «متن الأسماء» (`matn-al-asma.pdf`) and the memorization plan (`memorization-plan.pdf`) are by عبدالله الشملاني العنزي and are used with his permission. They are not covered by this site's licence.
+
 Each item below keeps its own licence, and its licence file is kept next to it.
 
 | What | Where | Licence |
