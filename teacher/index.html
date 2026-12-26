@@ -80,7 +80,7 @@ main{max-width:880px;margin:auto;padding:16px 20px calc(48px + env(safe-area-ins
 .priv{display:flex;gap:10px;align-items:flex-start;font-size:.8rem;color:var(--muted);background:var(--surface-2);border-radius:12px;padding:12px;margin-top:18px}
 /* attendance */
 .dayhd{display:flex;align-items:center;gap:8px;margin-bottom:12px}
-.dayhd .d{flex:1;text-align:center}.dayhd .d b{display:block;font-size:1.05rem}
+.dayhd .d{flex:1;text-align:center}.dayhd .d b{display:block;font-size:1.05rem}.dayhd .d .hij{display:block;font-size:.8rem;color:var(--muted);margin:1px 0 2px}
 .rbtn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center}
 [dir="ltr"] .rbtn.prev svg,[dir="rtl"] .rbtn.next svg{transform:scaleX(-1)}
 .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);margin:2px 0 10px}
@@ -398,6 +398,7 @@ const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${Str
 const fromIso=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
 const addDays=(s,n)=>{const d=fromIso(s);d.setDate(d.getDate()+n);return iso(d)};
 const todayIso=()=>iso(new Date());
+const fmtHij=s=>{try{return fromIso(s).toLocaleDateString(LANG==="ar"?"ar-SA-u-ca-islamic-umalqura-nu-arab":"en-US-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"})}catch(e){return""}};
 const fmtDay=s=>fromIso(s).toLocaleDateString(LANG==="ar"?"ar-SA-u-ca-gregory-nu-arab":"en-US",{weekday:"long",day:"numeric",month:"long"});
 const fmtShort=s=>fromIso(s).toLocaleDateString(LANG==="ar"?"ar-SA-u-ca-gregory-nu-arab":"en-US",{day:"numeric",month:"short"});
 const fmtTime=ts=>new Date(ts).toLocaleString(LANG==="ar"?"ar-SA-u-ca-gregory-nu-arab":"en-US",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});
@@ -572,7 +573,7 @@ function renderToday(){
   <button class="btn blk" data-act="addStu">${ic("plus")}${t("addStudent")}</button>`;
  }
  app.innerHTML=`${header(S.cls.name,t("count",list.length))}<main>
- ${clsBar()}${S.cls.gender?"":`<div class="card" style="border-color:var(--acc)"><h2>${t("clsTypeQ")}</h2><p class="mut sm" style="margin-top:0">${t("clsTypeD")}</p>${gChips(null,"data-setg")}</div>`}<div class="dayhd"><button class="rbtn prev" data-act="prev" aria-label="←">${ic("chev")}</button><div class="d"><b>${esc(fmtDay(day))}</b>${day!==todayIso()?`<button class="link sm" data-act="today">${t("goToday")}</button>`:`<span class="mut sm">${isOff(day)?t("dayOff"):t("todayL")}</span>`}</div><button class="rbtn next" data-act="next" aria-label="→">${ic("chev")}</button></div>
+ ${clsBar()}${S.cls.gender?"":`<div class="card" style="border-color:var(--acc)"><h2>${t("clsTypeQ")}</h2><p class="mut sm" style="margin-top:0">${t("clsTypeD")}</p>${gChips(null,"data-setg")}</div>`}<div class="dayhd"><button class="rbtn prev" data-act="prev" aria-label="←">${ic("chev")}</button><div class="d"><b>${esc(fmtDay(day))}</b><span class="hij">${esc(fmtHij(day))}</span>${day!==todayIso()?`<button class="link sm" data-act="today">${t("goToday")}</button>`:`<span class="mut sm">${isOff(day)?t("dayOff"):t("todayL")}</span>`}</div><button class="rbtn next" data-act="next" aria-label="→">${ic("chev")}</button></div>
  ${(S.reqs||[]).length?`<button class="flag" data-view="students" style="width:100%;border:0;text-align:start;font:inherit">${ic("users")}<b style="flex:1">${t("joinWaiting",NUM(S.reqs.length))}</b>${ic("chev")}</button>`:""}
  ${list.length?`<button class="btn blk" data-act="report" style="margin-top:10px">${ic("chart")}${t("report")}</button>`:""}
  ${body}</main>${tabbar()}`;
@@ -824,7 +825,7 @@ function renderPlan(){
   body=`${today}${list.length?`<div class="card">${rows}</div>`:`<div class="card soon"><p>${t("noStudents")}</p></div>`}${owedCard(list,day)}<p class="mut sm" style="text-align:center">${t("fairNote")}</p>`;
  }
  app.innerHTML=`${header(S.cls.name,t("planSub"))}<main>${clsBar()}
- <div class="dayhd"><button class="rbtn prev" data-act="pprev" aria-label="←">${ic("chev")}</button><div class="d"><b>${esc(fmtDay(day))}</b>${day!==todayIso()?`<button class="link sm" data-act="ptoday">${t("goToday")}</button>`:`<span class="mut sm">${t("todayL")}</span>`}</div><button class="rbtn next" data-act="pnext" aria-label="→">${ic("chev")}</button></div>
+ <div class="dayhd"><button class="rbtn prev" data-act="pprev" aria-label="←">${ic("chev")}</button><div class="d"><b>${esc(fmtDay(day))}</b><span class="hij">${esc(fmtHij(day))}</span>${day!==todayIso()?`<button class="link sm" data-act="ptoday">${t("goToday")}</button>`:`<span class="mut sm">${t("todayL")}</span>`}</div><button class="rbtn next" data-act="pnext" aria-label="→">${ic("chev")}</button></div>
  ${body}</main>`;
 }
 function owedCard(list,day){const o=list.map(s=>[s,owedLes(s,day)]).filter(([,l])=>l.length);if(!o.length)return"";
