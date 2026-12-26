@@ -42,7 +42,7 @@ Written 2026-12-02 from the shared project's memory, its finished threads, and t
 
 - **Shared-features rule:** every feature, fix or style change goes to BOTH Tuhfa and 99 Names (and every future site), in every language, without being asked twice. All text lives in the translation tables; new languages = add a block + a `data-lg` button. (Each site now lives in its own project: when a change should also go to Tuhfa, tell the owner so the Tuhfa project can do it.)
 - **Tidy, don't remove:** reorganize buttons; never remove a button or feature unless the owner explicitly asks.
-- **Bump the offline cache on every change:** `sw.js` `CACHE` (now `asma-v104`), and `run.js?v=N` in index.html whenever run.js changes. sw.js fetches navigations with `cache:"no-cache"` so phones update quickly. Tell the owner to fully close and reopen the site.
+- **Bump the offline cache on every change:** `sw.js` `CACHE` (now `asma-v108`), and `run.js?v=N` in index.html whenever run.js changes. sw.js fetches navigations with `cache:"no-cache"` so phones update quickly. Tell the owner to fully close and reopen the site.
 - Deploy: GitHub Pages from `main`, root. `.nojekyll` present. Previous threads pushed to `main` directly (rebase first). From the cloud: push via the `fastaqim/99-names-of-allah` remote URL (the `alfirdows/*` URL is refused by the proxy); github.io itself is not reachable from the cloud, so ask the owner to check on the iPhone.
 - **Visitor count:** GoatCounter (account set in `GOAT` in index.html), private, nothing shown to visitors. Automated visits never count (`navigator.webdriver`, headless/playwright/bot user agents, localhost/file). Private Visits panel in Settings, unlocked per device by an owner hash link (see code). Needs "Allow adding visitor counts" ticked in GoatCounter.
 - **LICENSE:** all rights reserved (commit `8521e54`), shared publicly only so the site runs.
@@ -89,7 +89,7 @@ Accounts are allowed ONLY here (and the optional personal account); the study pa
 - **Wording:** sisters' classes use feminine Arabic, brothers' masculine (overrides neutral wording inside the portal only). Students must not feel they "create an account": the door says Join a class (code + name).
 - **Privacy:** row-level security (teacher sees own classes; student sees only own record), no voice recordings stored, short privacy note. Under-13: a parent signs up for the child (first name only, consent checkbox, teacher sees "registered by parent"). Not legal advice; teacher approval is the gate.
 - **Fairness** is the owner's top priority: one fixed scoring rule shown to teachers, same score = same place, accommodated students scored against their own plan.
-- **Optional personal account** (Learning on your own → "Save progress to an account"): syncs `asma1.*` progress (not portal data, never recordings) between phones; asks "which progress to keep?" on conflict. Tuhfa doesn't have this yet.
+- **Optional personal account** (Learning on your own → "Save progress to an account"): syncs `asma1.*` progress (not portal data, never recordings) between phones; asks "which progress to keep?" on conflict. Runs on Firebase, separate from the portal (section 10).
 - Testing note: the cloud can't reach supabase.co or github.io; the UI was tested with Playwright + an in-memory mock, database rules by SQL. Supabase MCP writes with DELETE/UPDATE need the owner's live approval (times out after 60s).
 - Not built yet (planned stage 3): live marking (tap a word: wrong/missed/letter/tashkeel/repeated/hint), scores, daily top 3, leaderboard, download mistakes. Google sign-in was wanted but not enabled.
 
@@ -113,4 +113,15 @@ Accounts are allowed ONLY here (and the optional personal account); the study pa
 3. 20 names without al-Sa'di meanings need another scholar's quote (al-Badr / al-Jalil / Ibn Uthaymeen).
 4. Portal: Supabase Auth Site URL/redirect to the teacher URL (else emails point to localhost); Google sign-in; owner-approved clean-up of 2 test users; stage 3 marking.
 
-Suggested (owner has NOT asked; label as suggested and wait for a yes): same personal account and backup on Tuhfa; replace AI English with a published sourced translation when one exists.
+Suggested (owner has NOT asked; label as suggested and wait for a yes): backup on Tuhfa; replace AI English with a published sourced translation when one exists.
+
+## 10. Optional account (Firebase, since 2026-12-26)
+
+- Strictly opt-in. The site works fully without it, and nothing contacts Google until someone opens an account. Free Spark plan, no card.
+- One Firebase project serves Tuhfa and 99 Names. Each site has its own sign-in on the phone and its own Firestore collection (`tuhfa_sync`, `asma_sync`), one document per person: `data`, `rev`, `at`.
+- `cloud.js` (talks to Firebase) is IDENTICAL in both repos, like run.js: change both and bump `cloud.js?v=N`. `account.js` holds the screens. The three public values in `CFG` at the top come from the Firebase console; while they are empty the account doors stay hidden.
+- `firestore.rules` is what must be published in the console (own document only, fixed fields, size limit). It is the only thing protecting the data, so test any change with the Firestore emulator.
+- Google sign-in is a full-page trip to Google and back with scope `openid email`, so Google never sends a name or photo. The two site addresses must be listed as redirect URIs on the "Web client (auto created by Google Service)". Don't switch to Firebase's pop-up or redirect: the first asks for the profile, the second fails in iPhone Safari outside Firebase Hosting.
+- "Delete my account" asks for the password (or Google) again, then erases both sites' copies and the account.
+- `vendor/firebase-13.5.1.js` is built from the official npm package (Apache 2.0); the exact parts are listed at the top of cloud.js.
+- No "forgot password" screen yet (suggested).
