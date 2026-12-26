@@ -1220,6 +1220,7 @@ const TX={
  mistakes:["Recitation review","مراجعة التسميع"],misSub:["First how much was recited correctly, then the words to review. If the website misheard you, tap the bin to delete it.","يظهر أولًا ما سُمِّع صحيحًا، ثم الكلمات التي تحتاج مراجعة. إن أخطأ الموقع في سماعك فاضغط سلة المهملات لحذفه."],
  noMis:["No mistakes saved yet.","لا توجد أخطاء محفوظة بعد."],clearMis:["Delete all mistakes","احذف كل الأخطاء"],clearMisQ:["Delete all saved mistakes for this learner?","هل تريد حذف كل الأخطاء المحفوظة لهذا المتعلّم؟"],
  misDel:["Delete this mistake (misheard)","احذف هذا الخطأ (سماع خاطئ)"],misDone:["Mistake deleted","حُذف الخطأ"],practiceL:["Practice this lesson","تدرّب على هذا الدرس"],
+ pdfB:["Download the book (PDF)","حمّل الكتاب (PDF)"],pdfD:["The original book متن الأسماء by عبدالله الشملاني العنزي, shared with his permission.","الكتاب الأصلي «متن الأسماء» لعبدالله الشملاني العنزي، يُنشر بإذنه."],planPdfB:["Memorization plan (PDF)","خطة الحفظ (PDF)"],planPdfD:["The weekly plan: what to memorize and review each day, and the Saturday سرد.","الخطة الأسبوعية: نصاب الحفظ والمراجعة لكل يوم، ويوم السرد."],
  hideWords:["Hide words","إخفاء الكلمات"],misBtn:["Review","مراجعة"],playMine:["Play my recitation here","استمع لتسميعك هنا"],noRecHere:["No recording was saved for this one.","لم يُحفظ تسجيل لهذا."],hearQ:["Hear the verse on Quran.com","استمع إلى الآية في Quran.com"],hearFix:["Hear it read correctly","استمع إلى القراءة الصحيحة"],fixOff:["Couldn't load the audio. Check the internet and try again.","تعذّر تحميل الصوت. تحقّق من الاتصال بالإنترنت وحاول مرة أخرى."],iosNoRec:["On iPhone, the site can't record your voice while it is listening to you, so there is no recording of you here. Tap the speaker to hear the correct reading.","على الآيفون لا يستطيع الموقع تسجيل صوتك وهو يستمع إليك، لذلك لا يوجد تسجيل لك هنا. اضغط على السماعة لسماع القراءة الصحيحة."],
  closeL:["Close","إغلاق"],readDone:["You reached the end. Well done!","تمّ الوصول إلى النهاية. ممتاز!"],listenL:["Listening","أستمع"],
  pause:["Pause","إيقاف مؤقت"],resume:["Continue","متابعة"],paused:["Paused. Tap ▶ to carry on from where you stopped.","متوقف مؤقتًا. اضغط ▶ لتكمل من حيث توقفت."],following:["Following you from here","أتابعك من هنا"],
@@ -1413,6 +1414,8 @@ V.home=el=>{setTimeout(fitHadith,0);document.fonts&&document.fonts.ready.then(fi
     </div></div></section>
   <section class="sec"><div class="wrap narrow"><div class="head"><h2>${t("about")}</h2></div>
     <div class="prose"><p>${esc(t("aboutP"))}</p></div>
+    <div class="panel pdfp hue6"><div><b>${ic("book")}${t("pdfB")}</b><p class="note">${t("pdfD")}</p></div><a class="btn pri" href="matn-al-asma.pdf" download="متن-الأسماء.pdf">${ic("save")}${t("pdfB")}</a></div>
+    <div class="panel pdfp hue3"><div><b>${ic("book")}${t("planPdfB")}</b><p class="note">${t("planPdfD")}</p></div><a class="btn pri" href="memorization-plan.pdf" download="خطة-حفظ-أسماء-الله-الحسنى.pdf">${ic("save")}${t("planPdfB")}</a></div>
     <h3 style="margin:8px 0">${t("sources")}</h3>
     <ul class="refs" lang="ar" dir="rtl"><li>تفسير أسماء الله الحسنى، عبد الرحمن بن ناصر السعدي (ت ١٣٧٦هـ)</li><li>فقه الأسماء الحسنى، الشيخ عبد الرزاق بن عبد المحسن البدر، الطبعة الأولى ١٤٢٩هـ</li><li>شروحات الشيخ ابن عثيمين رحمه الله</li><li>مختصر ولله الأسماء الحسنى، عبد العزيز ناصر الجليل</li></ul>
   </div></section>`;
