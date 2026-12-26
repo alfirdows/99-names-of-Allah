@@ -89,7 +89,7 @@ Accounts are allowed ONLY here (and the optional personal account); the study pa
 - **Wording:** sisters' classes use feminine Arabic, brothers' masculine (overrides neutral wording inside the portal only). Students must not feel they "create an account": the door says Join a class (code + name).
 - **Privacy:** row-level security (teacher sees own classes; student sees only own record), no voice recordings stored, short privacy note. Under-13: a parent signs up for the child (first name only, consent checkbox, teacher sees "registered by parent"). Not legal advice; teacher approval is the gate.
 - **Fairness** is the owner's top priority: one fixed scoring rule shown to teachers, same score = same place, accommodated students scored against their own plan.
-- **Optional personal account** (Learning on your own → "Save progress to an account"): syncs `asma1.*` progress (not portal data, never recordings) between phones; asks "which progress to keep?" on conflict. Tuhfa doesn't have this yet.
+- **Optional personal account = the one Alfirdows account** (26 Dec 2026): sign-in happens on `https://alfirdows.github.io/account/`; `account.js` only connects this site to `/account/alfirdows-account.js` (repo `alfirdows.github.io`), which saves `asma1.*` progress (not portal data, never recordings) and asks "which progress to keep?" on conflict. Same account on Tuhfa, Itqaan and Fastaqim. The `/teacher/` portal keeps its own separate accounts and database.
 - Testing note: the cloud can't reach supabase.co or github.io; the UI was tested with Playwright + an in-memory mock, database rules by SQL. Supabase MCP writes with DELETE/UPDATE need the owner's live approval (times out after 60s).
 - Not built yet (planned stage 3): live marking (tap a word: wrong/missed/letter/tashkeel/repeated/hint), scores, daily top 3, leaderboard, download mistakes. Google sign-in was wanted but not enabled.
 
@@ -113,4 +113,4 @@ Accounts are allowed ONLY here (and the optional personal account); the study pa
 3. 20 names without al-Sa'di meanings need another scholar's quote (al-Badr / al-Jalil / Ibn Uthaymeen).
 4. Portal: Supabase Auth Site URL/redirect to the teacher URL (else emails point to localhost); Google sign-in; owner-approved clean-up of 2 test users; stage 3 marking.
 
-Suggested (owner has NOT asked; label as suggested and wait for a yes): same personal account and backup on Tuhfa; replace AI English with a published sourced translation when one exists.
+Suggested (owner has NOT asked; label as suggested and wait for a yes): replace AI English with a published sourced translation when one exists.
