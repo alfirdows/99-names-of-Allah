@@ -13,6 +13,7 @@
 <script>try{var th=JSON.parse(localStorage.getItem("asma1.theme"));if(th==="light"||th==="dark")document.documentElement.dataset.theme=th}catch(e){}</script>
 <style>
 /* Teacher portal (Stage 1: accounts + attendance). Same family as the main site: white, one green accent, Plex Arabic interface. */
+@font-face{font-family:"Naskh";src:url(../fonts/NotoNaskhArabic-var.woff2) format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:"Plex Arabic";src:url(../fonts/IBMPlexSansArabic-Regular.woff) format("woff");font-weight:400;font-display:swap}
 @font-face{font-family:"Plex Arabic";src:url(../fonts/IBMPlexSansArabic-SemiBold.woff) format("woff");font-weight:500 600;font-display:swap}
 @font-face{font-family:"Plex Arabic";src:url(../fonts/IBMPlexSansArabic-Bold.woff) format("woff");font-weight:700 900;font-display:swap}
@@ -225,6 +226,41 @@ html[dir="rtl"] .ps-bar i{transform-origin:right}html[dir="ltr"] .ps-bar i{trans
 .ps-leg.pl2 span:nth-child(1) svg{color:var(--ok)}.ps-leg.pl2 span:nth-child(2) svg{color:var(--mid)}.ps-leg.pl2 span:nth-child(3) svg{color:var(--bad)}.ps-leg.pl2 span:nth-child(4) svg{color:var(--mis)}
 .ponly{display:none}
 @media print{.tabs,.noprint,.tb,nav{display:none!important}.seg.s4 button:not([aria-pressed="true"]){display:none}.seg.s4{width:auto!important;display:inline-grid;grid-template-columns:auto!important;background:none;border:0;padding:0}.seg.s4 button{flex-direction:row;min-height:0;padding:2px 10px}.les{break-inside:avoid}.ponly{display:block;margin-bottom:10px;font-size:12pt}.ps-bar i{animation:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.psum{margin-bottom:14px!important}}
+/* تسميع sheet */
+.tsm-head{position:sticky;top:-10px;background:var(--surface);z-index:3;padding:4px 0 8px;border-bottom:1px solid var(--line);margin:0 -18px;padding-inline:18px}
+.tsm-top{display:flex;align-items:center;gap:12px;padding:2px 0 8px}
+.tsm-top>div:first-child{flex:1;min-width:0}
+.tsm-sc{text-align:center;min-width:92px;padding:6px 10px;border-radius:14px;background:var(--surface-2)}
+.tsm-sc b{display:block;font-size:1.35rem;font-variant-numeric:tabular-nums}
+.tsm-sc .gr{font-size:.78rem;font-weight:700}
+.gr.gr10{color:var(--ok)}.gr.gr8{color:var(--acc)}.gr.gr6{color:var(--warn)}.gr.gr0{color:var(--bad)}
+.tsm-tools{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.tool{min-height:40px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);font:inherit;font-weight:700;font-size:.9rem;color:var(--ink)}
+.tool[aria-pressed="true"]{color:#fff}
+.tool.r[aria-pressed="true"]{background:var(--bad);border-color:var(--bad)}.tool.m[aria-pressed="true"]{background:var(--muted);border-color:var(--muted)}
+.tool.o[aria-pressed="true"]{background:#c26a00;border-color:#c26a00}.tool.b[aria-pressed="true"]{background:var(--ex);border-color:var(--ex)}
+.tool.r{color:var(--bad)}.tool.o{color:#c26a00}.tool.b{color:var(--ex)}
+.tsm-tools .tool[aria-pressed="true"]{color:#fff}
+.tl{border:1px solid var(--line);border-radius:14px;padding:8px 12px;margin:0 0 8px}
+.tl summary{cursor:pointer;display:flex;align-items:center;gap:8px;font-weight:700;list-style:none}
+.tl summary::-webkit-details-marker{display:none}
+.tt{font-family:"Naskh",serif;font-size:1.32rem;line-height:2.15;direction:rtl;text-align:right}
+.tt p{margin:6px 0}.tt .tn .tw{font-weight:700;color:var(--acc);font-size:1.4rem}.tt .te{font-size:1.12rem}
+.tk{display:inline-block;font-family:"Plex Arabic",system-ui,sans-serif;font-size:.7rem;font-weight:700;color:var(--muted);background:var(--surface-2);border-radius:8px;padding:0 7px;margin-inline-end:6px;vertical-align:middle;line-height:1.7}
+.tw{all:unset;cursor:pointer;border-radius:7px;padding:0 2px;-webkit-tap-highlight-color:transparent;transition:background .12s}
+.tw:focus-visible{outline:2px solid var(--acc)}
+.tw.r{color:var(--bad);background:var(--bad-soft);text-decoration:underline wavy var(--bad) 1.5px;text-underline-offset:6px}
+.tw.m{color:var(--muted);outline:1.5px dashed var(--muted);outline-offset:-1px;opacity:.85}
+.tw.o{color:#c26a00;background:#fff1de;text-decoration:underline dotted #c26a00 2px;text-underline-offset:6px}
+.tw.b{color:var(--ex);background:var(--ex-soft);text-decoration:underline var(--ex) 1.5px;text-underline-offset:6px}
+.tsm-rule{border-inline-start:3px solid var(--line);padding-inline-start:10px}
+.tsm-act{position:sticky;bottom:-18px;background:var(--surface);padding:10px 0 4px}
+.qrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.tsm .seg.qv{grid-template-columns:1fr 1fr;width:150px;flex:0 0 150px}.seg.qv button{min-height:36px;padding:0 8px}
+.seg.qv button.g[aria-pressed="true"]{color:var(--ok)}.seg.qv button.r[aria-pressed="true"]{color:var(--bad)}
+.scc{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:26px;border-radius:13px;font-weight:700;font-size:.85rem;padding:0 8px;background:var(--surface-2)}
+.scc.gr10{background:var(--ok-soft);color:var(--ok)}.scc.gr8{background:var(--acc-soft);color:var(--acc)}.scc.gr6{background:var(--warn-soft);color:var(--warn)}.scc.gr0{background:var(--bad-soft);color:var(--bad)}
+.tsmb{display:inline-flex;align-items:center;gap:4px;min-height:30px;padding:0 10px;border-radius:15px;border:1.5px solid var(--acc);color:var(--acc);background:var(--surface);font:inherit;font-weight:700;font-size:.8rem;cursor:pointer}
+[data-theme="dark"] .tw.o{background:#3a2a12}
 </style>
 </head>
 <body>
@@ -612,7 +648,7 @@ function renderStudent(){
   <div class="card"><div class="cal">${cells}</div><div class="legend" style="margin:12px 0 0"><span><i class="lg p"></i>${t("present")}</span><span><i class="lg a"></i>${t("absent")}</span><span><i class="lg e"></i>${t("excused")}</span></div></div>
   <div class="card"><h2>${t("attSummary")}</h2>${recent.length?recent.map(([d,v])=>`<div class="li" style="padding:8px 0"><div class="tx">${esc(fmtDay(d))}</div>${stBadge(v)}</div>`).join(""):`<p class="mut">${t("notMarked")}</p>`}</div>`;
  }else{
-  if(S.stuTab==="hifz"||S.stuTab==="review")body=`<div class="ponly"><b>${esc(s.name)}</b> · ${esc(S.cls.name)} · ${t(S.stuTab==="hifz"?"tabHifz":"tabReview")} · ${esc(fmtDay(todayIso()))}</div>${S.stuTab==="hifz"?hifzTab(s):reviewTab(s)}<div class="row2"><button class="btn" data-act="print" style="flex:1">${ic("dl")}${t("psPrint")}</button></div>`;else{
+  if(S.stuTab==="scores")body=scoresTab(s);else if(S.stuTab==="hifz"||S.stuTab==="review")body=`<div class="ponly"><b>${esc(s.name)}</b> · ${esc(S.cls.name)} · ${t(S.stuTab==="hifz"?"tabHifz":"tabReview")} · ${esc(fmtDay(todayIso()))}</div>${S.stuTab==="hifz"?hifzTab(s):reviewTab(s)}<div class="row2"><button class="btn" data-act="print" style="flex:1">${ic("dl")}${t("psPrint")}</button></div>`;else{
   const msg={scores:"soonScores",awards:"soonAwards"}[S.stuTab];const icn={hifz:"book",review:"undo",scores:"chart",awards:"star"}[S.stuTab];
   body=`<div class="card soon"><div class="ic">${ic(icn)}</div><p class="mut" style="margin:0">${t(msg)}</p></div>`;}
  }
@@ -775,8 +811,8 @@ function renderPlan(){
   const rows=list.map(s=>{const sp=stuPlan(s,e);const a=S.att[s.id]?.[day];const owed=owedLes(s,day).length;const rv=S.rev[s.id]?.[day+"|"+kind];const rnd=(s.review_style==="random"&&kind==="review")||kind==="sard";const picks=(S.picks?.[s.id+"|"+day])||rv?.picked;
    const hzDayMatch=sp.t==="hifz"&&sp.h!=null?hifzOf(s.id,sp.h)?.status:null;
    return `<div class="pst"><div class="pst-h"><div class="av">${esc(initials(s.name))}</div><button class="nm" data-stu="${s.id}" data-stab2="hifz">${esc(s.name)}${a&&a!=="present"?`<small class="mut">${t(a)}</small>`:""}</button>${owed?`<span class="pill owe" title="${t("owedT")}">${t("owedN",NUM(owed))}</span>`:""}${s.pace==="own"?`<span class="pill">${t("paceOwn")}</span>`:""}</div>
-    ${sp.t==="hifz"?(sp.h==null?`<div class="mut sm">${t("allDone")}</div>`:`<div class="pr"><div class="pr-l">${t("tabHifz")}<small>${s.pace==="own"&&sp.h!==e.h?esc(LES[sp.h].join("، ")):lesTitle(sp.h)}</small></div>${pSeg(`data-hz="${s.id}" data-les="${sp.h}"`,hzDayMatch,fut)}</div>`):""}
-    ${(sp.r||[]).length||kind==="sard"?`<div class="pr"><div class="pr-l">${kind==="sard"?t("sard"):t("tabReview")}${rnd?`<small>${picks?(S.picksQ?.[s.id+"|"+day]?`<button class="link sm" data-pickv="${s.id}" style="min-height:0;padding:0;text-align:start">${esc(picks.join("، "))}</button>`:esc(picks.join("، "))):`<button class="link sm" data-pick="${s.id}" style="min-height:0;padding:0">${t("pickBtn")}</button>`}</small>`:""}</div>${pSeg(`data-rv="${s.id}" data-kind="${kind}"`,rv?.status,fut)}</div>`:""}
+    ${sp.t==="hifz"?(sp.h==null?`<div class="mut sm">${t("allDone")}</div>`:`<div class="pr"><div class="pr-l">${t("tabHifz")}<small>${s.pace==="own"&&sp.h!==e.h?esc(LES[sp.h].join("، ")):lesTitle(sp.h)}</small>${fut?"":`<button class="tsmb" data-tsm="${s.id}" data-kind="hifz" data-les="${sp.h}">${ic("check")}${t("tsm")}</button>`}${scChip(hifzOf(s.id,sp.h))}</div>${pSeg(`data-hz="${s.id}" data-les="${sp.h}"`,hzDayMatch,fut)}</div>`):""}
+    ${(sp.r||[]).length||kind==="sard"?`<div class="pr"><div class="pr-l">${kind==="sard"?t("sard"):t("tabReview")}${rnd?`<small>${picks?(S.picksQ?.[s.id+"|"+day]?`<button class="link sm" data-pickv="${s.id}" style="min-height:0;padding:0;text-align:start">${esc(picks.join("، "))}</button>`:esc(picks.join("، "))):`<button class="link sm" data-pick="${s.id}" style="min-height:0;padding:0">${t("pickBtn")}</button>`}</small>`:""}${fut?"":`<button class="tsmb" data-tsm="${s.id}" data-kind="${kind}">${ic("check")}${t("tsm")}</button>`}${scChip(rv)}</div>${pSeg(`data-rv="${s.id}" data-kind="${kind}"`,rv?.status,fut)}</div>`:""}
    </div>`}).join("");
   body=`${today}${list.length?`<div class="card">${rows}</div>`:`<div class="card soon"><p>${t("noStudents")}</p></div>`}${owedCard(list,day)}<p class="mut sm" style="text-align:center">${t("fairNote")}</p>`;
  }
@@ -825,6 +861,67 @@ async function pickSheet(s){const e=stuPlan(s,planEntry(S.cls,S.day));await load
   el.querySelector("[data-y]").onclick=()=>{(S.picks??={})[s.id+"|"+S.day]=qNames(qs);(S.picksQ??={})[s.id+"|"+S.day]=qs;close();render()}})}
 function planStartSheet(){const v=S.cls.plan_start||todayIso();sheet(`<h2>${t("planStartT")}</h2><p class="mut sm" style="margin-top:0">${t("planStartD")}</p><form id="fps"><div class="fld"><input class="inp" type="date" id="psd" value="${v}" required></div><p class="mut sm" id="psn"></p><div class="row2"><button class="btn pri" style="flex:1">${t("save")}</button><button type="button" class="btn" data-x>${t("cancel")}</button></div></form>`,(el,close)=>{el.querySelector("[data-x]").onclick=close;const i=el.querySelector("#psd");const note=()=>{if(!i.value)return;el.querySelector("#psn").textContent=t("planStartsOn",fmtDay(i.value))};i.oninput=note;note();
  el.querySelector("#fps").onsubmit=async e=>{e.preventDefault();if(!i.value)return;close();await saveClass({plan_start:i.value});S.view="plan";render()}})}
+/* ---------- تسميع: the teacher listens, taps each slip on the text, and the grade is worked out by one fixed rule ---------- */
+Object.assign(TX.ar,{tsm:"تسميع",tsmT:n=>`تسميع ${n}`,tsmTool:"اختر نوع الملاحظة ثم المس الكلمة",mkX:"خطأ",mkM:"سقط",mkH:"حركة",mkP:"تلقين",tsmScore:"الدرجة",tsmOf:"من ١٠",tsmRule:"قاعدة ثابتة للجميع: تبدأ الدرجة من ١٠. كل خطأ أو سقط أو تلقين يُنقص درجة، وكل خطأ في حركة يُنقص نصف درجة. الدليل اختياري: ما لم يُقرأ لا يُحسب.",tsmSave:"حفظ التسميع",tsmClear:"مسح العلامات",tsmSaved:"حُفظ التسميع",tsmNote:"ملاحظة (اختياري)",tsmEv:"الدليل",tsmM:"المعنى",tsmQs:"أسئلة المراجعة",tsmQok:"صحيح",tsmQno:"خطأ",tsmStatus:"النتيجة",tsmAuto:"تُختار تلقائيًا من الدرجة، ويمكنك تغييرها.",tsmNone:"لا علامات بعد. المس أي كلمة أخطأ فيها.",tsmPickFirst:"يظهر نص المراجعة كاملًا.",tsmMkQ:"اختيار أسئلة",gr10:"ممتاز",gr8:"جيد جدًا",gr6:"جيد",gr0:"يُعاد",scNone:"لا درجات بعد. افتح «الحفظ» واضغط «تسميع» عند اسم الطالب.",scAvg:"المتوسط",scCount:n=>`${n} تسميع`,scList:"سجل الدرجات",sard:"السرد"});
+Object.assign(TX.en,{tsm:"Listen & mark",tsmT:n=>`Listen to ${n}`,tsmTool:"Pick a mark, then tap the word",mkX:"Wrong",mkM:"Left out",mkH:"Haraka",mkP:"Prompted",tsmScore:"Score",tsmOf:"out of 10",tsmRule:"One fixed rule for everyone: the score starts at 10. Each wrong word, left-out word or prompt takes off 1; each haraka slip takes off ½. The daleel is optional: anything not read is never counted.",tsmSave:"Save",tsmClear:"Clear marks",tsmSaved:"Saved",tsmNote:"Note (optional)",tsmEv:"Daleel",tsmM:"Meaning",tsmQs:"Review questions",tsmQok:"Right",tsmQno:"Wrong",tsmStatus:"Result",tsmAuto:"Chosen from the score; you can change it.",tsmNone:"No marks yet. Tap any word they got wrong.",tsmPickFirst:"The whole review text is shown.",tsmMkQ:"Pick questions",gr10:"Excellent",gr8:"Very good",gr6:"Good",gr0:"Needs again",scNone:"No scores yet. Open Hifz and tap “Listen & mark” by a name.",scAvg:"Average",scCount:n=>`${n} recitations`,scList:"Score history"});
+const MK={x:{c:"r",d:1,l:"mkX"},m:{c:"m",d:1,l:"mkM"},h:{c:"o",d:.5,l:"mkH"},p:{c:"b",d:1,l:"mkP"}};
+let MATN=null;async function loadMatn(){if(MATN)return MATN;try{const r=await fetch("matn.json",{cache:"no-cache"});MATN=await r.json()}catch(_){MATN={l:[],ch:CHL}}return MATN}
+const tsmScore=mk=>{let d=0;for(const v of Object.values(mk?.w||{}))d+=MK[v]?.d||0;for(const v of Object.values(mk?.q||{}))if(v===0)d+=1;return Math.max(0,Math.round((10-d)*2)/2)};
+const tsmCount=mk=>Object.keys(mk?.w||{}).length+Object.values(mk?.q||{}).filter(v=>v===0).length;
+const tsmStatus=mk=>!tsmCount(mk)?"done":tsmScore(mk)>=6?"partial":"wrong";
+const grade=s=>s>=9.5?"gr10":s>=8?"gr8":s>=6?"gr6":"gr0";
+const SCN=s=>LANG==="ar"?NUM(String(s).replace(".5","")+"")+(String(s).includes(".5")?"½":""):String(s).replace(".5","½");
+/* lessons (main-site numbering) of one plan portion, or of the picked names */
+const portionLes=k=>{const[a,b]=(MATN?.ch||CHL)[k];return rg(a,b)};
+function revLes(items,picks){const all=[...new Set(items.map(itLes))].sort((a,b)=>a-b).flatMap(portionLes);
+ if(!picks||!picks.length)return all;const want=new Set(picks.map(nzA));return all.filter(i=>(MATN.l[i]?.n||[]).some(n=>want.has(nzA(n))))}
+function tsmText(lessons,mk){const w=(id,txt)=>txt.split(/\s+/).filter(Boolean).map((x,j)=>{const k=id+"-"+j,v=mk.w[k];return `<button type="button" class="tw${v?" "+MK[v].c:""}" data-w="${k}">${esc(x)}</button>`}).join(" ");
+ return lessons.map((i,n)=>{const L=MATN.l[i];if(!L)return"";const open=lessons.length<=3||n===0;
+  return `<details class="tl"${open?" open":""}><summary>${namesHtml(L.n.map(x=>x))}</summary>
+  <div class="tt" lang="ar"><p class="tn">${w(i+"-n",L.n.join(" "))}</p>${L.ev.map((e,j)=>`<p class="te"><span class="tk">${t("tsmEv")}</span>${w(i+"-e"+j,e[0])} <small class="mut">(${esc(e[1])})</small></p>`).join("")}${L.m.map((m,j)=>`<p class="tm"><span class="tk">${t("tsmM")}</span>${w(i+"-m"+j,m)}</p>`).join("")}</div></details>`}).join("")}
+/* kind: "hifz" (les = portion index) or "review"/"sard" (day) */
+async function tsmSheet(s,kind,les){await loadMatn();await loadMean();const day=S.day;
+ const e=stuPlan(s,planEntry(S.cls,day));const isH=kind==="hifz";const key=day+"|"+kind;
+ const cur=isH?hifzOf(s.id,les):S.rev?.[s.id]?.[key];
+ const picks=isH?null:(S.picks?.[s.id+"|"+day]||cur?.picked||null);const qs=isH?null:(S.picksQ?.[s.id+"|"+day]||cur?.marks?.qs||null);
+ const lessons=isH?portionLes(les):revLes(e?.r||[],picks);
+ const mk={w:{...(cur?.marks?.w||{})},q:qs&&cur?.marks?.qs&&JSON.stringify(cur.marks.qs)===JSON.stringify(qs)?{...(cur.marks.q||{})}:{}};let tool="x",stOver=null;
+ const title=isH?`${t("tabHifz")} · ${lesTitle(les)}`:(kind==="sard"?t("sard"):t("tabReview"));
+ sheet(`<div class="tsm"><div class="tsm-head"><div class="tsm-top"><div><b>${esc(s.name)}</b><div class="mut sm">${esc(title)}</div></div><div class="tsm-sc" aria-live="polite"><b id="tsc"></b><span id="tgr"></span></div></div>
+  <div class="tsm-tools" role="radiogroup" aria-label="${t("tsmTool")}">${Object.entries(MK).map(([k,v])=>`<button type="button" class="tool ${v.c}" data-tool="${k}" aria-pressed="${k===tool}">${t(v.l)}</button>`).join("")}</div></div>
+  <p class="mut sm" style="margin:6px 0 8px">${t("tsmTool")}</p>
+  ${!isH&&!qs?`<div class="row2" style="margin:0 0 8px;align-items:center"><span class="mut sm" style="flex:1">${picks?"":t("tsmPickFirst")}</span><button class="btn sm pri" data-mkq>${t("tsmMkQ")}</button></div>`:""}
+  ${qs?`<div class="card tsm-q"><h2>${t("tsmQs")}</h2><ol class="qz">${qs.map((q,i)=>`<li${q.k!=="name"?' class="hard"':""}><div class="qrow"><div style="flex:1">${q.k==="name"?`<span class="qk">${t("qSay")}</span><b class="qa">${esc(q.a.join("، "))}</b>`:`<span class="qk">${q.k==="which"?t("qWhich"):t("qFinish")}</span><p class="qm" lang="ar">${esc(q.m)}</p><details><summary>${t("qShow")}</summary><b class="qa">${esc(q.a.join("، "))}</b></details>`}</div><div class="seg qv"><button type="button" class="g" data-q="${i}" data-v="1" aria-pressed="${mk.q[i]===1}">${t("tsmQok")}</button><button type="button" class="r" data-q="${i}" data-v="0" aria-pressed="${mk.q[i]===0}">${t("tsmQno")}</button></div></div></li>`).join("")}</ol></div>`:""}
+  <div class="tsm-txt">${tsmText(lessons,mk)}</div>
+  <p class="mut sm tsm-rule">${t("tsmRule")}</p>
+  <div class="fld"><label>${t("tsmStatus")}</label><div id="tst"></div><span class="mut sm">${t("tsmAuto")}</span></div>
+  <div class="fld"><label for="tnote">${t("tsmNote")}</label><textarea class="inp" id="tnote" rows="2" maxlength="500">${esc(cur?.note||"")}</textarea></div>
+  <div class="row2 tsm-act"><button class="btn pri" style="flex:1" data-y>${ic("check")}${t("tsmSave")}</button><button class="btn" data-clr>${t("tsmClear")}</button><button class="btn" data-x>${t("cancel")}</button></div></div>`,(el,close)=>{
+  const upd=()=>{const sc=tsmScore(mk);el.querySelector("#tsc").textContent=SCN(sc)+" / "+NUM(10);const g=el.querySelector("#tgr");g.textContent=tsmCount(mk)?t(grade(sc)):t("gr10");g.className="gr "+grade(sc);
+   const st=stOver||tsmStatus(mk);el.querySelector("#tst").innerHTML=pSeg('data-tps="1"',st);el.querySelectorAll("[data-tps]").forEach(b=>b.onclick=()=>{stOver=b.dataset.ps;upd()})};
+  upd();
+  el.querySelectorAll("[data-tool]").forEach(b=>b.onclick=()=>{tool=b.dataset.tool;el.querySelectorAll("[data-tool]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+  el.querySelector(".tsm-txt").addEventListener("click",ev=>{const b=ev.target.closest("[data-w]");if(!b)return;ev.preventDefault();const k=b.dataset.w;
+   if(mk.w[k]===tool)delete mk.w[k];else mk.w[k]=tool;b.className="tw"+(mk.w[k]?" "+MK[mk.w[k]].c:"");stOver=null;upd();try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}});
+  el.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{const i=b.dataset.q,v=+b.dataset.v;if(mk.q[i]===v)delete mk.q[i];else mk.q[i]=v;el.querySelectorAll(`[data-q="${i}"]`).forEach(x=>x.setAttribute("aria-pressed",mk.q[i]===+x.dataset.v));stOver=null;upd()});
+  el.querySelector("[data-clr]").onclick=()=>{mk.w={};mk.q={};stOver=null;el.querySelectorAll(".tw").forEach(x=>x.className="tw");el.querySelectorAll("[data-q]").forEach(x=>x.setAttribute("aria-pressed","false"));upd()};
+  el.querySelector("[data-x]").onclick=close;
+  const mq=el.querySelector("[data-mkq]");if(mq)mq.onclick=()=>{const qq=pickQs(s,e);(S.picks??={})[s.id+"|"+day]=qNames(qq);(S.picksQ??={})[s.id+"|"+day]=qq;close();tsmSheet(s,kind,les)};
+  el.querySelector("[data-y]").onclick=async()=>{const btn=el.querySelector("[data-y]");btn.disabled=true;const status=stOver||tsmStatus(mk),score=tsmScore(mk),note=el.querySelector("#tnote").value.trim()||null;
+   const marks={w:mk.w,q:mk.q,les:lessons,qs:qs||undefined};const now=new Date().toISOString();
+   try{if(isH){const r=await q(sb.from("hifz").upsert({student_id:s.id,lesson:les,status,day,note,marks,score,updated_at:now},{onConflict:"student_id,lesson"}).select().single());(S.hifz[s.id]??={})[les]=r}
+    else{const r=await q(sb.from("review").upsert({student_id:s.id,day,kind,status,picked:picks,note,marks,score,updated_at:now},{onConflict:"student_id,day,kind"}).select().single());(S.rev[s.id]??={})[key]=r}
+    close();render();toast(`${t("tsmSaved")} · ${s.name} · ${SCN(score)}/${NUM(10)}`)}catch(err){toast(errText(err))}finally{btn.disabled=false}};
+ })}
+const scChip=r=>r&&r.score!=null?`<span class="scc ${grade(r.score)}">${SCN(r.score)}</span>`:"";
+function scoresTab(s){const rows=[...Object.values(S.hifz?.[s.id]||{}).filter(h=>h.score!=null).map(h=>({day:h.day,lab:`${t("tabHifz")} · ${lesTitle(h.lesson)}`,score:h.score,status:h.status,n:tsmCount(h.marks)})),
+ ...Object.values(S.rev?.[s.id]||{}).filter(r=>r.score!=null).map(r=>({day:r.day,lab:r.kind==="sard"?t("sard"):t("tabReview"),score:r.score,status:r.status,n:tsmCount(r.marks)}))].sort((a,b)=>(b.day||"").localeCompare(a.day||""));
+ if(!rows.length)return `<div class="card soon"><div class="ic">${ic("chart")}</div><p class="mut" style="margin:0">${t("scNone")}</p></div>`;
+ const avg=Math.round(rows.reduce((a,r)=>a+r.score,0)/rows.length*10)/10;
+ return `<div class="sum" style="grid-template-columns:repeat(2,1fr)"><div class="p"><b>${NUM(avg)}</b><span>${t("scAvg")} · ${t("tsmOf")}</span></div><div><b>${NUM(rows.length)}</b><span>${t("scCount","")}</span></div></div>
+ <div class="card"><h2>${t("scList")}</h2>${rows.map(r=>`<div class="li"><div class="tx"><b>${esc(r.lab)}</b><div class="mut sm">${esc(r.day?fmtDay(r.day):"")}</div></div>${pBadge(r.status)}<span class="scc ${grade(r.score)}">${SCN(r.score)}</span></div>`).join("")}<p class="mut sm" style="margin:10px 0 0">${t("tsmRule")}</p></div>`}
+document.addEventListener("click",ev=>{const b=ev.target.closest("[data-tsm]");if(!b)return;ev.preventDefault();ev.stopPropagation();const s=S.students.find(x=>x.id===b.dataset.tsm);if(!s)return;
+ const kind=b.dataset.kind;tsmSheet(s,kind,kind==="hifz"?+b.dataset.les:null)},true);
 /* student page: memorization tab */
 function hifzTab(s){const day=todayIso();const owed=owedLes(s,day);const done=doneLes(s.id).length;
  return `${S.profile?.role==="student"?"":progSum(Object.values(S.hifz?.[s.id]||{}).map(h=>h.status),t("psTitle"))}<div class="sum" style="grid-template-columns:repeat(3,1fr)"><div class="p"><b>${NUM(done)}/${NUM(LES.length)}</b><span>${t("lessonsDone")}</span></div><div class="a"><b>${NUM(owed.length)}</b><span>${t("owedShort")}</span></div><div><b style="font-size:.95rem;line-height:1.9">${s.pace==="own"?t("paceOwn"):t("paceClass")}</b><span>${t("pace")}</span></div></div>
