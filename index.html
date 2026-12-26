@@ -586,6 +586,11 @@ body:not(.mdocked):not(.reading) .mv{bottom:calc(14px + env(safe-area-inset-bott
 .mbar .r3{margin:0;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.82rem;color:var(--muted)}
 .mbar .r3 .lv{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:#c0392b}.mbar .r3 .lv i{width:8px;height:8px;border-radius:50%;background:#c0392b;animation:blink 1.4s infinite}
 .mbar .legend{font-size:.8rem;gap:10px}
+.dsh{display:flex;align-items:center;gap:10px;justify-content:space-between;margin:6px 0 10px}.dsh b{flex:1;text-align:center;font-size:.95rem}
+.dsh .btn{min-width:44px;min-height:40px;padding:0}html[dir="ltr"] .dsh svg{transform:scaleX(-1)}
+.dsdone{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--band);animation:dsin .5s cubic-bezier(.2,.8,.2,1)}.dsdone .note{flex:1 1 180px;margin:0}
+@keyframes dsin{from{opacity:0;transform:translateY(6px) scale(.98)}to{opacity:1;transform:none}}
+.dsadj{margin-top:12px}.dsadj summary{cursor:pointer;color:var(--muted);font-weight:600}.dsadj .chips{display:flex;flex-wrap:wrap;gap:6px}.dsgo{font:inherit;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:inherit}
 .plan{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
 .pc{border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:6px;align-content:start;background:var(--surface);border-top:4px solid var(--hc,var(--acc))}
 .pc.h1{--hc:var(--h1)}.pc.h2{--hc:var(--h2)}.pc.h4{--hc:var(--h4)}.pc.ok{opacity:.75}
@@ -1318,7 +1323,7 @@ const ICON={pause:'<path d="M9 5v14M15 5v14" stroke-width="2.8"/>',stopsq:'<rect
  sound:'<path d="M4 10v4h4l5 4V6L8 10zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>',
  trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
  history:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/>',
- chev:'<path d="M6 9l6 6 6-6"/>',
+ chev:'<path d="M6 9l6 6 6-6"/>',chevR:'<path d="M9 6l6 6-6 6"/>',chevL:'<path d="M15 6l-6 6 6 6"/>',
  peek:'<path d="M3 14.5c2.2-4 5.4-6 9-6s6.8 2 9 6"/><path d="M8.6 14.5a3.4 3.4 0 0 1 6.8 0"/><path d="M2.5 14.5h19"/><path d="M12 4.5v1.6M6.4 6.3l.9 1.3M17.6 6.3l-.9 1.3"/>',
  eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
  eyeoff:'<path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6C3.9 8.4 2 12 2 12s3.5 7 10 7c1.6 0 3-.4 4.3-1M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
@@ -1499,29 +1504,70 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(
 
 /* ---------- today's plan (الدرس / المراجعة القريبة / المراجعة البعيدة) ---------- */
 function lastSeen(){const L={};for(const d of Object.keys(ST.days).sort())for(const i of ST.days[d]||[])L[i]=d;return L}
-/* today's plan follows the hifz table day by day from the start date the learner chooses (default: the first day they open it) */
 const WKD=()=>LANG==="ar"?["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"]:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
-function planStart(){let s=LS.get("planStart."+PID,null);if(!s){s=today();LS.set("planStart."+PID,s)}return s}
-function dailyPlan(){const n=Math.round((Date.parse(today())-Date.parse(planStart()))/864e5),w=Math.floor(n/7),d=((n%7)+7)%7,e=n<0?null:TPLAN[w]?.[d];
-  const uniq=a=>[...new Set(a)].sort((x,y)=>x-y);
-  const k=e&&e.t==="hifz"?WEEKCH.findIndex(([a,b])=>e.h>=a&&e.h<=b):DAYSETS.findIndex((_,k)=>setRange(k).some(i=>status(i)!=="memorized"&&status(i)!=="review"));
-  if(!e)return{new:[],near:[],far:[],rest:n>=0,end:n>=0,k,w,d,t:n<0?"before":"end"};
-  const r=uniq((e.r||[]).flatMap(itL));
-  return{new:e.t==="hifz"?chL(e.h):[],near:e.t==="sard"?[]:r,far:e.t==="sard"?r:[],rest:e.t==="rest"||e.t==="catch",k,w,d,t:e.t}}
-function planHTML(){const pl=dailyPlan(),td=ST.days[today()]||[];
+/* Daily schedule (Tasnim 2026-12-09): no dates. The learner is on "Day N" of the hifz table and moves to the next day
+   once today's portion is recited (rest days count as done). Missed days never pile up; after the last day it starts again.
+   Default = the table's own portions; each learner can choose a smaller daily portion and which weekday their week starts on. */
+Object.assign(TX,{planD:["Following the hifz table day by day: the day’s portion, its review and the سرد. No dates: you move to the next day once you finish, so you never fall behind.","على جدول خطة الحفظ يومًا بيوم: نصاب اليوم ومراجعته والسرد. بلا تواريخ: تنتقل إلى اليوم التالي بعد أن تُنهي، فلا يتراكم عليك شيء."],
+ dDayOf:["Day {n} of {m}","اليوم {n} من {m}"],dPrev:["Previous day","اليوم السابق"],dNext:["Next day","اليوم التالي"],dAdjust:["Adjust","تعديل"],
+ dSize:["How much a day","مقدار الحفظ في اليوم"],dSizeT:["As the table","كما في الجدول"],dSize1:["1 lesson","درس واحد"],dSize2:["2 lessons","درسان"],dSize3:["3 lessons","٣ دروس"],
+ dWd:["My week starts on","يبدأ أسبوعي يوم"],dGo:["Go to day","الانتقال إلى اليوم"],dRestart:["Start again from day 1","ابدأ من اليوم الأول"],
+ dDoneT:["Today’s portion is done","أتممت نصاب اليوم"],dDoneD:["The next day opens tomorrow. You can also open it now.","يُفتح اليوم التالي غدًا، ويمكنك فتحه الآن."],
+ dRestartQ:["Start the schedule again from day 1?","البدء من اليوم الأول من جديد؟"],dCycle:["Schedule complete. Starting again from day 1.","اكتمل الجدول، ويبدأ من اليوم الأول من جديد."],
+ dWeekLbl:["Week {w} · {d}","الأسبوع {w} · {d}"],dSizeNote:["Smaller portions keep the same order and the same review pattern: 5 hifz days, a rest day, then سرد.","المقادير الأصغر بالترتيب نفسه ونمط المراجعة نفسه: ٥ أيام حفظ، ثم راحة، ثم سرد."]});
+const DS_KEY=()=>"dsch."+PID;let DS_OPEN=false;document.addEventListener("toggle",e=>{if(e.target.classList?.contains("dsadj"))DS_OPEN=e.target.open},true);
+/* one schedule day = {t:"hifz"|"rev"|"sard"|"rest", new:[lesson…], near:[…], far:[…], w, d} (lessons = main-site lesson indexes) */
+function buildSched(size){const out=[];const uniq=a=>[...new Set(a)].sort((x,y)=>x-y);
+ if(size==="table"){TPLAN.forEach((wk,w)=>wk.forEach((e,d)=>{const r=uniq((e.r||[]).flatMap(itL));
+  out.push({t:e.t==="catch"?"rest":e.t,new:e.t==="hifz"?chL(e.h):[],near:e.t==="sard"?[]:r,far:e.t==="sard"?r:[],w,d})}));return out}
+ const n=+size,L=DATA.length,portions=[];for(let i=0;i<L;i+=n)portions.push(Array.from({length:Math.min(n,L-i)},(_,j)=>i+j));
+ let p=0,w=0;const done=[];
+ while(p<portions.length){const weekNew=[];
+  for(let d=0;d<5;d++){if(p<portions.length){const cur=portions[p++];out.push({t:"hifz",new:cur,near:done.slice(-5).flat(),far:[],w,d});done.push(cur);weekNew.push(...cur)}
+   else out.push({t:"rev",new:[],near:done.slice(-5*(d+1),done.length-5*d).flat(),far:[],w,d})}
+  out.push({t:"rest",new:[],near:[],far:[],w,d:5});
+  out.push({t:"sard",new:[],near:[],far:uniq(done.slice(-15).flat()),w,d:6});w++}
+ return out}
+function dsState(){let s=LS.get(DS_KEY(),null);
+ if(!s){s={i:0,last:today(),size:"table",wd:0,doneI:-1};const old=LS.get("planStart."+PID,null);
+  if(old){const n=Math.round((Date.parse(today())-Date.parse(old))/864e5);if(n>0)s.i=Math.min(n,buildSched("table").length-1)}LS.set(DS_KEY(),s)}
+ const sch=buildSched(s.size);if(s.i>=sch.length)s.i=0;
+ if(s.last<today()){const cur=sch[s.i];if(s.doneI===s.i||cur.t==="rest"){s.i=(s.i+1)%sch.length;if(s.i===0)s.cycled=today()}s.doneI=-1;s.last=today();LS.set(DS_KEY(),s)}
+ return{s,sch}}
+function dsSet(ch){const{s}=dsState();Object.assign(s,ch,{last:today()});LS.set(DS_KEY(),s);render()}
+function dailyPlan(){const{s,sch}=dsState();const e=sch[s.i];
+ const k=e.t==="hifz"?DAYSETS.findIndex(([a,b])=>e.new[0]>=a&&e.new[0]<=b):DAYSETS.findIndex((_,k)=>setRange(k).some(i=>status(i)!=="memorized"&&status(i)!=="review"));
+ return{new:e.new,near:e.near,far:e.far,rest:e.t==="rest",k,w:e.w,d:e.d,t:e.t,i:s.i,m:sch.length}}
+function planHTML(){const{s}=dsState();const pl=dailyPlan(),td=ST.days[today()]||[];
   const card=(k,cls,ttl,list)=>{const ok=list.length&&list.every(i=>td.includes(i));
     return`<div class="pc ${cls} ${ok?"ok":""}"><div class="pt"><b>${t(ttl)}</b>${ok?`<span class="pill memorized">✓ ${t("pDone")}</span>`:""}</div>
       <div class="pl" lang="ar">${list.map(i=>`<span>${esc(nm(i))}</span>`).join("")}</div>
       <button class="btn ${ok?"out":"pri"} sm" data-plan="${k}">${ic("mic")}${t("pStart")}</button></div>`};
-  const head=pl.t==="end"?t("pEnd"):t("pDayOf",{w:pl.w+1,d:WKD()[pl.d]})+([3,7,8].includes(pl.w)?" · "+t("pRevWeek"):"");
-  const cards=pl.rest?`<div class="pc h4"><b>${t("pRestT")}</b><p class="note">${t("pRestD")}</p></div>`:pl.t==="end"?"":
+  const lists=[pl.new,pl.near,pl.far].filter(l=>l.length);const allOk=pl.rest||(lists.length&&lists.every(l=>l.every(i=>td.includes(i))));
+  if(allOk&&!pl.rest&&s.doneI!==s.i){s.doneI=s.i;LS.set(DS_KEY(),s)}
+  const wdName=WKD()[(s.wd+pl.d)%7];
+  const head=t("dDayOf",{n:pl.i+1,m:pl.m})+" · "+t("dWeekLbl",{w:pl.w+1,d:wdName})+(s.size==="table"&&[3,7,8].includes(pl.w)?" · "+t("pRevWeek"):"");
+  const cards=pl.rest?`<div class="pc h4"><b>${t("pRestT")}</b><p class="note">${t("pRestD")}</p></div>`:
     (pl.new.length?card("new","h1","pHifz",pl.new):"")+(pl.near.length?card("near","h2","pRev",pl.near):"")+(pl.far.length?card("far","h4","pSard",pl.far):"");
-  return`<div class="panel"><h3>${ic("history")}${t("planH")}</h3><p class="note">${t("planD")}</p><p class="note"><b>${esc(head)}</b> · ${t("pStartOn",{d:fmtPS(planStart())})} · <button class="lnk" data-pstart>${t("pChange")}</button></p><div class="plan">${cards}</div></div>`}
-const fmtPS=iso=>{try{return new Date(iso+"T12:00:00").toLocaleDateString(LANG==="ar"?"ar":"en",{weekday:"short",day:"numeric",month:"short"})}catch(_){return iso}};
-document.addEventListener("click",e=>{if(!e.target.closest("[data-pstart]"))return;const b=e.target.closest("[data-pstart]");
-  const i=document.createElement("input");i.type="date";i.value=planStart();i.max=today();i.className="pstart-in";i.setAttribute("aria-label",t("pSetStart"));
-  b.replaceWith(i);const nt=document.createElement("span");nt.className="note";nt.textContent=" "+t("pSetStart");i.after(nt);try{i.showPicker&&i.showPicker()}catch(_){}i.focus();
-  i.onchange=()=>{if(i.value){LS.set("planStart."+PID,i.value);render()}}});
+  const sz=[["table","dSizeT"],["1","dSize1"],["2","dSize2"],["3","dSize3"]];
+  return`<div class="panel"><h3>${ic("history")}${t("planH")}</h3><p class="note">${t("planD")}</p>
+  ${s.cycled===today()?`<p class="note"><b>${t("dCycle")}</b></p>`:""}
+  <div class="dsh"><button class="btn out sm" data-ds="prev" ${pl.i===0?"disabled":""} aria-label="${t("dPrev")}">${ic("chevR")}</button><b>${esc(head)}</b><button class="btn out sm" data-ds="next" aria-label="${t("dNext")}">${ic("chevL")}</button></div>
+  <div class="plan">${cards}</div>
+  ${allOk&&!pl.rest?`<div class="dsdone"><b>✓ ${t("dDoneT")}</b><span class="note">${t("dDoneD")}</span><button class="btn pri sm" data-ds="next">${t("dNext")}</button></div>`:""}
+  <details class="dsadj"${DS_OPEN?" open":""}><summary>${t("dAdjust")}</summary>
+   <p class="note"><b>${t("dSize")}</b></p><div class="chips">${sz.map(([v,l])=>`<button class="chip${s.size===v?" on":""}" data-dssize="${v}" aria-pressed="${s.size===v}">${t(l)}</button>`).join("")}</div><p class="note">${t("dSizeNote")}</p>
+   <p class="note"><b>${t("dWd")}</b></p><div class="chips">${WKD().map((w,i)=>`<button class="chip${s.wd===i?" on":""}" data-dswd="${i}" aria-pressed="${s.wd===i}">${w}</button>`).join("")}</div>
+   <p class="note"><label><b>${t("dGo")}</b> <select data-dsgo class="dsgo">${Array.from({length:pl.m},(_,i)=>`<option value="${i}" ${i===pl.i?"selected":""}>${LANG==="ar"?AD(i+1):i+1}</option>`).join("")}</select></label></p>
+   <button class="lnk" data-ds="restart">${t("dRestart")}</button></details></div>`}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-ds],[data-dssize],[data-dswd]");if(!b)return;const{s,sch}=dsState();
+  if(b.dataset.dssize){const old=sch[s.i];const nsch=buildSched(b.dataset.dssize);
+    /* keep the learner's place: go to the first day whose new lesson is the one they were on (or the start) */
+    const at=old.new.length?nsch.findIndex(x=>x.new.includes(old.new[0])):-1;dsSet({size:b.dataset.dssize,i:Math.max(0,at),doneI:-1});return}
+  if(b.dataset.dswd){dsSet({wd:+b.dataset.dswd});return}
+  const a=b.dataset.ds;if(a==="prev")dsSet({i:Math.max(0,s.i-1),doneI:-1});else if(a==="next")dsSet({i:(s.i+1)%sch.length,doneI:-1});
+  else if(a==="restart")dsSet({i:0,doneI:-1})});
+document.addEventListener("change",e=>{const g=e.target.closest("[data-dsgo]");if(g)dsSet({i:+g.value,doneI:-1})});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-plan]");if(!b)return;const list=dailyPlan()[b.dataset.plan];if(!list||!list.length)return;
   LS.set("mq."+PID,{k:-3,rnd:false,list,lab:b.dataset.plan});Mem.stopLive();Mem.mode="mem";Mem.open(list[0])});
 
