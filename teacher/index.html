@@ -133,6 +133,18 @@ main{max-width:880px;margin:auto;padding:16px 20px calc(48px + env(safe-area-ins
 .cal .h{color:var(--muted);font-weight:600}
 .cal .c{aspect-ratio:1;border-radius:10px;display:grid;place-items:center;background:var(--surface-2);font-weight:600;position:relative}
 .cal .c.p{background:var(--ok-soft);color:var(--ok)}.cal .c.a{background:var(--bad-soft);color:var(--bad)}.cal .c.e{background:var(--ex-soft);color:var(--ex)}.cal .c.o{background:none;color:var(--muted);opacity:.5}.cal .c.x{background:none}
+.aw{position:relative;overflow:hidden}.aw h2{display:flex;align-items:center;gap:8px}
+.aw-l{display:flex;flex-direction:column;gap:8px;margin-top:6px}.aw-r{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line);animation:awIn .5s cubic-bezier(.2,.9,.3,1.3) both}
+.aw-r:nth-child(2){animation-delay:.08s}.aw-r:nth-child(3){animation-delay:.16s}.aw-r:nth-child(n+4){animation-delay:.22s}
+.md{position:relative;flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;overflow:hidden;box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}
+.md.p1{background:linear-gradient(145deg,#e9c46a,#b8892a)}.md.p2{background:linear-gradient(145deg,#c9ced6,#8a939f)}.md.p3{background:linear-gradient(145deg,#d9a06b,#9c6233)}.md.p0{background:var(--surface);color:var(--muted);border:1px solid var(--line);box-shadow:none}
+.md:not(.p0)::after{content:"";position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%);transform:translateX(-120%);animation:awShine 2.8s ease-in-out 1s infinite}
+.aw-n{flex:1;min-width:0}.aw-n b{display:block;overflow-wrap:anywhere}.aw-n small{color:var(--muted)}
+.aw-s{font-weight:800;font-size:1.05rem}
+@keyframes awIn{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes awShine{0%{transform:translateX(-120%)}35%,100%{transform:translateX(120%)}}
+@media (prefers-reduced-motion:reduce){.aw-r,.md::after{animation:none!important}}
+.aw-tot{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}.aw-tot div{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line)}.aw-tot span{font-size:.85rem;color:var(--muted)}
 .soon{text-align:center;padding:28px 14px}
 .soon .ic{width:52px;height:52px;border-radius:16px;background:var(--acc-soft);color:var(--acc);display:grid;place-items:center;margin:0 auto 10px}
 /* sheet + toast + tour */
@@ -656,7 +668,7 @@ function renderStudent(){
   <div class="card"><div class="cal">${cells}</div><div class="legend" style="margin:12px 0 0"><span><i class="lg p"></i>${t("present")}</span><span><i class="lg a"></i>${t("absent")}</span><span><i class="lg e"></i>${t("excused")}</span></div></div>
   <div class="card"><h2>${t("attSummary")}</h2>${recent.length?recent.map(([d,v])=>`<div class="li" style="padding:8px 0"><div class="tx">${esc(fmtDay(d))}</div>${stBadge(v)}</div>`).join(""):`<p class="mut">${t("notMarked")}</p>`}</div>`;
  }else{
-  if(S.stuTab==="scores")body=scoresTab(s);else if(S.stuTab==="hifz"||S.stuTab==="review")body=`<div class="ponly"><b>${esc(s.name)}</b> · ${esc(S.cls.name)} · ${t(S.stuTab==="hifz"?"tabHifz":"tabReview")} · ${esc(fmtDay(todayIso()))}</div>${S.stuTab==="hifz"?hifzTab(s):reviewTab(s)}<div class="row2"><button class="btn" data-act="print" style="flex:1">${ic("dl")}${t("psPrint")}</button></div>`;else{
+  if(S.stuTab==="scores")body=scoresTab(s);else if(S.stuTab==="awards")body=awardsTab(s);else if(S.stuTab==="hifz"||S.stuTab==="review")body=`<div class="ponly"><b>${esc(s.name)}</b> · ${esc(S.cls.name)} · ${t(S.stuTab==="hifz"?"tabHifz":"tabReview")} · ${esc(fmtDay(todayIso()))}</div>${S.stuTab==="hifz"?hifzTab(s):reviewTab(s)}<div class="row2"><button class="btn" data-act="print" style="flex:1">${ic("dl")}${t("psPrint")}</button></div>`;else{
   const msg={scores:"soonScores",awards:"soonAwards"}[S.stuTab];const icn={hifz:"book",review:"undo",scores:"chart",awards:"star"}[S.stuTab];
   body=`<div class="card soon"><div class="ic">${ic(icn)}</div><p class="mut" style="margin:0">${t(msg)}</p></div>`;}
  }
@@ -822,7 +834,7 @@ function renderPlan(){
     ${sp.t==="hifz"?(sp.h==null?`<div class="mut sm">${t("allDone")}</div>`:`<div class="pr"><div class="pr-l">${t("tabHifz")}<small>${s.pace==="own"&&sp.h!==e.h?esc(LES[sp.h].join("، ")):lesTitle(sp.h)}</small>${fut?"":`<button class="tsmb" data-tsm="${s.id}" data-kind="hifz" data-les="${sp.h}">${ic("check")}${t("tsm")}</button>`}${scChip(hifzOf(s.id,sp.h))}</div>${pSeg(`data-hz="${s.id}" data-les="${sp.h}"`,hzDayMatch,fut)}</div>`):""}
     ${(sp.r||[]).length||kind==="sard"?`<div class="pr"><div class="pr-l">${kind==="sard"?t("sard"):t("tabReview")}${rnd?`<small>${picks?(S.picksQ?.[s.id+"|"+day]?`<button class="link sm" data-pickv="${s.id}" style="min-height:0;padding:0;text-align:start">${esc(picks.join("، "))}</button>`:esc(picks.join("، "))):`<button class="link sm" data-pick="${s.id}" style="min-height:0;padding:0">${t("pickBtn")}</button>`}</small>`:""}${fut?"":`<button class="tsmb" data-tsm="${s.id}" data-kind="${kind}">${ic("check")}${t("tsm")}</button>`}${scChip(rv)}</div>${pSeg(`data-rv="${s.id}" data-kind="${kind}"`,rv?.status,fut)}</div>`:""}
    </div>`}).join("");
-  body=`${today}${list.length?`<div class="card">${rows}</div>`:`<div class="card soon"><p>${t("noStudents")}</p></div>`}${owedCard(list,day)}<p class="mut sm" style="text-align:center">${t("fairNote")}</p>`;
+  body=`${today}${list.length?`<div class="card">${rows}</div>`:`<div class="card soon"><p>${t("noStudents")}</p></div>`}${list.length&&!fut?awardsCard(day):""}${owedCard(list,day)}<p class="mut sm" style="text-align:center">${t("fairNote")}</p>`;
  }
  app.innerHTML=`${header(S.cls.name,t("planSub"))}<main>${clsBar()}
  <div class="dayhd"><button class="rbtn prev" data-act="pprev" aria-label="←">${ic("chev")}</button><div class="d"><b>${esc(fmtDay(day))}</b><span class="hij">${esc(fmtHij(day))}</span>${day!==todayIso()?`<button class="link sm" data-act="ptoday">${t("goToday")}</button>`:`<span class="mut sm">${t("todayL")}</span>`}</div><button class="rbtn next" data-act="pnext" aria-label="→">${ic("chev")}</button></div>
@@ -930,6 +942,28 @@ function scoresTab(s){const rows=[...Object.values(S.hifz?.[s.id]||{}).filter(h=
  <div class="card"><h2>${t("scList")}</h2>${rows.map(r=>`<div class="li"><div class="tx"><b>${esc(r.lab)}</b><div class="mut sm">${esc(r.day?fmtDay(r.day):"")}</div></div>${pBadge(r.status)}<span class="scc ${grade(r.score)}">${SCN(r.score)}</span></div>`).join("")}<p class="mut sm" style="margin:10px 0 0">${t("tsmRule")}</p></div>`}
 document.addEventListener("click",ev=>{const b=ev.target.closest("[data-tsm]");if(!b)return;ev.preventDefault();ev.stopPropagation();const s=S.students.find(x=>x.id===b.dataset.tsm);if(!s)return;
  const kind=b.dataset.kind;tsmSheet(s,kind,kind==="hifz"?+b.dataset.les:null)},true);
+/* awards: daily top 3 + class ranking (fair rules) */
+Object.assign(TX.ar,{awDay:"تكريم اليوم",awNone:"يظهر التكريم بعد أول «تسميع» بدرجة في هذا اليوم.",awRank:"ترتيب الحلقة",awWeek:"هذا الأسبوع",awAll:"منذ البداية",awAvg:"المتوسط",awN:n=>`${n} تسميع`,awPlace:n=>`المركز ${n}`,awRule:"قاعدة ثابتة للجميع: الترتيب بمتوسط درجات «التسميع» (من ١٠) في الفترة. الدرجة نفسها = المركز نفسه. الغياب وما لم يُسمَّع لا يُحسب صفرًا ولا يدخل المتوسط. من يحفظ على خطته الخاصة يُصحَّح على نصيبه هو.",awStu:"مرات التكريم اليومي",awP1:"الأول",awP2:"الثاني",awP3:"الثالث",awNow:"المركز الآن في الحلقة",awNoRank:"لم يُرتَّب بعد (لا درجات).",awOf:(p,n)=>`المركز ${p} من ${n}`});
+Object.assign(TX.en,{awDay:"Today's top 3",awNone:"Recognition appears after the first scored “Listen & mark” of this day.",awRank:"Class ranking",awWeek:"This week",awAll:"Since the start",awAvg:"Average",awN:n=>`${n} heard`,awPlace:n=>`Place ${n}`,awRule:"One fixed rule for everyone: ranked by the average “Listen & mark” score (out of 10) in the period. Same score = same place. Absences and anything not heard never count as 0 and are left out of the average. Students on their own plan are scored on their own portion.",awStu:"Days in the daily top 3",awP1:"1st",awP2:"2nd",awP3:"3rd",awNow:"Place in the class now",awNoRank:"Not ranked yet (no scores).",awOf:(p,n)=>`Place ${p} of ${n}`});
+function awRows(from,to){const out=[];for(const st of active()){const sc=[...Object.values(S.hifz?.[st.id]||{}),...Object.values(S.rev?.[st.id]||{})].filter(r=>r.score!=null&&r.day&&r.day>=from&&r.day<=to).map(r=>+r.score);
+ if(sc.length)out.push({s:st,avg:Math.round(sc.reduce((a,b)=>a+b,0)/sc.length*10)/10,n:sc.length})}
+ out.sort((a,b)=>b.avg-a.avg||a.s.name.localeCompare(b.s.name,"ar"));let pl=0,prev=null;for(const r of out){if(r.avg!==prev){pl++;prev=r.avg}r.place=pl}return out}
+const AVN=v=>LANG==="ar"?NUM(String(v)).replace(".","٫"):String(v);
+function awRowHtml(r){return `<div class="aw-r"><span class="md p${r.place<=3?r.place:0}">${NUM(r.place)}</span><div class="aw-n"><b>${esc(r.s.name)}</b><small>${t("awN",NUM(r.n))}</small></div><span class="aw-s">${AVN(r.avg)}</span></div>`}
+function awardsCard(day){const top=awRows(day,day).filter(r=>r.place<=3);
+ return `<div class="card aw"><h2>${ic("star")}${t("awDay")}</h2>${top.length?`<div class="aw-l">${top.map(awRowHtml).join("")}</div>`:`<p class="mut sm" style="margin:0">${t("awNone")}</p>`}<button class="btn blk" data-awr style="margin-top:12px">${ic("chart")}${t("awRank")}</button></div>`}
+function awWeekFrom(day){const e=planEntry(S.cls,day);if(e&&e.n!=null&&e.n>=0)return addDays(S.cls.plan_start,Math.floor(e.n/7)*7);return addDays(day,-6)}
+function rankSheet(){let mode="week";const day=S.day||todayIso();
+ const body=()=>{const rows=mode==="week"?awRows(awWeekFrom(day),day):awRows("0000-01-01","9999-12-31");
+  return `<div class="seg" role="group" style="grid-template-columns:1fr 1fr;margin-bottom:10px"><button data-m="week" aria-pressed="${mode==="week"}">${t("awWeek")}</button><button data-m="all" aria-pressed="${mode==="all"}">${t("awAll")}</button></div>${rows.length?`<div class="aw-l">${rows.map(awRowHtml).join("")}</div>`:`<p class="mut">${t("awNone")}</p>`}<p class="mut sm" style="margin:12px 0">${t("awRule")}</p><button class="btn blk" data-x>${t("close")}</button>`};
+ sheet(`<h2>${t("awRank")}</h2><div id="awb">${body()}</div>`,(el,close)=>{const wire=()=>{el.querySelector("[data-x]").onclick=close;el.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{mode=b.dataset.m;el.querySelector("#awb").innerHTML=body();wire()})};wire()})}
+function awardsTab(st){const days=new Set([...Object.values(S.hifz?.[st.id]||{}),...Object.values(S.rev?.[st.id]||{})].filter(r=>r.score!=null&&r.day).map(r=>r.day));const c=[0,0,0,0];
+ for(const d of days){const r=awRows(d,d).find(x=>x.s.id===st.id);if(r&&r.place<=3)c[r.place]++}
+ const all=awRows("0000-01-01","9999-12-31"),me=all.find(x=>x.s.id===st.id);
+ return `<div class="card aw"><h2>${ic("star")}${t("awStu")}</h2><div class="aw-tot">${[1,2,3].map(i=>`<div><span class="md p${i}"${c[i]?"":' style="opacity:.4"'}>${NUM(c[i])}</span><span>${t("awP"+i)}</span></div>`).join("")}</div>
+ <h2 style="margin-top:14px">${t("awNow")}</h2>${me?`<div class="aw-l">${awRowHtml(me)}</div><p class="mut sm" style="margin:8px 0 0">${t("awOf",NUM(me.place),NUM(all.length))}</p>`:`<p class="mut">${t("awNoRank")}</p>`}
+ <button class="btn blk" data-awr style="margin-top:12px">${ic("chart")}${t("awRank")}</button><p class="mut sm" style="margin:12px 0 0">${t("awRule")}</p></div>`}
+document.addEventListener("click",ev=>{const b=ev.target.closest("[data-awr]");if(!b)return;ev.preventDefault();rankSheet()},true);
 /* student page: memorization tab */
 function hifzTab(s){const day=todayIso();const owed=owedLes(s,day);const done=doneLes(s.id).length;
  return `${S.profile?.role==="student"?"":progSum(Object.values(S.hifz?.[s.id]||{}).map(h=>h.status),t("psTitle"))}<div class="sum" style="grid-template-columns:repeat(3,1fr)"><div class="p"><b>${NUM(done)}/${NUM(LES.length)}</b><span>${t("lessonsDone")}</span></div><div class="a"><b>${NUM(owed.length)}</b><span>${t("owedShort")}</span></div><div><b style="font-size:.95rem;line-height:1.9">${s.pace==="own"?t("paceOwn"):t("paceClass")}</b><span>${t("pace")}</span></div></div>
